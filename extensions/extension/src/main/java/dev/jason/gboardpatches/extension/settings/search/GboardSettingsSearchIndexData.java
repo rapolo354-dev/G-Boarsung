@@ -65,6 +65,8 @@ final class GboardSettingsSearchIndexData {
             {"dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature",
                     "dev.jason.gboardpatches.extension.frostedglass.GboardAmoledBlackSettingsFeature"},
             {"dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature",
+                    "dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSettingsFeature"},
+            {"dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature",
                     "dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature"},
             {"dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature",
                     "dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature",

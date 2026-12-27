@@ -13,6 +13,7 @@ import dev.jason.gboardpatches.extension.toolbarroundchips.GboardSmoothSuggestio
 import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsSettingsFeature;
 import dev.jason.gboardpatches.extension.closeproactivesuggestions.GboardCloseProactiveSuggestionsSettingsFeature;
 import dev.jason.gboardpatches.extension.disablegifsstickers.GboardDisableGifsStickersSettingsFeature;
+import dev.jason.gboardpatches.extension.customstickers.GboardCustomStickersSettingsFeature;
 import dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature;
 import dev.jason.gboardpatches.extension.frostedglass.GboardAmoledBlackSettingsFeature;
 import dev.jason.gboardpatches.extension.frostedglass.GboardFrostedGlassSettingsFeature;
@@ -52,6 +53,7 @@ public final class GboardKeyboardLayoutSettingsGroupFeature
                         new GboardFrostedGlassSettingsFeature(context),
                         new GboardAmoledBlackSettingsFeature(context),
                         new GboardCustomThemeSettingsFeature(context),
+                        new GboardCustomStickersSettingsFeature(context),
                         // 2. Toolbars & Suggestions
                         new GboardSecondToolbarSettingsFeature(context),
                         new GboardToolbarRoundChipsSettingsFeature(context),

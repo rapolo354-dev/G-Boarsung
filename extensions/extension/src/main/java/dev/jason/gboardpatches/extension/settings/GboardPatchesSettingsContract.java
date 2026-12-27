@@ -451,14 +451,6 @@ public final class GboardPatchesSettingsContract {
         String format(int value);
     }
 
-    public interface IntValueConsumer {
-        void accept(int value);
-    }
-
-    public interface IntValueFormatter {
-        String format(int value);
-    }
-
     public enum PreviewLayout {
         SIDE_BY_SIDE,
         STACKED

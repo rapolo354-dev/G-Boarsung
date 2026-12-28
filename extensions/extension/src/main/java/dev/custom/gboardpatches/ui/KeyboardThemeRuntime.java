@@ -519,6 +519,7 @@ public final class KeyboardThemeRuntime {
         lastLoad = now;
         try {
             SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            ExpressivePalette.followWallpaper(context, prefs);
             enabled = prefs.getBoolean(KEY_ENABLED, false);
             accent = prefs.getInt(KEY_ACCENT, DEFAULT_ACCENT);
             keyBackground = prefs.getInt(KEY_KEY_BG, DEFAULT_KEY_BG);

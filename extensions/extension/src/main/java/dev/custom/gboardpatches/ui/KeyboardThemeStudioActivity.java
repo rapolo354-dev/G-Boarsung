@@ -44,12 +44,14 @@ public class KeyboardThemeStudioActivity extends Activity {
     private static final int REQUEST_THEMES = 43;
     private static final int REQUEST_TREE = 44;
     private static final int REQUEST_EXPORT = 45;
+    private static final int REQUEST_IMAGE = 46;
     /** Only themes written by this screen carry it, so imported scenes never sort as saved. */
     private static final String SAVED_MARKER = "\"studioSaved\": true";
 
     private SharedPreferences prefs;
 
     private Switch enabledSwitch;
+    private Switch followSwitch;
     private EditText accentField;
     private EditText backgroundField;
     private EditText textField;
@@ -123,6 +125,41 @@ public class KeyboardThemeStudioActivity extends Activity {
             }
         });
         root.addView(enabledSwitch);
+
+        Button fromWallpaper = new Button(this);
+        fromWallpaper.setText("Expressive: colores del fondo");
+        fromWallpaper.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ExpressivePalette palette = ExpressivePalette.fromWallpaper(KeyboardThemeStudioActivity.this);
+                if (palette == null) {
+                    Toast.makeText(KeyboardThemeStudioActivity.this,
+                        "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                fillPalette(palette);
+                followSwitch.setChecked(true);
+            }
+        });
+        root.addView(fromWallpaper);
+
+        Button fromImage = new Button(this);
+        fromImage.setText("Expressive: colores de una imagen");
+        fromImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("image/*");
+                startActivityForResult(pick, REQUEST_IMAGE);
+            }
+        });
+        root.addView(fromImage);
+
+        followSwitch = new Switch(this);
+        followSwitch.setText("Cambiar solo con el fondo de pantalla");
+        followSwitch.setTextColor(Color.WHITE);
+        root.addView(followSwitch);
 
         accentField = addColorField(root, "Accent colour", "#4285F4");
         backgroundField = addColorField(root, "Key background", "#202124");
@@ -420,7 +457,29 @@ public class KeyboardThemeStudioActivity extends Activity {
         return key;
     }
 
+    /** Fills the editable fields; nothing is stored until the theme is applied. */
+    private void fillPalette(ExpressivePalette palette) {
+        accentField.setText(toHex(palette.accent));
+        boardField.setText(toHex(palette.board));
+        backgroundField.setText(toHex(palette.keyBg));
+        textField.setText(toHex(palette.keyText));
+        modifierBgField.setText(toHex(palette.modBg));
+        modifierTextField.setText(toHex(palette.modText));
+        enterBgField.setText(toHex(palette.enterBg));
+        enterTextField.setText(toHex(palette.enterText));
+        pressedField.setText(toHex(palette.pressed));
+        borderColorField.setText(toHex(palette.border));
+        borderWidthField.setText("1");
+        radiusSlider.setProgress(14);
+        pendingKeySkin = null;
+        enabledSwitch.setChecked(true);
+        renderPreview();
+        Toast.makeText(this, "Colores listos: aplica el tema para guardarlos",
+            Toast.LENGTH_LONG).show();
+    }
+
     private void loadValues() {
+        followSwitch.setChecked(prefs.getBoolean(ExpressivePalette.KEY_FOLLOW, false));
         enabledSwitch.setChecked(prefs.getBoolean(KeyboardThemeRuntime.KEY_ENABLED, false));
         accentField.setText(toHex(prefs.getInt(
             KeyboardThemeRuntime.KEY_ACCENT, KeyboardThemeRuntime.DEFAULT_ACCENT)));
@@ -490,6 +549,8 @@ public class KeyboardThemeStudioActivity extends Activity {
         } else {
             editor.putString(KeyboardThemeRuntime.KEY_KEY_SKIN, pendingKeySkin);
         }
+        editor.putBoolean(ExpressivePalette.KEY_FOLLOW, followSwitch.isChecked());
+        editor.remove("expressive_stamp");
         editor.apply();
         Toast.makeText(this, "Theme saved", Toast.LENGTH_SHORT).show();
         renderPreview();
@@ -513,6 +574,7 @@ public class KeyboardThemeStudioActivity extends Activity {
             .remove(KeyboardThemeRuntime.KEY_BORDER_COLOR)
             .remove(KeyboardThemeRuntime.KEY_BORDER_WIDTH)
             .remove(KeyboardThemeRuntime.KEY_KEY_SKIN)
+            .remove(ExpressivePalette.KEY_FOLLOW)
             .apply();
         pendingKeySkin = null;
         fontPath = null;
@@ -589,6 +651,20 @@ public class KeyboardThemeStudioActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_IMAGE) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                try {
+                    ExpressivePalette palette = ExpressivePalette.fromImage(this, data.getData());
+                    if (palette != null) {
+                        followSwitch.setChecked(false);
+                        fillPalette(palette);
+                    }
+                } catch (Throwable failure) {
+                    Toast.makeText(this, "No se pudo leer la imagen", Toast.LENGTH_SHORT).show();
+                }
+            }
+            return;
+        }
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode != RESULT_OK || data == null) {
             return;
@@ -1144,6 +1220,7 @@ public class KeyboardThemeStudioActivity extends Activity {
 
     /** Loads the flat colours and radius a .wmtheme.json scene defines into the editable fields. */
     private void applyPreset(File file) {
+        followSwitch.setChecked(false);
         try {
             String json = readText(file);
             long accent = jsonLong(json, "accent", -1L);

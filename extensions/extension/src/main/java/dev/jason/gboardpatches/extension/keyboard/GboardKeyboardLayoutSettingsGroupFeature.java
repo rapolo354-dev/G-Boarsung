@@ -54,6 +54,7 @@ public final class GboardKeyboardLayoutSettingsGroupFeature
                         new GboardAmoledBlackSettingsFeature(context),
                         new GboardCustomThemeSettingsFeature(context),
                         new GboardCustomStickersSettingsFeature(context),
+                        new GboardThemeStudioEntryFeature(),
                         // 2. Toolbars & Suggestions
                         new GboardSecondToolbarSettingsFeature(context),
                         new GboardToolbarRoundChipsSettingsFeature(context),

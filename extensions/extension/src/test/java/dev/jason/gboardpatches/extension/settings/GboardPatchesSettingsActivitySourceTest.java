@@ -9,6 +9,22 @@ import java.nio.file.Path;
 
 public final class GboardPatchesSettingsActivitySourceTest {
     @Test
+    public void whatsNewIsAvailableManuallyButNeverShownAutomaticallyOnActivityLaunch()
+            throws Exception {
+        String source = readSource(
+                "src/main/java/dev/jason/gboardpatches/extension/settings/"
+                        + "GboardPatchesSettingsActivity.java");
+        String onCreate = extractMethod(
+                source, "protected void onCreate(Bundle savedInstanceState)");
+        String rootSections = extractMethod(
+                source,
+                "private static List<GboardPatchesSettingsContract.Section> buildRootSections(");
+
+        Assert.assertFalse(onCreate.contains("GboardWhatsNewSheet.maybeShow("));
+        Assert.assertTrue(rootSections.contains("GboardWhatsNewSheet.show(a, dark)"));
+    }
+
+    @Test
     public void activityRendersSectionsStatusBlocksAndExplicitPreviewAffordances()
             throws Exception {
         String source = readSource(

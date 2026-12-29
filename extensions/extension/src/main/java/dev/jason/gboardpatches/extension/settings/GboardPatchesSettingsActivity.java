@@ -289,7 +289,6 @@ public final class GboardPatchesSettingsActivity extends Activity
             setContentView(contentView);
             installWindowInsetsHandling(contentView);
             registerBackCallback();
-            contentView.post(() -> GboardWhatsNewSheet.maybeShow(this, palette.nightMode));
         } catch (Throwable throwable) {
             showFatalFallbackScreen("Failed to initialize patches settings activity", throwable);
         }

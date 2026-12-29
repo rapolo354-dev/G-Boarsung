@@ -1,0 +1,39 @@
+diff --git a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
+index 940de0a..b1be825 100644
+--- a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
++++ b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
+@@ -289,7 +289,6 @@ public final class GboardPatchesSettingsActivity extends Activity
+             setContentView(contentView);
+             installWindowInsetsHandling(contentView);
+             registerBackCallback();
+-            contentView.post(() -> GboardWhatsNewSheet.maybeShow(this, palette.nightMode));
+         } catch (Throwable throwable) {
+             showFatalFallbackScreen("Failed to initialize patches settings activity", throwable);
+         }
+diff --git a/extensions/extension/src/test/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivitySourceTest.java b/extensions/extension/src/test/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivitySourceTest.java
+index 4fdf377..cfe4604 100644
+--- a/extensions/extension/src/test/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivitySourceTest.java
++++ b/extensions/extension/src/test/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivitySourceTest.java
+@@ -8,6 +8,22 @@ import java.nio.file.Files;
+ import java.nio.file.Path;
+ 
+ public final class GboardPatchesSettingsActivitySourceTest {
++    @Test
++    public void whatsNewIsAvailableManuallyButNeverShownAutomaticallyOnActivityLaunch()
++            throws Exception {
++        String source = readSource(
++                "src/main/java/dev/jason/gboardpatches/extension/settings/"
++                        + "GboardPatchesSettingsActivity.java");
++        String onCreate = extractMethod(
++                source, "protected void onCreate(Bundle savedInstanceState)");
++        String rootSections = extractMethod(
++                source,
++                "private static List<GboardPatchesSettingsContract.Section> buildRootSections(");
++
++        Assert.assertFalse(onCreate.contains("GboardWhatsNewSheet.maybeShow("));
++        Assert.assertTrue(rootSections.contains("GboardWhatsNewSheet.show(a, dark)"));
++    }
++
+     @Test
+     public void activityRendersSectionsStatusBlocksAndExplicitPreviewAffordances()
+             throws Exception {

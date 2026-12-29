@@ -1,0 +1,1037 @@
+--- a/extensions/extension/src/main/java/dev/custom/gboardpatches/ui/KeyboardThemeStudioActivity.java
++++ b/extensions/extension/src/main/java/dev/custom/gboardpatches/ui/KeyboardThemeStudioActivity.java
+@@ -69,9 +69,7 @@
+     private LinearLayout previewRow;
+     private TextView fontLabel;
+     private TextView packLabel;
+-    private TextView previewQ;
+-    private TextView previewW;
+-    private TextView previewE;
++    private final List<TextView> previewKeys = new ArrayList<TextView>();
+ 
+     private String fontPath;
+     private Typeface previewTypeface;
+@@ -96,352 +94,321 @@
+     }
+ 
+     private View buildScreen() {
+-        int padding = dp(20);
+-
++        int padding = dp(16);
+         LinearLayout root = new LinearLayout(this);
+         root.setOrientation(LinearLayout.VERTICAL);
+-        root.setBackgroundColor(Color.parseColor("#121212"));
+-        root.setPadding(padding, padding, padding, padding);
++        root.setBackgroundColor(Color.parseColor("#F7F2FA"));
++        root.setPadding(padding, dp(22), padding, dp(24));
+ 
+         TextView title = new TextView(this);
+-        title.setText("Theme Builder");
+-        title.setTextColor(Color.WHITE);
+-        title.setTextSize(24f);
++        title.setText("Editor de temas");
++        title.setTextColor(Color.parseColor("#211A24"));
++        title.setTextSize(27f);
++        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+         root.addView(title);
+ 
+         TextView subtitle = new TextView(this);
+-        subtitle.setText("Colours, radius and font apply to Gboard keys while the theme is enabled.");
+-        subtitle.setTextColor(Color.parseColor("#B0B0B0"));
++        subtitle.setText("Diseña los colores, las formas y los detalles de tu teclado.");
++        subtitle.setTextColor(Color.parseColor("#625B66"));
+         subtitle.setTextSize(14f);
+-        subtitle.setPadding(0, dp(4), 0, dp(16));
++        subtitle.setPadding(0, dp(5), 0, dp(16));
+         root.addView(subtitle);
+ 
++        LinearLayout expressive = sectionCard(root, "Expressive · editor de temas",
++            "Crea una apariencia automáticamente a partir de los colores del sistema o de una imagen.");
+         enabledSwitch = new Switch(this);
+-        enabledSwitch.setText("Enable custom key theme");
+-        enabledSwitch.setTextColor(Color.WHITE);
++        enabledSwitch.setText("Activar tema personalizado de teclas");
++        enabledSwitch.setTextColor(Color.parseColor("#211A24"));
++        enabledSwitch.setTextSize(15f);
+         enabledSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+-            @Override
+-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
++            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                 renderPreview();
+             }
+         });
+-        root.addView(enabledSwitch);
++        expressive.addView(enabledSwitch, matchWrap());
+ 
+-        Button fullWallpaper = new Button(this);
+-        fullWallpaper.setText("Tema completo: colores del fondo");
++        addSectionCaption(expressive, "TEMA COMPLETO DE GBOARD");
++        Button fullWallpaper = addActionButton(expressive, "Aplicar tema completo · fondo de pantalla");
+         fullWallpaper.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
++            @Override public void onClick(View v) {
+                 if (android.os.Build.VERSION.SDK_INT < 31) {
+                     Toast.makeText(KeyboardThemeStudioActivity.this,
+-                        "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
++                        "Se necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
+                     return;
+                 }
+                 applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this), true);
+             }
+         });
+-        root.addView(fullWallpaper);
+-
+-        Button fullImage = new Button(this);
+-        fullImage.setText("Tema completo: colores de una imagen");
++        Button fullImage = addActionButton(expressive, "Aplicar tema completo · elegir imagen");
+         fullImage.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
++            @Override public void onClick(View v) {
+                 startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+-                    .addCategory(Intent.CATEGORY_OPENABLE)
+-                    .setType("image/*"), REQUEST_ZIP_IMAGE);
++                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQUEST_ZIP_IMAGE);
+             }
+         });
+-        root.addView(fullImage);
+ 
+-        Button fromWallpaper = new Button(this);
+-        fromWallpaper.setText("Expressive: colores del fondo");
++        addSectionCaption(expressive, "COLORES EXPRESSIVE PARA LAS TECLAS");
++        Button fromWallpaper = addActionButton(expressive, "Expressive · fondo de pantalla");
+         fromWallpaper.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
++            @Override public void onClick(View v) {
+                 ExpressivePalette palette = ExpressivePalette.fromWallpaper(KeyboardThemeStudioActivity.this);
+                 if (palette == null) {
+                     Toast.makeText(KeyboardThemeStudioActivity.this,
+-                        "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
++                        "Se necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
+                     return;
+                 }
+                 fillPalette(palette);
+                 followSwitch.setChecked(true);
+             }
+         });
+-        root.addView(fromWallpaper);
+-
+-        Button fromImage = new Button(this);
+-        fromImage.setText("Expressive: colores de una imagen");
++        Button fromImage = addActionButton(expressive, "Expressive · elegir imagen");
+         fromImage.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
++            @Override public void onClick(View v) {
+                 Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+-                    .addCategory(Intent.CATEGORY_OPENABLE)
+-                    .setType("image/*");
++                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+                 startActivityForResult(pick, REQUEST_IMAGE);
+             }
+         });
+-        root.addView(fromImage);
+-
+         followSwitch = new Switch(this);
+-        followSwitch.setText("Cambiar solo con el fondo de pantalla");
+-        followSwitch.setTextColor(Color.WHITE);
+-        root.addView(followSwitch);
+-
+-        accentField = addColorField(root, "Accent colour", "#4285F4");
+-        backgroundField = addColorField(root, "Key background", "#202124");
+-        textField = addColorField(root, "Key text", "#FFFFFF");
++        followSwitch.setText("Actualizar los colores al cambiar el fondo de pantalla");
++        followSwitch.setTextColor(Color.parseColor("#211A24"));
++        followSwitch.setTextSize(14f);
++        LinearLayout.LayoutParams followParams = matchWrap();
++        followParams.topMargin = dp(8);
++        expressive.addView(followSwitch, followParams);
++
++        LinearLayout manual = sectionCard(root, "Editor manual del tema",
++            "Ajusta cada color y cada detalle. Los campos opcionales vacíos conservan el valor de Gboard.");
++        accentField = addColorField(manual, "Color de acento", "#4285F4");
++        backgroundField = addColorField(manual, "Fondo de las teclas", "#202124");
++        textField = addColorField(manual, "Color del texto de las teclas", "#FFFFFF");
+ 
+         radiusLabel = new TextView(this);
+-        radiusLabel.setTextColor(Color.WHITE);
++        radiusLabel.setTextColor(Color.parseColor("#302A35"));
+         radiusLabel.setTextSize(14f);
+-        radiusLabel.setPadding(0, dp(12), 0, 0);
+-        root.addView(radiusLabel);
+-
++        radiusLabel.setPadding(0, dp(16), 0, dp(2));
++        manual.addView(radiusLabel);
+         radiusSlider = new SeekBar(this);
+         radiusSlider.setMax(32);
+         radiusSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+-            @Override
+-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+-                renderPreview();
+-            }
+-
+-            @Override
+-            public void onStartTrackingTouch(SeekBar seekBar) {
+-            }
+-
+-            @Override
+-            public void onStopTrackingTouch(SeekBar seekBar) {
+-            }
+-        });
+-        root.addView(radiusSlider);
+-
+-        TextView advancedLabel = new TextView(this);
+-        advancedLabel.setText("Advanced colours (blank = keep Gboard's)");
+-        advancedLabel.setTextColor(Color.parseColor("#B0B0B0"));
+-        advancedLabel.setTextSize(13f);
+-        advancedLabel.setPadding(0, dp(20), 0, 0);
+-        root.addView(advancedLabel);
+-
+-        boardField = addOptionalColorField(root, "Board background", "#FF121212");
+-        modifierBgField = addOptionalColorField(root, "Modifier key background", "#FF2A2C2E");
+-        modifierTextField = addOptionalColorField(root, "Modifier key text", "#FFDDDDDD");
+-        enterBgField = addOptionalColorField(root, "Enter key background", "#FF178A8C");
+-        enterTextField = addOptionalColorField(root, "Enter key text", "#FFFFFFFF");
+-        pressedField = addOptionalColorField(root, "Pressed key background", "#FF3C4043");
+-        borderColorField = addOptionalColorField(root, "Border colour", "#FF178A8C");
+-
+-        TextView borderCaption = new TextView(this);
+-        borderCaption.setText("Border width (dp, blank = 2)");
+-        borderCaption.setTextColor(Color.parseColor("#B0B0B0"));
+-        borderCaption.setTextSize(13f);
+-        borderCaption.setPadding(0, dp(12), 0, dp(2));
+-        root.addView(borderCaption);
++            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) { renderPreview(); }
++            @Override public void onStartTrackingTouch(SeekBar seekBar) { }
++            @Override public void onStopTrackingTouch(SeekBar seekBar) { }
++        });
++        manual.addView(radiusSlider, matchWrap());
++
++        addSectionCaption(manual, "COLORES AVANZADOS");
++        boardField = addOptionalColorField(manual, "Fondo del teclado", "#FF121212");
++        modifierBgField = addOptionalColorField(manual, "Fondo de teclas modificadoras", "#FF2A2C2E");
++        modifierTextField = addOptionalColorField(manual, "Texto de teclas modificadoras", "#FFDDDDDD");
++        enterBgField = addOptionalColorField(manual, "Fondo de la tecla Intro", "#FF178A8C");
++        enterTextField = addOptionalColorField(manual, "Texto de la tecla Intro", "#FFFFFFFF");
++        pressedField = addOptionalColorField(manual, "Fondo de tecla presionada", "#FF3C4043");
++        borderColorField = addOptionalColorField(manual, "Color del borde", "#FF178A8C");
+ 
++        TextView borderCaption = addSectionCaption(manual, "GROSOR DEL BORDE (DP · VACÍO = 2)");
+         borderWidthField = new EditText(this);
+         borderWidthField.setSingleLine(true);
+         borderWidthField.setInputType(InputType.TYPE_CLASS_NUMBER);
+-        borderWidthField.setTextColor(Color.WHITE);
++        styleInput(borderWidthField);
+         borderWidthField.addTextChangedListener(new TextWatcher() {
+-            @Override
+-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+-            }
+-
+-            @Override
+-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+-                renderPreview();
+-            }
+-
+-            @Override
+-            public void afterTextChanged(Editable s) {
+-            }
+-        });
+-        root.addView(borderWidthField);
+-
+-        TextView fontCaption = new TextView(this);
+-        fontCaption.setText("Key font (.ttf / .otf)");
+-        fontCaption.setTextColor(Color.parseColor("#B0B0B0"));
+-        fontCaption.setTextSize(13f);
+-        fontCaption.setPadding(0, dp(16), 0, dp(2));
+-        root.addView(fontCaption);
+-
+-        fontLabel = new TextView(this);
+-        fontLabel.setTextColor(Color.WHITE);
+-        fontLabel.setTextSize(14f);
+-        fontLabel.setPadding(0, 0, 0, dp(6));
+-        root.addView(fontLabel);
+-
+-        LinearLayout fontActions = new LinearLayout(this);
+-        fontActions.setOrientation(LinearLayout.HORIZONTAL);
+-
+-        Button pickFont = new Button(this);
+-        pickFont.setText("Pick font file");
++            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
++            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { renderPreview(); }
++            @Override public void afterTextChanged(Editable s) { }
++        });
++        manual.addView(borderWidthField, matchWrap());
++
++        addSectionCaption(manual, "TIPOGRAFÍA DE LAS TECLAS");
++        fontLabel = addStatusLabel(manual);
++        LinearLayout fontActions = actionRow(manual);
++        Button pickFont = addActionButton(fontActions, "Elegir fuente");
+         pickFont.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                pickFontFile();
+-            }
++            @Override public void onClick(View v) { pickFontFile(); }
+         });
+-        fontActions.addView(pickFont, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-
+-        Button clearFont = new Button(this);
+-        clearFont.setText("Gboard font");
++        Button clearFont = addActionButton(fontActions, "Fuente de Gboard");
+         clearFont.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                fontPath = null;
+-                previewTypeface = null;
+-                updateFontLabel();
+-                renderPreview();
++            @Override public void onClick(View v) {
++                fontPath = null; previewTypeface = null; updateFontLabel(); renderPreview();
+             }
+         });
+-        fontActions.addView(clearFont, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-        root.addView(fontActions);
+-
+-        TextView packCaption = new TextView(this);
+-        packCaption.setText("Keyboard icon pack (.wmicons.zip)");
+-        packCaption.setTextColor(Color.parseColor("#B0B0B0"));
+-        packCaption.setTextSize(13f);
+-        packCaption.setPadding(0, dp(16), 0, dp(2));
+-        root.addView(packCaption);
+-
+-        packLabel = new TextView(this);
+-        packLabel.setTextColor(Color.WHITE);
+-        packLabel.setTextSize(14f);
+-        packLabel.setPadding(0, 0, 0, dp(6));
+-        root.addView(packLabel);
+ 
+-        LinearLayout packActions = new LinearLayout(this);
+-        packActions.setOrientation(LinearLayout.HORIZONTAL);
+-
+-        Button pickPack = new Button(this);
+-        pickPack.setText("Import pack");
++        addSectionCaption(manual, "PAQUETE DE ICONOS DEL TECLADO (.WMICONS.ZIP)");
++        packLabel = addStatusLabel(manual);
++        LinearLayout packActions = actionRow(manual);
++        Button pickPack = addActionButton(packActions, "Importar paquete");
+         pickPack.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                pickIconPack();
+-            }
++            @Override public void onClick(View v) { pickIconPack(); }
+         });
+-        packActions.addView(pickPack, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-
+-        Button clearPack = new Button(this);
+-        clearPack.setText("Remove pack");
++        Button clearPack = addActionButton(packActions, "Quitar paquete");
+         clearPack.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                clearIconPack();
+-            }
++            @Override public void onClick(View v) { clearIconPack(); }
+         });
+-        packActions.addView(clearPack, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-        root.addView(packActions);
+-
+-        TextView themeCaption = new TextView(this);
+-        themeCaption.setText("Imported themes (.wmtheme.json)");
+-        themeCaption.setTextColor(Color.parseColor("#B0B0B0"));
+-        themeCaption.setTextSize(13f);
+-        themeCaption.setPadding(0, dp(16), 0, dp(2));
+-        root.addView(themeCaption);
+ 
+-        Button importThemes = new Button(this);
+-        importThemes.setText("Import themes (zip or .json)");
++        addSectionCaption(manual, "TEMAS IMPORTADOS (.WMTHEME.JSON)");
++        Button importThemes = addActionButton(manual, "Importar temas (ZIP o JSON)");
+         importThemes.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                pickThemeFiles();
+-            }
++            @Override public void onClick(View v) { pickThemeFiles(); }
+         });
+-        root.addView(importThemes);
+-
+-        Button importFolder = new Button(this);
+-        importFolder.setText("Import themes folder");
++        Button importFolder = addActionButton(manual, "Importar carpeta de temas");
+         importFolder.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                pickThemeFolder();
+-            }
++            @Override public void onClick(View v) { pickThemeFolder(); }
+         });
+-        root.addView(importFolder);
+-
+-        LinearLayout saveExport = new LinearLayout(this);
+-        saveExport.setOrientation(LinearLayout.HORIZONTAL);
+-        saveExport.setPadding(0, dp(6), 0, 0);
+ 
+-        Button saveTheme = new Button(this);
+-        saveTheme.setText("Save theme");
++        LinearLayout saveExport = actionRow(manual);
++        Button saveTheme = addActionButton(saveExport, "Guardar tema");
+         saveTheme.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                promptForThemeName();
+-            }
++            @Override public void onClick(View v) { promptForThemeName(); }
+         });
+-        saveExport.addView(saveTheme, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-
+-        Button exportTheme = new Button(this);
+-        exportTheme.setText("Export theme");
++        Button exportTheme = addActionButton(saveExport, "Exportar tema");
+         exportTheme.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                exportTheme();
+-            }
++            @Override public void onClick(View v) { exportTheme(); }
+         });
+-        saveExport.addView(exportTheme, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-        root.addView(saveExport);
+-
+-        // A plain container, not a ListView: a scrolling list nested in this ScrollView cannot be
+-        // dragged, which would hide every theme past the first few rows.
+         themeContainer = new LinearLayout(this);
+         themeContainer.setOrientation(LinearLayout.VERTICAL);
+-        LinearLayout.LayoutParams listParams = new LinearLayout.LayoutParams(
+-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+-        listParams.setMargins(0, dp(8), 0, 0);
+-        root.addView(themeContainer, listParams);
+-
+-        TextView previewLabel = new TextView(this);
+-        previewLabel.setText("Preview");
+-        previewLabel.setTextColor(Color.parseColor("#B0B0B0"));
+-        previewLabel.setTextSize(14f);
+-        previewLabel.setPadding(0, dp(16), 0, dp(8));
+-        root.addView(previewLabel);
++        manual.addView(themeContainer, matchWrap());
+ 
++        LinearLayout previewCard = sectionCard(root, "Vista previa del teclado",
++            "Previsualización aproximada de la distribución y los colores aplicados.");
+         previewRow = new LinearLayout(this);
+-        previewRow.setOrientation(LinearLayout.HORIZONTAL);
+-        previewRow.setPadding(dp(6), dp(6), dp(6), dp(6));
+-        previewQ = addPreviewKey(previewRow, "Q");
+-        previewW = addPreviewKey(previewRow, "W");
+-        previewE = addPreviewKey(previewRow, "E");
+-        root.addView(previewRow);
+-
+-        LinearLayout actions = new LinearLayout(this);
+-        actions.setOrientation(LinearLayout.HORIZONTAL);
+-        actions.setPadding(0, dp(24), 0, 0);
++        previewRow.setOrientation(LinearLayout.VERTICAL);
++        previewRow.setPadding(dp(7), dp(10), dp(7), dp(10));
++        previewRow.setBackground(roundRect("#E8E0EA", 22, "#00000000", 0));
++        previewCard.addView(previewRow, matchWrap());
++        addKeyboardPreviewRow("QWERTYUIOP", previewRow, false);
++        addKeyboardPreviewRow("ASDFGHJKL", previewRow, false);
++        addKeyboardPreviewRow("⇧ZXCVBNM⌫", previewRow, false);
++        addKeyboardPreviewRow("?123   ,      Español      .    ↵", previewRow, true);
+ 
+-        Button save = new Button(this);
+-        save.setText("Save & apply");
++        LinearLayout actions = actionRow(root);
++        Button save = addActionButton(actions, "Guardar y aplicar");
+         save.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                saveValues();
+-            }
++            @Override public void onClick(View v) { saveValues(); }
+         });
+-        actions.addView(save, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-
+-        Button reset = new Button(this);
+-        reset.setText("Reset");
++        Button reset = addActionButton(actions, "Restablecer");
+         reset.setOnClickListener(new View.OnClickListener() {
+-            @Override
+-            public void onClick(View v) {
+-                resetValues();
+-            }
++            @Override public void onClick(View v) { resetValues(); }
+         });
+-        actions.addView(reset, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+-        root.addView(actions);
+ 
+         ScrollView scroll = new ScrollView(this);
++        scroll.setFillViewport(true);
++        scroll.setBackgroundColor(Color.parseColor("#F7F2FA"));
+         scroll.addView(root);
+         return scroll;
+     }
+ 
++    private LinearLayout sectionCard(LinearLayout parent, String heading, String description) {
++        LinearLayout card = new LinearLayout(this);
++        card.setOrientation(LinearLayout.VERTICAL);
++        card.setPadding(dp(17), dp(16), dp(17), dp(18));
++        card.setBackground(roundRect("#FFFEFF", 26, "#FFE5DDEA", 1));
++        LinearLayout.LayoutParams params = matchWrap();
++        params.bottomMargin = dp(14);
++        parent.addView(card, params);
++        TextView title = new TextView(this);
++        title.setText(heading);
++        title.setTextColor(Color.parseColor("#34263A"));
++        title.setTextSize(19f);
++        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
++        card.addView(title, matchWrap());
++        TextView detail = new TextView(this);
++        detail.setText(description);
++        detail.setTextColor(Color.parseColor("#716875"));
++        detail.setTextSize(13f);
++        detail.setPadding(0, dp(4), 0, dp(12));
++        card.addView(detail, matchWrap());
++        return card;
++    }
++
++    private TextView addSectionCaption(LinearLayout parent, String label) {
++        TextView caption = new TextView(this);
++        caption.setText(label);
++        caption.setTextColor(Color.parseColor("#77617F"));
++        caption.setTextSize(11f);
++        caption.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
++        caption.setPadding(0, dp(15), 0, dp(5));
++        parent.addView(caption, matchWrap());
++        return caption;
++    }
++
++    private TextView addStatusLabel(LinearLayout parent) {
++        TextView label = new TextView(this);
++        label.setTextColor(Color.parseColor("#342D38"));
++        label.setTextSize(14f);
++        label.setPadding(0, dp(2), 0, dp(6));
++        parent.addView(label, matchWrap());
++        return label;
++    }
++
++    private LinearLayout actionRow(LinearLayout parent) {
++        LinearLayout row = new LinearLayout(this);
++        row.setOrientation(LinearLayout.HORIZONTAL);
++        LinearLayout.LayoutParams params = matchWrap();
++        params.topMargin = dp(5);
++        parent.addView(row, params);
++        return row;
++    }
++
++    private Button addActionButton(LinearLayout parent, String label) {
++        Button button = new Button(this);
++        button.setText(label);
++        button.setAllCaps(false);
++        button.setTextSize(13f);
++        button.setTextColor(Color.parseColor("#302238"));
++        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
++        button.setPadding(dp(10), dp(7), dp(10), dp(7));
++        button.setBackground(roundRect("#FFE9DDF1", 18, "#00FFFFFF", 0));
++        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
++            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
++        params.topMargin = dp(5);
++        params.bottomMargin = dp(3);
++        if (parent.getOrientation() == LinearLayout.HORIZONTAL) {
++            params.width = 0;
++            params.weight = 1f;
++            params.setMargins(dp(3), dp(3), dp(3), dp(3));
++        }
++        parent.addView(button, params);
++        return button;
++    }
++
++    private LinearLayout.LayoutParams matchWrap() {
++        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
++            ViewGroup.LayoutParams.WRAP_CONTENT);
++    }
++
++    private GradientDrawable roundRect(String fill, int radius, String stroke, int width) {
++        GradientDrawable drawable = new GradientDrawable();
++        drawable.setColor(Color.parseColor(fill));
++        drawable.setCornerRadius(dp(radius));
++        if (width > 0) drawable.setStroke(dp(width), Color.parseColor(stroke));
++        return drawable;
++    }
++
++    private void styleInput(EditText field) {
++        field.setSingleLine(true);
++        field.setTextColor(Color.parseColor("#241E28"));
++        field.setHintTextColor(Color.parseColor("#8A818D"));
++        field.setTextSize(15f);
++        field.setPadding(dp(13), dp(9), dp(13), dp(9));
++        field.setBackground(roundRect("#F5EFF7", 14, "#FFE1D7E5", 1));
++    }
++
++    private void addKeyboardPreviewRow(String labels, LinearLayout parent, boolean bottom) {
++        LinearLayout row = new LinearLayout(this);
++        row.setOrientation(LinearLayout.HORIZONTAL);
++        LinearLayout.LayoutParams rowParams = matchWrap();
++        rowParams.bottomMargin = dp(6);
++        parent.addView(row, rowParams);
++        if (bottom) {
++            String[] parts = {"?123", ",", "Español", ".", "↵"};
++            for (int i = 0; i < parts.length; i++) addPreviewKey(row, parts[i], i == 2 ? 2.8f : 1f, true);
++        } else {
++            for (int i = 0; i < labels.length(); i++) {
++                String value = labels.substring(i, i + 1);
++                addPreviewKey(row, value, 1f, value.equals("⇧") || value.equals("⌫"));
++            }
++        }
++    }
++
+     private EditText addColorField(LinearLayout parent, String label, String initial) {
+         TextView caption = new TextView(this);
+         caption.setText(label + " (#AARRGGBB)");
+@@ -452,9 +419,8 @@
+ 
+         EditText field = new EditText(this);
+         field.setText(initial);
+-        field.setSingleLine(true);
+         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+-        field.setTextColor(Color.WHITE);
++        styleInput(field);
+         field.addTextChangedListener(new TextWatcher() {
+             @Override
+             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+@@ -473,15 +439,16 @@
+         return field;
+     }
+ 
+-    private TextView addPreviewKey(LinearLayout row, String label) {
++    private TextView addPreviewKey(LinearLayout row, String label, float weight, boolean special) {
+         TextView key = new TextView(this);
+         key.setText(label);
+         key.setGravity(Gravity.CENTER);
+-        key.setTextSize(18f);
+-        LinearLayout.LayoutParams params =
+-            new LinearLayout.LayoutParams(0, dp(56), 1f);
+-        params.setMargins(dp(4), 0, dp(4), 0);
++        key.setTextSize(special ? 10f : 15f);
++        key.setSingleLine(true);
++        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(43), weight);
++        params.setMargins(dp(2), 0, dp(2), 0);
+         row.addView(key, params);
++        previewKeys.add(key);
+         return key;
+     }
+ 
+@@ -572,7 +539,7 @@
+         Integer background = parseColor(backgroundField);
+         Integer text = parseColor(textField);
+         if (accent == null || background == null || text == null) {
+-            Toast.makeText(this, "Use colours like #FF4285F4", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "Usa un color con formato #FF4285F4", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         SharedPreferences.Editor editor = prefs.edit()
+@@ -612,7 +579,7 @@
+         editor.putBoolean(ExpressivePalette.KEY_FOLLOW, followSwitch.isChecked());
+         editor.remove("expressive_stamp");
+         editor.apply();
+-        Toast.makeText(this, "Theme saved", Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Tema guardado", Toast.LENGTH_SHORT).show();
+         renderPreview();
+         finish();
+     }
+@@ -654,7 +621,7 @@
+         int shownText = on ? text : Color.WHITE;
+ 
+         if (radiusLabel != null) {
+-            radiusLabel.setText("Corner radius: " + radius + "dp");
++            radiusLabel.setText("Redondeo de las teclas: " + radius + " dp");
+         }
+         Integer border = parseColor(borderColorField);
+         int strokeColor = border != null ? border : accent;
+@@ -670,12 +637,31 @@
+         }
+         Integer board = parseColor(boardField);
+         if (previewRow != null) {
+-            previewRow.setBackgroundColor(on && board != null ? board : Color.TRANSPARENT);
++            previewRow.setBackground(on && board != null
++                ? roundRect(toHex(board), 22, "#00000000", 0)
++                : roundRect("#E8E0EA", 22, "#00000000", 0));
++        }
++
++        Integer modifier = parseColor(modifierBgField);
++        Integer modifierText = parseColor(modifierTextField);
++        Integer enter = parseColor(enterBgField);
++        Integer enterText = parseColor(enterTextField);
++        for (TextView key : previewKeys) {
++            String label = key.getText().toString();
++            int keyBackground = shownBackground;
++            if ("⇧".equals(label) || "⌫".equals(label) || "?123".equals(label) || ",".equals(label) || ".".equals(label)) {
++                if (modifier != null) keyBackground = modifier;
++            }
++            int keyText = shownText;
++            if (("⇧".equals(label) || "⌫".equals(label) || "?123".equals(label)) && modifierText != null) {
++                keyText = modifierText;
++            }
++            if ("↵".equals(label)) {
++                if (enter != null) keyBackground = enter;
++                if (enterText != null) keyText = enterText;
++            }
++            styleKey(key, keyBackground, keyText, strokeColor, strokeWidth, radius, on);
+         }
+-
+-        styleKey(previewQ, shownBackground, shownText, strokeColor, strokeWidth, radius, on);
+-        styleKey(previewW, shownBackground, shownText, strokeColor, strokeWidth, radius, on);
+-        styleKey(previewE, shownBackground, shownText, strokeColor, strokeWidth, radius, on);
+     }
+ 
+     private void styleKey(TextView key, int background, int text, int accent, int strokeWidth,
+@@ -705,7 +691,7 @@
+         try {
+             startActivityForResult(intent, REQUEST_FONT);
+         } catch (Throwable missingPicker) {
+-            Toast.makeText(this, "No file picker available", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No hay un selector de archivos disponible", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -767,12 +753,12 @@
+         }
+         String copied = copyFontIntoAppStorage(uri);
+         if (copied == null) {
+-            Toast.makeText(this, "Could not read that font", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo leer la fuente", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         Typeface loaded = loadTypeface(copied);
+         if (loaded == null) {
+-            Toast.makeText(this, "That file is not a usable font", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "El archivo no contiene una fuente válida", Toast.LENGTH_SHORT).show();
+             new File(copied).delete();
+             return;
+         }
+@@ -780,7 +766,7 @@
+         previewTypeface = loaded;
+         updateFontLabel();
+         renderPreview();
+-        Toast.makeText(this, "Font selected - tap Save & apply", Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Fuente seleccionada. Pulsa Guardar y aplicar.", Toast.LENGTH_SHORT).show();
+     }
+ 
+     /** Copies the picked document into app storage so Gboard can read it after a reboot. */
+@@ -839,14 +825,14 @@
+         try {
+             startActivityForResult(intent, REQUEST_THEMES);
+         } catch (Throwable missingPicker) {
+-            Toast.makeText(this, "No file picker available", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No hay un selector de archivos disponible", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+     private EditText addOptionalColorField(LinearLayout parent, String label, String hint) {
+         EditText field = addColorField(parent, label, "");
+         field.setHint(hint);
+-        field.setHintTextColor(Color.parseColor("#666666"));
++        styleInput(field);
+         return field;
+     }
+ 
+@@ -878,29 +864,29 @@
+         input.setSingleLine(true);
+         input.setTextColor(Color.BLACK);   // the dialog surface is light, so keep the name readable
+         input.setHintTextColor(Color.GRAY);
+-        input.setHint("Theme name");
++        input.setHint("Nombre del tema");
+         new AlertDialog.Builder(this)
+-            .setTitle("Save theme")
+-            .setMessage("Saved themes appear in the list and are never overwritten.")
++            .setTitle("Guardar tema")
++            .setMessage("Los temas guardados aparecerán en la lista y nunca se sobrescribirán.")
+             .setView(input)
+-            .setPositiveButton("Save", new DialogInterface.OnClickListener() {
++            .setPositiveButton("Guardar", new DialogInterface.OnClickListener() {
+                 @Override
+                 public void onClick(DialogInterface dialog, int which) {
+                     saveThemeAsPreset(input.getText() == null ? "" : input.getText().toString());
+                 }
+             })
+-            .setNegativeButton("Cancel", null)
++            .setNegativeButton("Cancelar", null)
+             .show();
+     }
+ 
+     private void saveThemeAsPreset(String requested) {
+         String name = requested == null ? "" : requested.trim();
+         if (name.length() == 0) {
+-            name = "My theme";
++            name = "Mi tema";
+         }
+         File target = uniqueThemeFile(name);
+         if (!writeText(target, buildThemeJson(name))) {
+-            Toast.makeText(this, "Could not save the theme", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo guardar el tema", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         currentThemeName = name;
+@@ -910,7 +896,7 @@
+         if (shown.endsWith(".json")) {
+             shown = shown.substring(0, shown.length() - 5);
+         }
+-        Toast.makeText(this, "Saved as " + shown, Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Guardado como " + shown, Toast.LENGTH_SHORT).show();
+     }
+ 
+     /** Never overwrites: an existing name gets a "(2)", "(3)"… suffix instead. */
+@@ -934,14 +920,14 @@
+             }
+         }
+         String result = cleaned.toString().trim();
+-        return result.length() == 0 ? "theme" : result;
++        return result.length() == 0 ? "tema" : result;
+     }
+ 
+     /** File name for the exported scene, taken from the theme itself. */
+     private String exportFileName() {
+         String name = currentThemeName;
+         if (name == null || name.trim().length() == 0) {
+-            name = "My theme";
++            name = "Mi tema";
+         }
+         return sanitizeFileName(name) + ".wmtheme.json";
+     }
+@@ -954,7 +940,7 @@
+         try {
+             startActivityForResult(intent, REQUEST_EXPORT);
+         } catch (Throwable missingPicker) {
+-            Toast.makeText(this, "No file saver available", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No hay un selector de destino disponible", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -980,9 +966,9 @@
+             } finally {
+                 output.close();
+             }
+-            Toast.makeText(this, "Exported " + name, Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "Tema exportado: " + name, Toast.LENGTH_SHORT).show();
+         } catch (Throwable failed) {
+-            Toast.makeText(this, "Export failed", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo exportar el tema", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -1051,7 +1037,7 @@
+         try {
+             startActivityForResult(intent, REQUEST_TREE);
+         } catch (Throwable missingPicker) {
+-            Toast.makeText(this, "No folder picker available", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No hay un selector de carpetas disponible", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -1070,12 +1056,12 @@
+             String rootId = (String) treeDocId.invoke(null, treeUri);
+             imported = importThemeTreeChildren(treeUri, rootId, documents, 0);
+         } catch (Throwable failed) {
+-            Toast.makeText(this, "Could not read that folder", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo leer la carpeta", Toast.LENGTH_SHORT).show();
+         }
+         refreshThemeList();
+         Toast.makeText(this, imported == 0
+-            ? "No .wmtheme.json files found in that folder"
+-            : "Imported " + imported + " themes", Toast.LENGTH_SHORT).show();
++            ? "No se encontraron archivos .wmtheme.json en esa carpeta"
++            : "Importados: " + imported + " themes", Toast.LENGTH_SHORT).show();
+     }
+ 
+     private int importThemeTreeChildren(Uri treeUri, String documentId, Class<?> documents, int depth) {
+@@ -1139,7 +1125,7 @@
+             String name = displayName(uri, "theme.json").toLowerCase();
+             if (name.endsWith(".zip") || name.endsWith(".rar")) {
+                 if (name.endsWith(".rar")) {
+-                    Toast.makeText(this, "RAR is not supported - extract it first", Toast.LENGTH_LONG).show();
++                    Toast.makeText(this, "Los archivos RAR no son compatibles. Extráelos primero.", Toast.LENGTH_LONG).show();
+                     continue;
+                 }
+                 imported += importThemeZip(uri);
+@@ -1152,8 +1138,8 @@
+         }
+         refreshThemeList();
+         Toast.makeText(this, imported == 0
+-            ? "No .wmtheme.json files imported"
+-            : "Imported " + imported + " themes", Toast.LENGTH_SHORT).show();
++            ? "No se importaron archivos .wmtheme.json"
++            : "Importados: " + imported + " themes", Toast.LENGTH_SHORT).show();
+     }
+ 
+     private int importThemeZip(Uri uri) {
+@@ -1329,10 +1315,10 @@
+             currentThemeName = readThemeName(file);
+             prefs.edit().putString(KEY_THEME_NAME, readThemeName(file)).apply();
+             renderPreview();
+-            Toast.makeText(this, "Loaded " + readThemeName(file) + " - tap Save & apply",
++            Toast.makeText(this, "Tema cargado: " + readThemeName(file) + ". Pulsa Guardar y aplicar.",
+                 Toast.LENGTH_SHORT).show();
+         } catch (Throwable failed) {
+-            Toast.makeText(this, "Could not read that theme", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo leer el tema", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -1341,7 +1327,7 @@
+         final String name = readThemeName(file);
+         new AlertDialog.Builder(this)
+             .setTitle(name)
+-            .setItems(new String[] {"Edit in builder", "Rename", "Delete"},
++            .setItems(new String[] {"Editar tema", "Cambiar nombre", "Eliminar"},
+                 new DialogInterface.OnClickListener() {
+                     @Override
+                     public void onClick(DialogInterface dialog, int which) {
+@@ -1364,15 +1350,15 @@
+         input.setHintTextColor(Color.GRAY);
+         input.setText(current == null ? "" : current);
+         new AlertDialog.Builder(this)
+-            .setTitle("Rename theme")
++            .setTitle("Cambiar nombre del tema")
+             .setView(input)
+-            .setPositiveButton("Rename", new DialogInterface.OnClickListener() {
++            .setPositiveButton("Cambiar nombre", new DialogInterface.OnClickListener() {
+                 @Override
+                 public void onClick(DialogInterface dialog, int which) {
+                     renameTheme(file, input.getText() == null ? "" : input.getText().toString());
+                 }
+             })
+-            .setNegativeButton("Cancel", null)
++            .setNegativeButton("Cancelar", null)
+             .show();
+     }
+ 
+@@ -1380,7 +1366,7 @@
+     private void renameTheme(File file, String requested) {
+         String name = requested == null ? "" : requested.trim();
+         if (name.length() == 0) {
+-            Toast.makeText(this, "Name cannot be empty", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "El nombre no puede estar vacío", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         String oldName = readThemeName(file);
+@@ -1389,7 +1375,7 @@
+         String newBase = sanitizeFileName(name);
+         File target = newBase.equals(sanitizeFileName(oldName)) ? file : uniqueThemeFile(name);
+         if (!writeText(target, updated)) {
+-            Toast.makeText(this, "Could not rename the theme", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo cambiar el nombre del tema", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         if (!target.equals(file)) {
+@@ -1400,14 +1386,14 @@
+             prefs.edit().putString(KEY_THEME_NAME, name).apply();
+         }
+         refreshThemeList();
+-        Toast.makeText(this, "Renamed to " + readThemeName(target), Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Nuevo nombre: " + readThemeName(target), Toast.LENGTH_SHORT).show();
+     }
+ 
+     private void confirmDelete(final File file, final String name) {
+         new AlertDialog.Builder(this)
+-            .setTitle("Delete theme")
++            .setTitle("Eliminar tema")
+             .setMessage("\"" + name + "\" will be removed for good.")
+-            .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
++            .setPositiveButton("Eliminar", new DialogInterface.OnClickListener() {
+                 @Override
+                 public void onClick(DialogInterface dialog, int which) {
+                     if (file.delete()) {
+@@ -1417,14 +1403,14 @@
+                         }
+                         refreshThemeList();
+                         Toast.makeText(KeyboardThemeStudioActivity.this,
+-                            "Deleted " + name, Toast.LENGTH_SHORT).show();
++                            "Eliminado: " + name, Toast.LENGTH_SHORT).show();
+                     } else {
+                         Toast.makeText(KeyboardThemeStudioActivity.this,
+-                            "Could not delete that theme", Toast.LENGTH_SHORT).show();
++                            "No se pudo eliminar el tema", Toast.LENGTH_SHORT).show();
+                     }
+                 }
+             })
+-            .setNegativeButton("Cancel", null)
++            .setNegativeButton("Cancelar", null)
+             .show();
+     }
+ 
+@@ -1594,7 +1580,7 @@
+         try {
+             startActivityForResult(intent, REQUEST_PACK);
+         } catch (Throwable missingPicker) {
+-            Toast.makeText(this, "No file picker available", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No hay un selector de archivos disponible", Toast.LENGTH_SHORT).show();
+         }
+     }
+ 
+@@ -1604,12 +1590,12 @@
+         }
+         File directory = KeyboardIconPackRuntime.packDirectory(this);
+         if (!directory.isDirectory() && !directory.mkdirs()) {
+-            Toast.makeText(this, "Cannot create pack folder", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo crear la carpeta del paquete", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         File target = KeyboardIconPackRuntime.activePackFile(this);
+         if (!copyInto(uri, target)) {
+-            Toast.makeText(this, "Could not read that pack", Toast.LENGTH_SHORT).show();
++            Toast.makeText(this, "No se pudo leer el paquete", Toast.LENGTH_SHORT).show();
+             return;
+         }
+         String name = displayName(uri, "pack.wmicons.zip");
+@@ -1621,11 +1607,11 @@
+             new File(directory, KeyboardIconPackRuntime.ACTIVE_NAME_FILE).delete();
+             KeyboardIconPackRuntime.reload();
+             updatePackLabel();
+-            Toast.makeText(this, "No icons/*.png entries in that pack", Toast.LENGTH_LONG).show();
++            Toast.makeText(this, "El paquete no contiene archivos icons/*.png", Toast.LENGTH_LONG).show();
+             return;
+         }
+         updatePackLabel();
+-        Toast.makeText(this, "Applied " + icons + " icons", Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Iconos aplicados: " + icons + " iconos", Toast.LENGTH_SHORT).show();
+     }
+ 
+     private void clearIconPack() {
+@@ -1634,7 +1620,7 @@
+             KeyboardIconPackRuntime.ACTIVE_NAME_FILE).delete();
+         KeyboardIconPackRuntime.reload();
+         updatePackLabel();
+-        Toast.makeText(this, "Icon pack removed", Toast.LENGTH_SHORT).show();
++        Toast.makeText(this, "Paquete de iconos eliminado", Toast.LENGTH_SHORT).show();
+     }
+ 
+     private void writeActivePackName(String name) {
+@@ -1695,13 +1681,13 @@
+         }
+         File active = KeyboardIconPackRuntime.activePackFile(this);
+         if (!active.isFile()) {
+-            packLabel.setText("No icon pack imported");
++            packLabel.setText("No hay ningún paquete de iconos importado");
+             return;
+         }
+         KeyboardIconPackRuntime.reload();
+         String name = KeyboardIconPackRuntime.activePackName(this);
+         int icons = KeyboardIconPackRuntime.iconCount(this);
+-        packLabel.setText("Using " + name + " (" + icons + " icons)");
++        packLabel.setText("En uso: " + name + " (" + icons + " iconos)");
+     }
+ 
+     private void updateFontLabel() {
+@@ -1709,10 +1695,10 @@
+             return;
+         }
+         if (fontPath == null) {
+-            fontLabel.setText("Using Gboard's font");
++            fontLabel.setText("Usando la fuente de Gboard");
+             return;
+         }
+-        fontLabel.setText("Using " + new File(fontPath).getName());
++        fontLabel.setText("En uso: " + new File(fontPath).getName());
+     }
+ 
+     private static Typeface loadTypeface(String path) {

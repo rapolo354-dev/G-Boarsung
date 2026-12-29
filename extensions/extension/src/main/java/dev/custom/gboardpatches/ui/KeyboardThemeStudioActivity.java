@@ -128,7 +128,7 @@ public class KeyboardThemeStudioActivity extends Activity {
         root.addView(enabledSwitch);
 
         Button fullWallpaper = new Button(this);
-        fullWallpaper.setText("Guardar tema zip: colores del fondo");
+        fullWallpaper.setText("Tema completo: colores del fondo");
         fullWallpaper.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -137,13 +137,13 @@ public class KeyboardThemeStudioActivity extends Activity {
                         "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this));
+                applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this), true);
             }
         });
         root.addView(fullWallpaper);
 
         Button fullImage = new Button(this);
-        fullImage.setText("Guardar tema zip: colores de una imagen");
+        fullImage.setText("Tema completo: colores de una imagen");
         fullImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -485,7 +485,12 @@ public class KeyboardThemeStudioActivity extends Activity {
         return key;
     }
 
-    private void applyFullTheme(final int[] seeds) {
+    private void applyFullTheme(final int[] seeds, final boolean follow) {
+        // Saved key colours paint over themes; switch them off so the whole new theme shows.
+        prefs.edit()
+            .putBoolean(KeyboardThemeRuntime.KEY_ENABLED, false)
+            .putBoolean(ExpressivePalette.KEY_FOLLOW, false)
+            .apply();
         final android.content.Context app = getApplicationContext();
         Toast.makeText(this, "Creando tema...", Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() {
@@ -493,8 +498,8 @@ public class KeyboardThemeStudioActivity extends Activity {
             public void run() {
                 String message;
                 try {
-                    String name = ExpressiveZipTheme.save(app, seeds);
-                    message = "Guardado en Descargas: " + name + ". Importalo en Temas";
+                    ExpressiveZipTheme.apply(app, seeds, follow);
+                    message = "Tema aplicado y guardado en Descargas/Rapolo10dev-Gthemes";
                 } catch (Throwable failure) {
                     android.util.Log.w("GboardPatches", "Expressive theme failed", failure);
                     message = "No se pudo crear: " + failure.getMessage();
@@ -711,7 +716,7 @@ public class KeyboardThemeStudioActivity extends Activity {
                 try {
                     ExpressivePalette palette = ExpressivePalette.fromImage(this, data.getData());
                     if (palette != null) {
-                        applyFullTheme(palette.seeds);
+                        applyFullTheme(palette.seeds, false);
                     }
                 } catch (Throwable failure) {
                     Toast.makeText(this, "No se pudo leer la imagen", Toast.LENGTH_SHORT).show();

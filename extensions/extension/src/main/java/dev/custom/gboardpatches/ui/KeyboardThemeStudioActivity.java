@@ -45,6 +45,7 @@ public class KeyboardThemeStudioActivity extends Activity {
     private static final int REQUEST_TREE = 44;
     private static final int REQUEST_EXPORT = 45;
     private static final int REQUEST_IMAGE = 46;
+    private static final int REQUEST_ZIP_IMAGE = 47;
     /** Only themes written by this screen carry it, so imported scenes never sort as saved. */
     private static final String SAVED_MARKER = "\"studioSaved\": true";
 
@@ -125,6 +126,33 @@ public class KeyboardThemeStudioActivity extends Activity {
             }
         });
         root.addView(enabledSwitch);
+
+        Button fullWallpaper = new Button(this);
+        fullWallpaper.setText("Tema completo: colores del fondo");
+        fullWallpaper.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (android.os.Build.VERSION.SDK_INT < 31) {
+                    Toast.makeText(KeyboardThemeStudioActivity.this,
+                        "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this), true);
+            }
+        });
+        root.addView(fullWallpaper);
+
+        Button fullImage = new Button(this);
+        fullImage.setText("Tema completo: colores de una imagen");
+        fullImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("image/*"), REQUEST_ZIP_IMAGE);
+            }
+        });
+        root.addView(fullImage);
 
         Button fromWallpaper = new Button(this);
         fromWallpaper.setText("Expressive: colores del fondo");
@@ -457,6 +485,33 @@ public class KeyboardThemeStudioActivity extends Activity {
         return key;
     }
 
+    private void applyFullTheme(final int[] seeds, final boolean follow) {
+        final android.content.Context app = getApplicationContext();
+        Toast.makeText(this, "Creando tema...", Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String message;
+                try {
+                    ExpressiveZipTheme.apply(app, seeds, follow);
+                    message = "Tema aplicado. Abre el teclado";
+                } catch (Throwable failure) {
+                    android.util.Log.w("GboardPatches", "Expressive theme failed", failure);
+                    message = "No se pudo crear: " + failure.getMessage();
+                }
+                final String result = message;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Toast.makeText(app, result, Toast.LENGTH_LONG).show();
+                        loadValues();
+                        renderPreview();
+                    }
+                });
+            }
+        }).start();
+    }
+
     /** Fills the editable fields; nothing is stored until the theme is applied. */
     private void fillPalette(ExpressivePalette palette) {
         accentField.setText(toHex(palette.accent));
@@ -651,6 +706,19 @@ public class KeyboardThemeStudioActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_ZIP_IMAGE) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                try {
+                    ExpressivePalette palette = ExpressivePalette.fromImage(this, data.getData());
+                    if (palette != null) {
+                        applyFullTheme(palette.seeds, false);
+                    }
+                } catch (Throwable failure) {
+                    Toast.makeText(this, "No se pudo leer la imagen", Toast.LENGTH_SHORT).show();
+                }
+            }
+            return;
+        }
         if (requestCode == REQUEST_IMAGE) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
                 try {

@@ -16,6 +16,7 @@ final class ExpressivePalette {
     static final String KEY_FOLLOW = "expressive_follow_wallpaper";
     private static final String KEY_STAMP = "expressive_stamp";
 
+    int[] seeds;
     int accent, keyBg, keyText, modBg, modText, enterBg, enterText, pressed, border;
 
     static boolean night(Context context) {
@@ -28,11 +29,15 @@ final class ExpressivePalette {
         if (Build.VERSION.SDK_INT < 31) {
             return null;
         }
-        return build(new int[] {
+        return build(systemSeeds(context), night(context));
+    }
+
+    static int[] systemSeeds(Context context) {
+        return new int[] {
                 context.getColor(android.R.color.system_accent1_500),
                 context.getColor(android.R.color.system_accent2_500),
                 context.getColor(android.R.color.system_accent3_500)
-        }, night(context));
+        };
     }
 
     static ExpressivePalette fromImage(Context context, Uri uri) throws Exception {
@@ -138,6 +143,7 @@ final class ExpressivePalette {
             p.border = hsl(0x99, a, .55f, .80f);
         }
         p.accent = p.enterBg;
+        p.seeds = seeds;
         return p;
     }
 

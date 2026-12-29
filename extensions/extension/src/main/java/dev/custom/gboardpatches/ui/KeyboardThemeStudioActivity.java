@@ -460,7 +460,7 @@ public class KeyboardThemeStudioActivity extends Activity {
     /** Fills the editable fields; nothing is stored until the theme is applied. */
     private void fillPalette(ExpressivePalette palette) {
         accentField.setText(toHex(palette.accent));
-        boardField.setText(toHex(palette.board));
+        boardField.setText("");
         backgroundField.setText(toHex(palette.keyBg));
         textField.setText(toHex(palette.keyText));
         modifierBgField.setText(toHex(palette.modBg));

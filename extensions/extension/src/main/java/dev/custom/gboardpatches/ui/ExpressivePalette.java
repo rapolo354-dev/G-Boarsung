@@ -16,7 +16,7 @@ final class ExpressivePalette {
     static final String KEY_FOLLOW = "expressive_follow_wallpaper";
     private static final String KEY_STAMP = "expressive_stamp";
 
-    int accent, keyBg, keyText, modBg, modText, enterBg, enterText, pressed, border, board;
+    int accent, keyBg, keyText, modBg, modText, enterBg, enterText, pressed, border;
 
     static boolean night(Context context) {
         return (context.getResources().getConfiguration().uiMode
@@ -118,7 +118,6 @@ final class ExpressivePalette {
         float c = hue(seeds[2]);
         ExpressivePalette p = new ExpressivePalette();
         if (night) {
-            p.board = hsl(0x99, a, .35f, .12f);
             p.keyBg = hsl(0xE0, a, .28f, .23f);
             p.keyText = hsl(0xFF, a, .60f, .93f);
             p.modBg = hsl(0xEA, b, .45f, .32f);
@@ -128,8 +127,7 @@ final class ExpressivePalette {
             p.pressed = hsl(0xFF, c, .45f, .40f);
             p.border = hsl(0x99, a, .35f, .40f);
         } else {
-            // Translucent on purpose: live blur stays visible behind the board and keys.
-            p.board = hsl(0x73, a, .70f, .80f);
+            // Translucent on purpose: live blur stays visible behind the keys.
             p.keyBg = hsl(0xE0, a, .65f, .96f);
             p.keyText = hsl(0xFF, a, .40f, .14f);
             p.modBg = hsl(0xEA, b, .65f, .80f);
@@ -161,14 +159,15 @@ final class ExpressivePalette {
             return;
         }
         String stamp = context.getColor(android.R.color.system_accent1_500) + ":"
-                + context.getColor(android.R.color.system_accent3_500) + ":" + night(context);
+                + context.getColor(android.R.color.system_accent3_500) + ":" + night(context) + ":2";
         if (stamp.equals(prefs.getString(KEY_STAMP, null))) {
             return;
         }
         ExpressivePalette p = fromWallpaper(context);
         prefs.edit()
                 .putInt(KeyboardThemeRuntime.KEY_ACCENT, p.accent)
-                .putInt(KeyboardThemeRuntime.KEY_BOARD_BG, p.board)
+                // Gboard paints the panel and the strip under it, so both always match.
+                .remove(KeyboardThemeRuntime.KEY_BOARD_BG)
                 .putInt(KeyboardThemeRuntime.KEY_KEY_BG, p.keyBg)
                 .putInt(KeyboardThemeRuntime.KEY_KEY_TEXT, p.keyText)
                 .putInt(KeyboardThemeRuntime.KEY_MOD_BG, p.modBg)

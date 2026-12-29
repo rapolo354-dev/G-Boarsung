@@ -243,6 +243,7 @@ public final class KeyboardThemeRuntime {
         }
         refresh(context);
         if (!enabled) {
+            clearStrip();
             return;
         }
         String entry = entryName(keyView);
@@ -451,6 +452,7 @@ public final class KeyboardThemeRuntime {
     /** Paints the keyboard board behind the keys when the theme defines one. */
     private static void styleBoard(View keyView) {
         if (boardBackground == UNSET && (keySkin == null || !keySkin.hasBoard())) {
+            clearStrip();
             return;
         }
         View board = findBoardView(keyView);
@@ -478,7 +480,56 @@ public final class KeyboardThemeRuntime {
         if (board.getBackground() != boardDrawable) {
             board.setBackgroundDrawable(boardDrawable);
         }
+        tintStripBelow(board, (int) boardBackground);
     }
+
+    /**
+     * The strip under the keyboard (behind the hide and globe buttons) lies outside the board, so
+     * it gets the same tint through the window root's overlay.
+     */
+    private static void tintStripBelow(View board, int color) {
+        View root = board.getRootView();
+        if (root == null || root == board || board.getHeight() <= 0) {
+            return;
+        }
+        int[] boardAt = new int[2];
+        int[] rootAt = new int[2];
+        board.getLocationInWindow(boardAt);
+        root.getLocationInWindow(rootAt);
+        int top = boardAt[1] - rootAt[1] + board.getHeight();
+        int bottom = root.getHeight();
+        if (top >= bottom) {
+            clearStrip();
+            return;
+        }
+        if (stripRoot.get() != root) {
+            clearStrip();
+            root.getOverlay().add(STRIP);
+            stripRoot = new java.lang.ref.WeakReference<View>(root);
+        }
+        android.graphics.Rect bounds = STRIP.getBounds();
+        // Only invalidate on a real change: this runs from a pre-draw listener.
+        if (STRIP.getColor() != color || bounds.top != top || bounds.bottom != bottom
+                || bounds.right != root.getWidth()) {
+            STRIP.setColor(color);
+            STRIP.setBounds(0, top, root.getWidth(), bottom);
+            root.invalidate();
+        }
+    }
+
+    private static void clearStrip() {
+        View root = stripRoot.get();
+        if (root != null) {
+            root.getOverlay().remove(STRIP);
+            root.invalidate();
+            stripRoot = new java.lang.ref.WeakReference<View>(null);
+        }
+    }
+
+    private static final android.graphics.drawable.ColorDrawable STRIP =
+            new android.graphics.drawable.ColorDrawable();
+    private static java.lang.ref.WeakReference<View> stripRoot =
+            new java.lang.ref.WeakReference<View>(null);
 
     private static View findBoardView(View keyView) {
         View cached = boardView.get();

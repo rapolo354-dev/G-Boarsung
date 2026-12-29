@@ -2576,7 +2576,8 @@ public final class GboardPatchesSettingsActivity extends Activity
                 float top = (getHeight() - iconSize) / 2f;
                 float scale = iconSize / 24f;
 
-                paint.setColor(restartPendingCount > 0 ? palette.restartPending : palette.accent);
+                paint.setColor(restartPendingCount > 0
+                        ? palette.onRestartPending : palette.onAccentContainer);
                 path.reset();
                 path.moveTo(left + (4.48f * scale), top + (14.5f * scale));
                 path.cubicTo(
@@ -2605,7 +2606,18 @@ public final class GboardPatchesSettingsActivity extends Activity
             }
         };
         restartButton.setContentDescription(restartLabel);
-        restartButton.setBackground(buildRippleDrawable(dp(24)));
+        GradientDrawable restartSurface = new GradientDrawable();
+        restartSurface.setShape(GradientDrawable.RECTANGLE);
+        restartSurface.setColor(palette.accentContainer);
+        restartSurface.setCornerRadius(dp(15));
+        GradientDrawable restartMask = new GradientDrawable();
+        restartMask.setShape(GradientDrawable.RECTANGLE);
+        restartMask.setColor(Color.WHITE);
+        restartMask.setCornerRadius(dp(15));
+        restartButton.setBackground(new RippleDrawable(
+                ColorStateList.valueOf(palette.pressedOverlay),
+                restartSurface,
+                restartMask));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             restartButton.setTooltipText(restartLabel);
         } else {

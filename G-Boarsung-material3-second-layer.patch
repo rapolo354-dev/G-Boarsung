@@ -1,0 +1,61 @@
+diff --git a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
+index 8e20bab..407d0d4 100644
+--- a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
++++ b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
+@@ -160,8 +160,8 @@ public final class GboardPatchesSettingsActivity extends Activity
+     private static final long SEARCH_HIGHLIGHT_DELAY_MS = 350L;
+     private static final long SEARCH_HIGHLIGHT_FADE_MS = 1400L;
+     private static final int SEGMENT_OUTER_RADIUS_DP = 24;
+-    private static final int SEGMENT_INNER_RADIUS_DP = 18;
+-    private static final int SEGMENT_GAP_DP = 8;
++    private static final int SEGMENT_INNER_RADIUS_DP = 26;
++    private static final int SEGMENT_GAP_DP = 12;
+     private static final long SEGMENT_PRESS_ANIMATION_MS = 200L;
+     private static final float DISABLED_CONTENT_ALPHA = 0.38f;
+     private static final float PRESSED_ACCENT_FRACTION = 0.09f;
+@@ -5394,8 +5394,8 @@ public final class GboardPatchesSettingsActivity extends Activity
+         LinearLayout row = new LinearLayout(this);
+         row.setOrientation(LinearLayout.HORIZONTAL);
+         row.setGravity(Gravity.CENTER_VERTICAL);
+-        row.setMinimumHeight(dp(72));
+-        row.setPadding(dp(16), dp(16), dp(16), dp(16));
++        row.setMinimumHeight(dp(76));
++        row.setPadding(dp(18), dp(17), dp(18), dp(17));
+         row.setBackground(buildSegmentBackground(0, 1, false));
+         row.setLayoutParams(new LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+@@ -5407,8 +5407,8 @@ public final class GboardPatchesSettingsActivity extends Activity
+         LinearLayout row = new LinearLayout(this);
+         row.setOrientation(LinearLayout.VERTICAL);
+         row.setGravity(Gravity.CENTER_VERTICAL);
+-        row.setMinimumHeight(dp(72));
+-        row.setPadding(dp(16), dp(16), dp(16), dp(16));
++        row.setMinimumHeight(dp(76));
++        row.setPadding(dp(18), dp(17), dp(18), dp(17));
+         row.setBackground(buildSegmentBackground(0, 1, false));
+         row.setLayoutParams(new LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+@@ -5422,7 +5422,7 @@ public final class GboardPatchesSettingsActivity extends Activity
+         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+                 ViewGroup.LayoutParams.WRAP_CONTENT);
+-        params.topMargin = dp(18);
++        params.topMargin = dp(22);
+         container.setLayoutParams(params);
+         return container;
+     }
+@@ -5493,11 +5493,10 @@ public final class GboardPatchesSettingsActivity extends Activity
+     }
+ 
+     private float[] segmentRadii(int index, int count) {
++        // Each setting is its own expressive surface rather than a connected list segment.
++        // Keep the signature and index/count inputs for the existing animated list controller.
+         float outer = dp(SEGMENT_OUTER_RADIUS_DP);
+-        float inner = dp(SEGMENT_INNER_RADIUS_DP);
+-        float top = index <= 0 ? outer : inner;
+-        float bottom = index >= count - 1 ? outer : inner;
+-        return new float[] { top, top, top, top, bottom, bottom, bottom, bottom };
++        return new float[] { outer, outer, outer, outer, outer, outer, outer, outer };
+     }
+ 
+     private LinearLayout buildRowTextColumn(boolean trailingSpacing) {

@@ -107,10 +107,10 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
         Context context = host.getContext();
         boolean nightMode = isNightMode(context);
 
-        int containerBgColor = nightMode ? 0xFF161A23 : 0xFFF7F8FC;
-        int containerStrokeColor = nightMode ? 0xFF2B3140 : 0xFFDCE1EC;
-        int titleColor = nightMode ? 0xFFF5F7FA : 0xFF15181F;
-        int subtitleColor = nightMode ? 0xFF9AA3B2 : 0xFF5C6473;
+        int containerBgColor = nightMode ? GboardDynamicColor.map(0xFF161A23) : GboardDynamicColor.map(0xFFF7F8FC);
+        int containerStrokeColor = nightMode ? GboardDynamicColor.map(0xFF2B3140) : GboardDynamicColor.map(0xFFDCE1EC);
+        int titleColor = nightMode ? GboardDynamicColor.map(0xFFF5F7FA) : GboardDynamicColor.map(0xFF15181F);
+        int subtitleColor = nightMode ? GboardDynamicColor.map(0xFF9AA3B2) : GboardDynamicColor.map(0xFF5C6473);
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
@@ -152,23 +152,23 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
         boostyCard.setClickable(true);
         boostyCard.setFocusable(true);
         GradientDrawable boostyBg = new GradientDrawable();
-        boostyBg.setColor(nightMode ? 0xFF472A1A : 0xFFFFF3E8);
+        boostyBg.setColor(nightMode ? GboardDynamicColor.map(0xFF472A1A) : GboardDynamicColor.map(0xFFFFF3E8));
         boostyBg.setCornerRadius(dp(context, 18));
-        boostyBg.setStroke(dp(context, 1.2f), nightMode ? 0xFFAD6434 : 0xFFE6853C);
+        boostyBg.setStroke(dp(context, 1.2f), nightMode ? GboardDynamicColor.map(0xFFAD6434) : GboardDynamicColor.map(0xFFE6853C));
         boostyCard.setBackground(boostyBg);
 
         LinearLayout boostyTextCol = new LinearLayout(context);
         boostyTextCol.setOrientation(LinearLayout.VERTICAL);
         TextView boostyTitleView = new TextView(context);
         boostyTitleView.setText(boostyTitle);
-        boostyTitleView.setTextColor(nightMode ? 0xFFFF9838 : 0xFFC85A17);
+        boostyTitleView.setTextColor(nightMode ? GboardDynamicColor.map(0xFFFF9838) : GboardDynamicColor.map(0xFFC85A17));
         boostyTitleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
         boostyTitleView.setTypeface(Typeface.DEFAULT_BOLD);
         boostyTextCol.addView(boostyTitleView);
 
         TextView boostySubView = new TextView(context);
         boostySubView.setText(boostySummary);
-        boostySubView.setTextColor(nightMode ? 0xFFB8BFC9 : 0xFF5F6570);
+        boostySubView.setTextColor(nightMode ? GboardDynamicColor.map(0xFFB8BFC9) : GboardDynamicColor.map(0xFF5F6570));
         boostySubView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         LinearLayout.LayoutParams bsLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -182,7 +182,7 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
 
         TextView arrowView = new TextView(context);
         arrowView.setText("\u2192");
-        arrowView.setTextColor(nightMode ? 0xFFFF9838 : 0xFFC85A17);
+        arrowView.setTextColor(nightMode ? GboardDynamicColor.map(0xFFFF9838) : GboardDynamicColor.map(0xFFC85A17));
         arrowView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
         arrowView.setTypeface(Typeface.DEFAULT_BOLD);
         boostyCard.addView(arrowView);
@@ -198,21 +198,21 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
         // 2. Crypto cards (USDT TRC20 emerald, USDT TON blue, Bitcoin gold)
         addCryptoCard(context, container, nightMode,
                 usdtTrc20Title, USDT_TRC20_ADDRESS,
-                nightMode ? 0xFF22E584 : 0xFF0F9D58,
-                nightMode ? 0xFF133325 : 0xFFECFDF3,
-                nightMode ? 0xFF237A50 : 0xFF34B876,
+                nightMode ? GboardDynamicColor.map(0xFF22E584) : GboardDynamicColor.map(0xFF0F9D58),
+                nightMode ? GboardDynamicColor.map(0xFF133325) : GboardDynamicColor.map(0xFFECFDF3),
+                nightMode ? GboardDynamicColor.map(0xFF237A50) : GboardDynamicColor.map(0xFF34B876),
                 true);
         addCryptoCard(context, container, nightMode,
                 usdtTonTitle, USDT_TON_ADDRESS,
-                nightMode ? 0xFF5FA8FF : 0xFF1A73E8,
-                nightMode ? 0xFF142947 : 0xFFEFF6FF,
-                nightMode ? 0xFF2C63B0 : 0xFF4A90E2,
+                nightMode ? GboardDynamicColor.map(0xFF5FA8FF) : GboardDynamicColor.map(0xFF1A73E8),
+                nightMode ? GboardDynamicColor.map(0xFF142947) : GboardDynamicColor.map(0xFFEFF6FF),
+                nightMode ? GboardDynamicColor.map(0xFF2C63B0) : GboardDynamicColor.map(0xFF4A90E2),
                 true);
         addCryptoCard(context, container, nightMode,
                 btcTitle, BTC_ADDRESS,
-                nightMode ? 0xFFF5C33B : 0xFFB87A00,
-                nightMode ? 0xFF3A2E12 : 0xFFFFFBEB,
-                nightMode ? 0xFF9C7622 : 0xFFE0A82E,
+                nightMode ? GboardDynamicColor.map(0xFFF5C33B) : GboardDynamicColor.map(0xFFB87A00),
+                nightMode ? GboardDynamicColor.map(0xFF3A2E12) : GboardDynamicColor.map(0xFFFFFBEB),
+                nightMode ? GboardDynamicColor.map(0xFF9C7622) : GboardDynamicColor.map(0xFFE0A82E),
                 false);
 
         return container;
@@ -256,7 +256,7 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
 
         TextView hintView = new TextView(context);
         hintView.setText(tapToCopyHint);
-        hintView.setTextColor(nightMode ? 0xFF9AA3B2 : 0xFF6B7280);
+        hintView.setTextColor(nightMode ? GboardDynamicColor.map(0xFF9AA3B2) : GboardDynamicColor.map(0xFF6B7280));
         hintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         topRow.addView(hintView);
 
@@ -267,7 +267,7 @@ public final class GboardSupportCoffeeFeature implements GboardPatchesSettingsCo
 
         TextView addrView = new TextView(context);
         addrView.setText(address);
-        addrView.setTextColor(nightMode ? 0xFFE8ECF2 : 0xFF1F242D);
+        addrView.setTextColor(nightMode ? GboardDynamicColor.map(0xFFE8ECF2) : GboardDynamicColor.map(0xFF1F242D));
         addrView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         addrView.setTypeface(Typeface.MONOSPACE);
         addrView.setLineSpacing(dp(context, 2), 1.0f);

@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.typingstats;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
@@ -44,10 +45,10 @@ public final class GboardTypingStatsDashboardView {
     public static View create(Context context) {
         boolean dark = (context.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int cardBg = dark ? 0xFF1E222A : 0xFFF3F5F9;
-        int surfaceBg = dark ? 0xFF282D37 : 0xFFE6EAF2;
-        int primaryText = dark ? 0xFFF2F4F8 : 0xFF181C24;
-        int secondaryText = dark ? 0xFF9AA4B5 : 0xFF5C6678;
+        int cardBg = dark ? GboardDynamicColor.map(0xFF1E222A) : GboardDynamicColor.map(0xFFF3F5F9);
+        int surfaceBg = dark ? GboardDynamicColor.map(0xFF282D37) : GboardDynamicColor.map(0xFFE6EAF2);
+        int primaryText = dark ? GboardDynamicColor.map(0xFFF2F4F8) : GboardDynamicColor.map(0xFF181C24);
+        int secondaryText = dark ? GboardDynamicColor.map(0xFF9AA4B5) : GboardDynamicColor.map(0xFF5C6678);
 
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -178,7 +179,7 @@ public final class GboardTypingStatsDashboardView {
             accCard.value.setText(snap.accuracyPercent + "%");
             accCard.value.setTextColor(snap.accuracyPercent >= 90
                     ? COLOR_EXPECTED
-                    : (snap.accuracyPercent >= 75 ? 0xFFFFB74D : COLOR_TYPO));
+                    : (snap.accuracyPercent >= 75 ? GboardDynamicColor.map(0xFFFFB74D) : COLOR_TYPO));
 
             heatmapView.setSnapshot(snap);
             bindTopTypos(context, topList, snap.topTypos, dark, primaryText, secondaryText);
@@ -215,7 +216,7 @@ public final class GboardTypingStatsDashboardView {
         }
         int limit = Math.min(3, pairs.size());
         int maxCount = Math.max(1, pairs.get(0).count);
-        int barBg = dark ? 0xFF2B313D : 0xFFDCE2EC;
+        int barBg = dark ? GboardDynamicColor.map(0xFF2B313D) : GboardDynamicColor.map(0xFFDCE2EC);
         for (int i = 0; i < limit; i++) {
             GboardTypingStatsSettings.TypoPair pair = pairs.get(i);
             LinearLayout row = new LinearLayout(context);
@@ -396,8 +397,8 @@ public final class GboardTypingStatsDashboardView {
             float corner = 6f * density;
             textPaint.setTextSize(Math.min(keyH * 0.44f, 13f * density));
 
-            int baseKeyBg = dark ? 0xFF2D3340 : 0xFFDCE2EE;
-            int baseKeyText = dark ? 0xFFD6DCE8 : 0xFF2B3240;
+            int baseKeyBg = dark ? GboardDynamicColor.map(0xFF2D3340) : GboardDynamicColor.map(0xFFDCE2EE);
+            int baseKeyText = dark ? GboardDynamicColor.map(0xFFD6DCE8) : GboardDynamicColor.map(0xFF2B3240);
 
             int maxTypo = maxValue(snapshot.typoCounts);
             int maxExp = maxValue(snapshot.expectedCounts);
@@ -445,7 +446,7 @@ public final class GboardTypingStatsDashboardView {
                 float[] from = centers.get(top.typo);
                 float[] to = centers.get(top.expected);
                 if (from != null && to != null) {
-                    arrowPaint.setColor(0xEEFFD54F);
+                    arrowPaint.setColor(GboardDynamicColor.map(0xEEFFD54F));
                     arrowPaint.setStrokeWidth(2.2f * density);
                     arrowPath.reset();
                     arrowPath.moveTo(from[0], from[1]);

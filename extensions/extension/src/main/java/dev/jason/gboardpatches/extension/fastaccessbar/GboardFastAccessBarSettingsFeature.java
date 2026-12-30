@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.fastaccessbar;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.Intent;
@@ -308,9 +309,9 @@ public final class GboardFastAccessBarSettingsFeature
             this.dark = nightMask == Configuration.UI_MODE_NIGHT_YES;
             this.stockEnabled = GboardFastAccessBarSettings.isStockFastAccessBarEnabled(ctx);
 
-            this.cardBg = dark ? Color.parseColor("#1D1F24") : Color.parseColor("#FFFFFF");
-            this.dividerColor = dark ? Color.parseColor("#2B2F38") : Color.parseColor("#ECEFF5");
-            this.pillBg = dark ? Color.parseColor("#262A32") : Color.parseColor("#F0F3F9");
+            this.cardBg = dark ? GboardDynamicColor.map(Color.parseColor("#1D1F24")) : GboardDynamicColor.map(Color.parseColor("#FFFFFF"));
+            this.dividerColor = dark ? GboardDynamicColor.map(Color.parseColor("#2B2F38")) : GboardDynamicColor.map(Color.parseColor("#ECEFF5"));
+            this.pillBg = dark ? GboardDynamicColor.map(Color.parseColor("#262A32")) : GboardDynamicColor.map(Color.parseColor("#F0F3F9"));
             // Official Samsung One UI Blue across switches, tabs, chips, and cursor.
             // Follow the wallpaper like every other switch; blue only before Android 12.
             boolean dynamic = android.os.Build.VERSION.SDK_INT >= 31;
@@ -323,13 +324,13 @@ public final class GboardFastAccessBarSettingsFeature
             this.accentSoft = dynamic
                     ? ctx.getColor(dark ? android.R.color.system_accent1_800
                             : android.R.color.system_accent1_100)
-                    : dark ? Color.parseColor("#1C3454") : Color.parseColor("#E3F0FF");
+                    : dark ? GboardDynamicColor.map(Color.parseColor("#1C3454")) : GboardDynamicColor.map(Color.parseColor("#E3F0FF"));
             this.offTrackColor = dark
                     ? GboardPatchesSwitchDrawables.OFF_TRACK_DARK
                     : GboardPatchesSwitchDrawables.OFF_TRACK_LIGHT;
-            this.textPrimary = dark ? Color.parseColor("#F1F3F6") : Color.parseColor("#1A1C20");
-            this.textSecondary = dark ? Color.parseColor("#9AA3B2") : Color.parseColor("#5F6775");
-            this.rippleColor = dark ? Color.parseColor("#2AFFFFFF") : Color.parseColor("#14000000");
+            this.textPrimary = dark ? GboardDynamicColor.map(Color.parseColor("#F1F3F6")) : GboardDynamicColor.map(Color.parseColor("#1A1C20"));
+            this.textSecondary = dark ? GboardDynamicColor.map(Color.parseColor("#9AA3B2")) : GboardDynamicColor.map(Color.parseColor("#5F6775"));
+            this.rippleColor = dark ? GboardDynamicColor.map(Color.parseColor("#2AFFFFFF")) : GboardDynamicColor.map(Color.parseColor("#14000000"));
 
             setOrientation(VERTICAL);
             setLayoutParams(new LayoutParams(
@@ -397,7 +398,7 @@ public final class GboardFastAccessBarSettingsFeature
             LinearLayout notice = new LinearLayout(ctx);
             notice.setOrientation(VERTICAL);
             notice.setPadding(dp(16), dp(14), dp(16), dp(14));
-            int bg = dark ? Color.parseColor("#2A251A") : Color.parseColor("#FFF8E6");
+            int bg = dark ? GboardDynamicColor.map(Color.parseColor("#2A251A")) : GboardDynamicColor.map(Color.parseColor("#FFF8E6"));
             notice.setBackground(rounded(bg, 0, dp(22)));
             LayoutParams lp = new LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -408,7 +409,7 @@ public final class GboardFastAccessBarSettingsFeature
             TextView text = new TextView(ctx);
             text.setText(GboardSettingsText.get(ctx, R.string.gboard_patches_fast_access_bar_disabled_banner));
             text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            text.setTextColor(dark ? Color.parseColor("#F5D791") : Color.parseColor("#7A5600"));
+            text.setTextColor(dark ? GboardDynamicColor.map(Color.parseColor("#F5D791")) : GboardDynamicColor.map(Color.parseColor("#7A5600")));
             notice.addView(text);
         }
 

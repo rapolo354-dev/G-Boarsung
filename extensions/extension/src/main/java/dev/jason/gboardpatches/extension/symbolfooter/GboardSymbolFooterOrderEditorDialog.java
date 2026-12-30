@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.symbolfooter;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.Configuration;
@@ -117,7 +118,7 @@ final class GboardSymbolFooterOrderEditorDialog {
 
             TextView messageView = new TextView(activity);
             messageView.setText(DIALOG_MESSAGE);
-            messageView.setTextColor(resolveColor(android.R.attr.textColorSecondary, 0xFF5F6B7A));
+            messageView.setTextColor(resolveColor(android.R.attr.textColorSecondary, GboardDynamicColor.map(0xFF5F6B7A)));
             messageView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
             content.addView(messageView);
 
@@ -184,7 +185,7 @@ final class GboardSymbolFooterOrderEditorDialog {
 
             TextView titleView = new TextView(activity);
             titleView.setText(labelResolver != null ? labelResolver.labelFor(tabType) : tabType);
-            titleView.setTextColor(resolveColor(android.R.attr.textColorPrimary, 0xFF101828));
+            titleView.setTextColor(resolveColor(android.R.attr.textColorPrimary, GboardDynamicColor.map(0xFF101828)));
             titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
             titleView.setTypeface(Typeface.DEFAULT_BOLD);
             textColumn.addView(titleView);
@@ -192,7 +193,7 @@ final class GboardSymbolFooterOrderEditorDialog {
             TextView handleView = new TextView(activity);
             handleView.setText("\u2630");
             handleView.setGravity(Gravity.CENTER);
-            handleView.setTextColor(resolveColor(android.R.attr.textColorSecondary, 0xFF5F6B7A));
+            handleView.setTextColor(resolveColor(android.R.attr.textColorSecondary, GboardDynamicColor.map(0xFF5F6B7A)));
             handleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
             handleView.setTypeface(Typeface.DEFAULT_BOLD);
             handleView.setMinWidth(dp(36));
@@ -370,11 +371,11 @@ final class GboardSymbolFooterOrderEditorDialog {
         }
 
         private int resolveDialogSurface() {
-            return isNightMode() ? Color.parseColor("#FF161B22") : Color.WHITE;
+            return isNightMode() ? GboardDynamicColor.map(Color.parseColor("#FF161B22")) : Color.WHITE;
         }
 
         private int resolveDialogStroke() {
-            return isNightMode() ? 0x33FFFFFF : 0x140F172A;
+            return isNightMode() ? GboardDynamicColor.map(0x33FFFFFF) : GboardDynamicColor.map(0x140F172A);
         }
 
         private int resolveColor(int attr, int fallback) {

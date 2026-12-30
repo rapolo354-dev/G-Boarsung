@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.secondtoolbar;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -833,26 +834,26 @@ final class GboardSecondToolbarEditorDialog {
                     & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
             if (night) {
                 return new Palette(
-                        0xFF253040,
-                        0xFF23262B,
-                        0xFF393E46,
-                        0xFFF5F7FA,
-                        0xFFAEB5BF,
-                        0xFF5A616B,
-                        0xFFE3E3E3,
-                        0xFF8AB4F8,
-                        0x33FFFFFF);
+                        GboardDynamicColor.map(0xFF253040),
+                        GboardDynamicColor.map(0xFF23262B),
+                        GboardDynamicColor.map(0xFF393E46),
+                        GboardDynamicColor.map(0xFFF5F7FA),
+                        GboardDynamicColor.map(0xFFAEB5BF),
+                        GboardDynamicColor.map(0xFF5A616B),
+                        GboardDynamicColor.map(0xFFE3E3E3),
+                        GboardDynamicColor.map(0xFF8AB4F8),
+                        GboardDynamicColor.map(0x33FFFFFF));
             }
             return new Palette(
-                    0xFFEEF4FD,
-                    0xFFFFFFFF,
-                    0xFFDADCE0,
-                    0xFF202124,
-                    0xFF5F6368,
-                    0xFFBDC1C6,
-                    0xFF444746,
-                    0xFF1A73E8,
-                    0x22000000);
+                    GboardDynamicColor.map(0xFFEEF4FD),
+                    GboardDynamicColor.map(0xFFFFFFFF),
+                    GboardDynamicColor.map(0xFFDADCE0),
+                    GboardDynamicColor.map(0xFF202124),
+                    GboardDynamicColor.map(0xFF5F6368),
+                    GboardDynamicColor.map(0xFFBDC1C6),
+                    GboardDynamicColor.map(0xFF444746),
+                    GboardDynamicColor.map(0xFF1A73E8),
+                    GboardDynamicColor.map(0x22000000));
         }
     }
 }

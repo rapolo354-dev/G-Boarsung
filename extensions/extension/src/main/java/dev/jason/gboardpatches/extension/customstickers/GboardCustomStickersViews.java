@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.customstickers;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
@@ -63,7 +64,7 @@ final class GboardCustomStickersViews {
         int primary = resolveColor(context, android.R.attr.textColorPrimary,
                 isNight(context) ? Color.WHITE : Color.BLACK);
         int secondary = resolveColor(context, android.R.attr.textColorSecondary,
-                isNight(context) ? 0xFFBDBDBD : 0xFF5F6368);
+                isNight(context) ? GboardDynamicColor.map(0xFFBDBDBD) : GboardDynamicColor.map(0xFF5F6368));
         LinearLayout list = new LinearLayout(context);
         list.setOrientation(LinearLayout.VERTICAL);
         List<ImageView> covers = new ArrayList<>();
@@ -153,7 +154,7 @@ final class GboardCustomStickersViews {
             GridLabels labels, java.util.Set<String> selected, StickerClick click, Moved moved) {
         float density = density(context);
         int gap = px(density, 4);
-        int accent = resolveColor(context, android.R.attr.colorAccent, 0xFF1A73E8);
+        int accent = resolveColor(context, android.R.attr.colorAccent, GboardDynamicColor.map(0xFF1A73E8));
         GridLayout grid = new GridLayout(context);
         grid.setColumnCount(COLUMNS);
         grid.setPadding(gap, gap, gap, gap);
@@ -194,7 +195,7 @@ final class GboardCustomStickersViews {
             }
             if (selected != null) {
                 TextView check = badge(context, density, isSelected ? "✓" : " ",
-                        isSelected ? accent : 0x66000000);
+                        isSelected ? accent : GboardDynamicColor.map(0x66000000));
                 cell.addView(check, new FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.WRAP_CONTENT,
                         FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END));
@@ -204,7 +205,7 @@ final class GboardCustomStickersViews {
                         FrameLayout.LayoutParams.WRAP_CONTENT,
                         FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END));
             }
-            TextView photo = badge(context, density, labels.photo, 0xCC5F6368);
+            TextView photo = badge(context, density, labels.photo, GboardDynamicColor.map(0xCC5F6368));
             photo.setVisibility(View.GONE);
             cell.addView(photo, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -237,7 +238,7 @@ final class GboardCustomStickersViews {
         int primary = resolveColor(context, android.R.attr.textColorPrimary,
                 isNight(context) ? Color.WHITE : Color.BLACK);
         int secondary = resolveColor(context, android.R.attr.textColorSecondary,
-                isNight(context) ? 0xFFBDBDBD : 0xFF5F6368);
+                isNight(context) ? GboardDynamicColor.map(0xFFBDBDBD) : GboardDynamicColor.map(0xFF5F6368));
         LinearLayout list = new LinearLayout(context);
         list.setOrientation(LinearLayout.VERTICAL);
         List<ImageView> images = new ArrayList<>();
@@ -356,7 +357,7 @@ final class GboardCustomStickersViews {
             EditsChosen editsChosen) {
         float density = density(context);
         int secondary = resolveColor(context, android.R.attr.textColorSecondary,
-                isNight(context) ? 0xFFBDBDBD : 0xFF5F6368);
+                isNight(context) ? GboardDynamicColor.map(0xFFBDBDBD) : GboardDynamicColor.map(0xFF5F6368));
         LinearLayout column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -485,8 +486,8 @@ final class GboardCustomStickersViews {
     private static android.graphics.drawable.Drawable checkerboard(Context context, float density) {
         int cell = px(density, 8);
         Bitmap tile = Bitmap.createBitmap(cell * 2, cell * 2, Bitmap.Config.ARGB_8888);
-        int light = isNight(context) ? 0xFF3C3C3C : 0xFFFFFFFF;
-        int dark = isNight(context) ? 0xFF2A2A2A : 0xFFE3E3E3;
+        int light = isNight(context) ? GboardDynamicColor.map(0xFF3C3C3C) : GboardDynamicColor.map(0xFFFFFFFF);
+        int dark = isNight(context) ? GboardDynamicColor.map(0xFF2A2A2A) : GboardDynamicColor.map(0xFFE3E3E3);
         tile.eraseColor(light);
         android.graphics.Canvas canvas = new android.graphics.Canvas(tile);
         android.graphics.Paint paint = new android.graphics.Paint();

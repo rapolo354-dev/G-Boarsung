@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.liquidglass;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
@@ -59,13 +60,13 @@ final class GboardLiquidGlassWarningDialog {
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
             dialog.setCanceledOnTouchOutside(true);
 
-            int outerSurface = nightMode ? 0xFF171A21 : 0xFFF8F9FC;
-            int outerStroke = nightMode ? 0x26FFFFFF : 0x1A000000;
-            int textPrimary = nightMode ? 0xFFF1F3F4 : 0xFF191C20;
-            int textBody = nightMode ? 0xFFDADCE0 : 0xFF2C2F36;
-            int blueAccent = nightMode ? 0xFF60A5FA : 0xFF0381FE;
-            int amberAccent = nightMode ? 0xFFFBBF24 : 0xFFD97706;
-            int activeBtnColor = nightMode ? 0xFF4B8BF5 : 0xFF0381FE;
+            int outerSurface = nightMode ? GboardDynamicColor.map(0xFF171A21) : GboardDynamicColor.map(0xFFF8F9FC);
+            int outerStroke = nightMode ? GboardDynamicColor.map(0x26FFFFFF) : GboardDynamicColor.map(0x1A000000);
+            int textPrimary = nightMode ? GboardDynamicColor.map(0xFFF1F3F4) : GboardDynamicColor.map(0xFF191C20);
+            int textBody = nightMode ? GboardDynamicColor.map(0xFFDADCE0) : GboardDynamicColor.map(0xFF2C2F36);
+            int blueAccent = nightMode ? GboardDynamicColor.map(0xFF60A5FA) : GboardDynamicColor.map(0xFF0381FE);
+            int amberAccent = nightMode ? GboardDynamicColor.map(0xFFFBBF24) : GboardDynamicColor.map(0xFFD97706);
+            int activeBtnColor = nightMode ? GboardDynamicColor.map(0xFF4B8BF5) : GboardDynamicColor.map(0xFF0381FE);
 
             FrameLayout root = new FrameLayout(activity);
             root.setPadding(dp(activity, 16), dp(activity, 22), dp(activity, 16), dp(activity, 22));
@@ -163,7 +164,7 @@ final class GboardLiquidGlassWarningDialog {
 
             ImageView checkCircle = new ImageView(activity);
             CheckCircleDrawable checkDrawable = new CheckCircleDrawable(
-                    activeBtnColor, nightMode ? 0xFF5F6368 : 0xFFBDC1C6);
+                    activeBtnColor, nightMode ? GboardDynamicColor.map(0xFF5F6368) : GboardDynamicColor.map(0xFFBDC1C6));
             checkCircle.setImageDrawable(checkDrawable);
             LinearLayout.LayoutParams checkLp = new LinearLayout.LayoutParams(
                     dp(activity, 22), dp(activity, 22));

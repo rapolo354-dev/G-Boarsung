@@ -195,12 +195,12 @@ public final class GboardWhatsNewSheet {
 
             List<VideoView> inlineVideos = new ArrayList<>();
 
-            int outerSurface = nightMode ? 0xFF161B24 : 0xFFFFFFFF;
-            int outerStroke = nightMode ? 0x22FFFFFF : 0x18243348;
-            int textPrimary = nightMode ? 0xFFEDF1F7 : 0xFF141820;
-            int textBody = nightMode ? 0xFFD3DCE8 : 0xFF2B3442;
-            int badgeBgColor = nightMode ? 0xFF2F6FE4 : 0xFF0A66FF;
-            int okBtnColor = nightMode ? 0xFF4B8BF5 : 0xFF0A66FF;
+            int outerSurface = nightMode ? GboardDynamicColor.map(0xFF161B24) : GboardDynamicColor.map(0xFFFFFFFF);
+            int outerStroke = nightMode ? GboardDynamicColor.map(0x22FFFFFF) : GboardDynamicColor.map(0x18243348);
+            int textPrimary = nightMode ? GboardDynamicColor.map(0xFFEDF1F7) : GboardDynamicColor.map(0xFF141820);
+            int textBody = nightMode ? GboardDynamicColor.map(0xFFD3DCE8) : GboardDynamicColor.map(0xFF2B3442);
+            int badgeBgColor = nightMode ? GboardDynamicColor.map(0xFF2F6FE4) : GboardDynamicColor.map(0xFF0A66FF);
+            int okBtnColor = nightMode ? GboardDynamicColor.map(0xFF4B8BF5) : GboardDynamicColor.map(0xFF0A66FF);
 
             FrameLayout root = new FrameLayout(activity);
             int padH = dp(activity, 14);
@@ -272,12 +272,12 @@ public final class GboardWhatsNewSheet {
             if (hasHighlights) {
                 LinearLayout heroCard = makeCardBox(
                         activity,
-                        nightMode ? 0x24F87171 : 0x14DC2626,
-                        nightMode ? 0x99F87171 : 0x77DC2626);
+                        nightMode ? GboardDynamicColor.map(0x24F87171) : GboardDynamicColor.map(0x14DC2626),
+                        nightMode ? GboardDynamicColor.map(0x99F87171) : GboardDynamicColor.map(0x77DC2626));
                 heroCard.addView(makeSectionTitle(
                         activity,
                         ui.section_highlights,
-                        nightMode ? 0xFFF87171 : 0xFFDC2626));
+                        nightMode ? GboardDynamicColor.map(0xFFF87171) : GboardDynamicColor.map(0xFFDC2626)));
 
                 TextView heroTv = new TextView(activity);
                 heroTv.setText(release.highlights);
@@ -293,12 +293,12 @@ public final class GboardWhatsNewSheet {
             if (hasFeatures) {
                 LinearLayout greenCard = makeCardBox(
                         activity,
-                        nightMode ? 0x220E5E4B : 0x14059669,
-                        nightMode ? 0xAA10B981 : 0x77059669);
+                        nightMode ? GboardDynamicColor.map(0x220E5E4B) : GboardDynamicColor.map(0x14059669),
+                        nightMode ? GboardDynamicColor.map(0xAA10B981) : GboardDynamicColor.map(0x77059669));
                 greenCard.addView(makeSectionTitle(
                         activity,
                         ui.section_features,
-                        nightMode ? 0xFF34D399 : 0xFF059669));
+                        nightMode ? GboardDynamicColor.map(0xFF34D399) : GboardDynamicColor.map(0xFF059669)));
                 boolean isV4270Media = CURRENT_PATCHES_VERSION.startsWith("4.27.0");
                 for (int i = 0; i < release.features.length; i++) {
                     TextView tv = makeBulletText(activity, release.features[i], textBody);
@@ -374,10 +374,10 @@ public final class GboardWhatsNewSheet {
             if (release.fixes != null && release.fixes.length > 0) {
                 LinearLayout blueCard = makeCardBox(
                         activity,
-                        nightMode ? 0x241E3A6E : 0x140381FE,
-                        nightMode ? 0xAA3B82F6 : 0x770381FE);
+                        nightMode ? GboardDynamicColor.map(0x241E3A6E) : GboardDynamicColor.map(0x140381FE),
+                        nightMode ? GboardDynamicColor.map(0xAA3B82F6) : GboardDynamicColor.map(0x770381FE));
                 blueCard.addView(makeSectionTitle(
-                        activity, ui.section_fixes, nightMode ? 0xFF60A5FA : 0xFF0381FE));
+                        activity, ui.section_fixes, nightMode ? GboardDynamicColor.map(0xFF60A5FA) : GboardDynamicColor.map(0xFF0381FE)));
                 boolean isV4270FixMedia = CURRENT_PATCHES_VERSION.startsWith("4.27.0");
                 for (int i = 0; i < release.fixes.length; i++) {
                     TextView tv = makeBulletText(activity, release.fixes[i], textBody);
@@ -418,9 +418,9 @@ public final class GboardWhatsNewSheet {
                         activity,
                         ui.section_issues,
                         release.issues,
-                        nightMode ? 0xFFFBBF24 : 0xFFD97706,
-                        nightMode ? 0x22F59E0B : 0x14D97706,
-                        nightMode ? 0x99F59E0B : 0x77D97706,
+                        nightMode ? GboardDynamicColor.map(0xFFFBBF24) : GboardDynamicColor.map(0xFFD97706),
+                        nightMode ? GboardDynamicColor.map(0x22F59E0B) : GboardDynamicColor.map(0x14D97706),
+                        nightMode ? GboardDynamicColor.map(0x99F59E0B) : GboardDynamicColor.map(0x77D97706),
                         textBody),
                         cardMarginLp(activity, 12));
             }
@@ -436,9 +436,9 @@ public final class GboardWhatsNewSheet {
                         activity,
                         thanks[0],
                         thanks[1],
-                        nightMode ? 0xFFF472B6 : 0xFFDB2777,
-                        nightMode ? 0x24DB2777 : 0x14DB2777,
-                        nightMode ? 0x99F472B6 : 0x77DB2777,
+                        nightMode ? GboardDynamicColor.map(0xFFF472B6) : GboardDynamicColor.map(0xFFDB2777),
+                        nightMode ? GboardDynamicColor.map(0x24DB2777) : GboardDynamicColor.map(0x14DB2777),
+                        nightMode ? GboardDynamicColor.map(0x99F472B6) : GboardDynamicColor.map(0x77DB2777),
                         textBody),
                         cardMarginLp(activity, 12));
             }
@@ -449,9 +449,9 @@ public final class GboardWhatsNewSheet {
                         activity,
                         ui.section_author,
                         release.authorNote,
-                        nightMode ? 0xFFC084FC : 0xFF7C3AED,
-                        nightMode ? 0x284C1D95 : 0x147C3AED,
-                        nightMode ? 0x99A855F7 : 0x777C3AED,
+                        nightMode ? GboardDynamicColor.map(0xFFC084FC) : GboardDynamicColor.map(0xFF7C3AED),
+                        nightMode ? GboardDynamicColor.map(0x284C1D95) : GboardDynamicColor.map(0x147C3AED),
+                        nightMode ? GboardDynamicColor.map(0x99A855F7) : GboardDynamicColor.map(0x777C3AED),
                         textBody),
                         cardMarginLp(activity, 0));
             }
@@ -521,10 +521,10 @@ public final class GboardWhatsNewSheet {
             int bodyColor) {
         LinearLayout box = makeCardBox(
                 activity,
-                nightMode ? 0x220C3A4E : 0x140284C7,
-                nightMode ? 0xAA0EA5E9 : 0x770284C7);
+                nightMode ? GboardDynamicColor.map(0x220C3A4E) : GboardDynamicColor.map(0x140284C7),
+                nightMode ? GboardDynamicColor.map(0xAA0EA5E9) : GboardDynamicColor.map(0x770284C7));
         box.addView(makeSectionTitle(
-                activity, ui.section_channel_title, nightMode ? 0xFF38BDF8 : 0xFF0284C7));
+                activity, ui.section_channel_title, nightMode ? GboardDynamicColor.map(0xFF38BDF8) : GboardDynamicColor.map(0xFF0284C7)));
 
         TextView body = new TextView(activity);
         body.setText(ui.section_channel_body);
@@ -537,7 +537,7 @@ public final class GboardWhatsNewSheet {
         row.setOrientation(LinearLayout.HORIZONTAL);
 
         Button tgBtn = makeActionButton(
-                activity, ui.btn_telegram, nightMode ? 0xFF0EA5E9 : 0xFF0284C7,
+                activity, ui.btn_telegram, nightMode ? GboardDynamicColor.map(0xFF0EA5E9) : GboardDynamicColor.map(0xFF0284C7),
                 () -> openUrl(activity, TELEGRAM_URL));
         LinearLayout.LayoutParams tgLp = new LinearLayout.LayoutParams(
                 0, dp(activity, 42), 1f);
@@ -545,7 +545,7 @@ public final class GboardWhatsNewSheet {
         row.addView(tgBtn, tgLp);
 
         Button ghBtn = makeActionButton(
-                activity, ui.btn_github, nightMode ? 0xFF7C3AED : 0xFF6D28D9,
+                activity, ui.btn_github, nightMode ? GboardDynamicColor.map(0xFF7C3AED) : GboardDynamicColor.map(0xFF6D28D9),
                 () -> openUrl(activity, GITHUB_URL));
         LinearLayout.LayoutParams ghLp = new LinearLayout.LayoutParams(
                 0, dp(activity, 42), 1f);
@@ -594,9 +594,9 @@ public final class GboardWhatsNewSheet {
 
         FrameLayout frame = new FrameLayout(activity);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(nightMode ? 0xFF0E131B : 0xFFF1F5F9);
+        bg.setColor(nightMode ? GboardDynamicColor.map(0xFF0E131B) : GboardDynamicColor.map(0xFFF1F5F9));
         bg.setCornerRadius(dp(activity, 16));
-        bg.setStroke(dp(activity, 1), nightMode ? 0x33FFFFFF : 0x22000000);
+        bg.setStroke(dp(activity, 1), nightMode ? GboardDynamicColor.map(0x33FFFFFF) : GboardDynamicColor.map(0x22000000));
         frame.setBackground(bg);
         frame.setClipToOutline(true);
         frame.setClickable(true);
@@ -636,9 +636,9 @@ public final class GboardWhatsNewSheet {
         int initialSide = dp(activity, 260);
         FrameLayout frame = new FrameLayout(activity);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(nightMode ? 0xFF0B0F16 : 0xFF111827);
+        bg.setColor(nightMode ? GboardDynamicColor.map(0xFF0B0F16) : GboardDynamicColor.map(0xFF111827));
         bg.setCornerRadius(dp(activity, 16));
-        bg.setStroke(dp(activity, 1), nightMode ? 0x44FFFFFF : 0x33000000);
+        bg.setStroke(dp(activity, 1), nightMode ? GboardDynamicColor.map(0x44FFFFFF) : GboardDynamicColor.map(0x33000000));
         frame.setBackground(bg);
         frame.setClipToOutline(true);
         frame.setClickable(true);
@@ -741,9 +741,9 @@ public final class GboardWhatsNewSheet {
             }
         };
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xCC0F172A);
+        bg.setColor(GboardDynamicColor.map(0xCC0F172A));
         bg.setCornerRadius(dp(context, 999));
-        bg.setStroke(Math.max(1, Math.round(1.0f * density)), 0x88FFFFFF);
+        bg.setStroke(Math.max(1, Math.round(1.0f * density)), GboardDynamicColor.map(0x88FFFFFF));
         icon.setBackground(bg);
         return icon;
     }
@@ -769,7 +769,7 @@ public final class GboardWhatsNewSheet {
             Dialog viewer = new Dialog(activity, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
             viewer.requestWindowFeature(Window.FEATURE_NO_TITLE);
             FrameLayout root = new FrameLayout(activity);
-            root.setBackgroundColor(0xE6000000);
+            root.setBackgroundColor(GboardDynamicColor.map(0xE6000000));
             root.setPadding(dp(activity, 12), dp(activity, 24), dp(activity, 12), dp(activity, 24));
 
             ImageView iv = new ImageView(activity);
@@ -806,7 +806,7 @@ public final class GboardWhatsNewSheet {
             Dialog viewer = new Dialog(activity, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
             viewer.requestWindowFeature(Window.FEATURE_NO_TITLE);
             FrameLayout root = new FrameLayout(activity);
-            root.setBackgroundColor(0xF0000000);
+            root.setBackgroundColor(GboardDynamicColor.map(0xF0000000));
             root.setPadding(dp(activity, 8), dp(activity, 24), dp(activity, 8), dp(activity, 24));
 
             VideoView vv = new VideoView(activity);
@@ -856,7 +856,7 @@ public final class GboardWhatsNewSheet {
         close.setTypeface(Typeface.DEFAULT_BOLD);
         close.setGravity(Gravity.CENTER);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0x991E293B);
+        bg.setColor(GboardDynamicColor.map(0x991E293B));
         bg.setCornerRadius(dp(context, 999));
         close.setBackground(bg);
         close.setOnClickListener(v -> dialog.dismiss());
@@ -1149,15 +1149,15 @@ public final class GboardWhatsNewSheet {
         GradientDrawable bg = new GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
                 nightMode
-                        ? new int[] {0x3AE2E8F0, 0x2294A3B8, 0x34CBD5E1}
-                        : new int[] {0x2CCBD5E1, 0x16F8FAFC, 0x2E94A3B8});
+                        ? new int[] {GboardDynamicColor.map(0x3AE2E8F0), GboardDynamicColor.map(0x2294A3B8), GboardDynamicColor.map(0x34CBD5E1)}
+                        : new int[] {GboardDynamicColor.map(0x2CCBD5E1), GboardDynamicColor.map(0x16F8FAFC), GboardDynamicColor.map(0x2E94A3B8)});
         bg.setCornerRadius(dp(context, 20));
         bg.setStroke(
                 Math.max(1, Math.round(1.2f * context.getResources().getDisplayMetrics().density)),
-                nightMode ? 0xC4E2E8F0 : 0xAA64748B);
+                nightMode ? GboardDynamicColor.map(0xC4E2E8F0) : GboardDynamicColor.map(0xAA64748B));
         box.setBackground(bg);
 
-        box.addView(makeSectionTitle(context, title, nightMode ? 0xFFF1F5F9 : 0xFF334155));
+        box.addView(makeSectionTitle(context, title, nightMode ? GboardDynamicColor.map(0xFFF1F5F9) : GboardDynamicColor.map(0xFF334155)));
 
         TextView tv = new TextView(context);
         tv.setText(body);

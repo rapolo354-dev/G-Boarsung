@@ -42,15 +42,15 @@ final class GboardVersionHistoryDialog {
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
             dialog.setCanceledOnTouchOutside(true);
 
-            int outerSurface = nightMode ? 0xFF161B24 : 0xFFFFFFFF;
-            int outerStroke = nightMode ? 0x22FFFFFF : 0x18243348;
-            int textPrimary = nightMode ? 0xFFEDF1F7 : 0xFF141820;
-            int textBody = nightMode ? 0xFFD3DCE8 : 0xFF2B3442;
-            int amberAccent = nightMode ? 0xFFFBBF24 : 0xFFD97706;
-            int amberFill = nightMode ? 0x243B2E0D : 0x14F59E0B;
-            int amberStroke = nightMode ? 0xAAF59E0B : 0x88D97706;
-            int dividerColor = nightMode ? 0x33F59E0B : 0x29D97706;
-            int okColor = nightMode ? 0xFF4B8BF5 : 0xFF0A66FF;
+            int outerSurface = nightMode ? GboardDynamicColor.map(0xFF161B24) : GboardDynamicColor.map(0xFFFFFFFF);
+            int outerStroke = nightMode ? GboardDynamicColor.map(0x22FFFFFF) : GboardDynamicColor.map(0x18243348);
+            int textPrimary = nightMode ? GboardDynamicColor.map(0xFFEDF1F7) : GboardDynamicColor.map(0xFF141820);
+            int textBody = nightMode ? GboardDynamicColor.map(0xFFD3DCE8) : GboardDynamicColor.map(0xFF2B3442);
+            int amberAccent = nightMode ? GboardDynamicColor.map(0xFFFBBF24) : GboardDynamicColor.map(0xFFD97706);
+            int amberFill = nightMode ? GboardDynamicColor.map(0x243B2E0D) : GboardDynamicColor.map(0x14F59E0B);
+            int amberStroke = nightMode ? GboardDynamicColor.map(0xAAF59E0B) : GboardDynamicColor.map(0x88D97706);
+            int dividerColor = nightMode ? GboardDynamicColor.map(0x33F59E0B) : GboardDynamicColor.map(0x29D97706);
+            int okColor = nightMode ? GboardDynamicColor.map(0xFF4B8BF5) : GboardDynamicColor.map(0xFF0A66FF);
 
             FrameLayout root = new FrameLayout(activity);
             int padH = dp(activity, 16);

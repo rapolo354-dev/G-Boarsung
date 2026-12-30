@@ -48,12 +48,12 @@ final class GboardSupportCoffeeDialog {
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
             dialog.setCanceledOnTouchOutside(true);
 
-            int outerSurface = nightMode ? 0xFF161B24 : 0xFFFFFFFF;
-            int outerStroke = nightMode ? 0x22FFFFFF : 0x18243348;
-            int textPrimary = nightMode ? 0xFFEDF1F7 : 0xFF141820;
-            int textSecondary = nightMode ? 0xFF8592A6 : 0xFF4B5565;
-            int closeBg = nightMode ? 0xFF202734 : 0xFFE7ECF4;
-            int closeText = nightMode ? 0xFFEDF1F7 : 0xFF141820;
+            int outerSurface = nightMode ? GboardDynamicColor.map(0xFF161B24) : GboardDynamicColor.map(0xFFFFFFFF);
+            int outerStroke = nightMode ? GboardDynamicColor.map(0x22FFFFFF) : GboardDynamicColor.map(0x18243348);
+            int textPrimary = nightMode ? GboardDynamicColor.map(0xFFEDF1F7) : GboardDynamicColor.map(0xFF141820);
+            int textSecondary = nightMode ? GboardDynamicColor.map(0xFF8592A6) : GboardDynamicColor.map(0xFF4B5565);
+            int closeBg = nightMode ? GboardDynamicColor.map(0xFF202734) : GboardDynamicColor.map(0xFFE7ECF4);
+            int closeText = nightMode ? GboardDynamicColor.map(0xFFEDF1F7) : GboardDynamicColor.map(0xFF141820);
 
             FrameLayout root = new FrameLayout(activity);
             int padH = dp(activity, 16);
@@ -99,9 +99,9 @@ final class GboardSupportCoffeeDialog {
                     ui,
                     "USDT (TRC20)",
                     USDT_TRC20_ADDRESS,
-                    nightMode ? 0xFF34D399 : 0xFF059669,
-                    nightMode ? 0x2010B981 : 0x1410B981,
-                    nightMode ? 0xBB10B981 : 0x88059669,
+                    nightMode ? GboardDynamicColor.map(0xFF34D399) : GboardDynamicColor.map(0xFF059669),
+                    nightMode ? GboardDynamicColor.map(0x2010B981) : GboardDynamicColor.map(0x1410B981),
+                    nightMode ? GboardDynamicColor.map(0xBB10B981) : GboardDynamicColor.map(0x88059669),
                     textPrimary,
                     textSecondary),
                     cardMarginParams(activity, 10));
@@ -110,9 +110,9 @@ final class GboardSupportCoffeeDialog {
                     ui,
                     "USDT (TON)",
                     USDT_TON_ADDRESS,
-                    nightMode ? 0xFF60A5FA : 0xFF2563EB,
-                    nightMode ? 0x223B82F6 : 0x143B82F6,
-                    nightMode ? 0xBB3B82F6 : 0x882563EB,
+                    nightMode ? GboardDynamicColor.map(0xFF60A5FA) : GboardDynamicColor.map(0xFF2563EB),
+                    nightMode ? GboardDynamicColor.map(0x223B82F6) : GboardDynamicColor.map(0x143B82F6),
+                    nightMode ? GboardDynamicColor.map(0xBB3B82F6) : GboardDynamicColor.map(0x882563EB),
                     textPrimary,
                     textSecondary),
                     cardMarginParams(activity, 10));
@@ -121,9 +121,9 @@ final class GboardSupportCoffeeDialog {
                     ui,
                     "Bitcoin (BTC)",
                     BTC_ADDRESS,
-                    nightMode ? 0xFFFBBF24 : 0xFFD97706,
-                    nightMode ? 0x20F59E0B : 0x14F59E0B,
-                    nightMode ? 0xBBF59E0B : 0x88D97706,
+                    nightMode ? GboardDynamicColor.map(0xFFFBBF24) : GboardDynamicColor.map(0xFFD97706),
+                    nightMode ? GboardDynamicColor.map(0x20F59E0B) : GboardDynamicColor.map(0x14F59E0B),
+                    nightMode ? GboardDynamicColor.map(0xBBF59E0B) : GboardDynamicColor.map(0x88D97706),
                     textPrimary,
                     textSecondary),
                     cardMarginParams(activity, 0));
@@ -176,10 +176,10 @@ final class GboardSupportCoffeeDialog {
 
     private static View buildBoostyCard(
             Activity activity, GboardChangelogLocales.Ui ui, boolean nightMode) {
-        int accent = nightMode ? 0xFFFF9248 : 0xFFEA580C;
-        int fill = nightMode ? 0x26C2410C : 0x16EA580C;
-        int stroke = nightMode ? 0xCCEA580C : 0x99EA580C;
-        int subColor = nightMode ? 0xFFD1D5DB : 0xFF4B5563;
+        int accent = nightMode ? GboardDynamicColor.map(0xFFFF9248) : GboardDynamicColor.map(0xFFEA580C);
+        int fill = nightMode ? GboardDynamicColor.map(0x26C2410C) : GboardDynamicColor.map(0x16EA580C);
+        int stroke = nightMode ? GboardDynamicColor.map(0xCCEA580C) : GboardDynamicColor.map(0x99EA580C);
+        int subColor = nightMode ? GboardDynamicColor.map(0xFFD1D5DB) : GboardDynamicColor.map(0xFF4B5563);
 
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.HORIZONTAL);

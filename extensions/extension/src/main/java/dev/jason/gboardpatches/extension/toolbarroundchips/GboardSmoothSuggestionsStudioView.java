@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.toolbarroundchips;
 
+import dev.jason.gboardpatches.extension.settings.GboardDynamicColor;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
@@ -121,8 +122,8 @@ public final class GboardSmoothSuggestionsStudioView {
                     caption.setGravity(Gravity.CENTER);
                     caption.setMaxLines(2);
                     caption.setTextColor(selected
-                            ? (dark ? 0xFFC4B5FD : 0xFF6D28D9)
-                            : (dark ? 0xFFB0B7C3 : 0xFF4B5563));
+                            ? (dark ? GboardDynamicColor.map(0xFFC4B5FD) : GboardDynamicColor.map(0xFF6D28D9))
+                            : (dark ? GboardDynamicColor.map(0xFFB0B7C3) : GboardDynamicColor.map(0xFF4B5563)));
                     LinearLayout.LayoutParams capLp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     capLp.topMargin = dp(4);
@@ -256,7 +257,7 @@ public final class GboardSmoothSuggestionsStudioView {
             barRect.set(0, 0, w, h);
             float radius = 16f * density;
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(dark ? 0xFF171A23 : 0xFFE5E9F0);
+            paint.setColor(dark ? GboardDynamicColor.map(0xFF171A23) : GboardDynamicColor.map(0xFFE5E9F0));
             canvas.drawRoundRect(barRect, radius, radius, paint);
 
             int style = GboardToolbarRoundChipsSettings.readSmoothSuggestionsStyle(getContext());
@@ -275,7 +276,7 @@ public final class GboardSmoothSuggestionsStudioView {
                 slotRect.set(i * slotW, 0, (i + 1) * slotW, h);
                 int save = canvas.save();
                 float alpha = applyStyleTransform(canvas, slotRect, style, p, i, density);
-                int baseColor = dark ? 0xFFF3F4F6 : 0xFF1F2937;
+                int baseColor = dark ? GboardDynamicColor.map(0xFFF3F4F6) : GboardDynamicColor.map(0xFF1F2937);
                 int a = Math.max(0, Math.min(255, Math.round(alpha * 255f)));
                 textPaint.setColor((baseColor & 0x00FFFFFF) | (a << 24));
                 Paint.FontMetrics fm = textPaint.getFontMetrics();
@@ -286,7 +287,7 @@ public final class GboardSmoothSuggestionsStudioView {
 
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(1f * density);
-            paint.setColor(dark ? 0xFF2D3140 : 0xFFCBD5E1);
+            paint.setColor(dark ? GboardDynamicColor.map(0xFF2D3140) : GboardDynamicColor.map(0xFFCBD5E1));
             canvas.drawRoundRect(barRect, radius, radius, paint);
 
             if (anyRunning && canRunLoop()) {
@@ -348,7 +349,7 @@ public final class GboardSmoothSuggestionsStudioView {
             float cardRadius = 14f * density;
 
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(dark ? 0xFF1D202A : 0xFFF3F4F6);
+            paint.setColor(dark ? GboardDynamicColor.map(0xFF1D202A) : GboardDynamicColor.map(0xFFF3F4F6));
             canvas.drawRoundRect(cardRect, cardRadius, cardRadius, paint);
 
             long now = SystemClock.uptimeMillis() + phaseIndex * 200L;
@@ -367,12 +368,12 @@ public final class GboardSmoothSuggestionsStudioView {
 
             int itemSave = canvas.save();
             float alpha = applyStyleTransform(canvas, pillRect, style, p, phaseIndex, density);
-            int pillColor = dark ? 0xFF2E3343 : 0xFFFFFFFF;
+            int pillColor = dark ? GboardDynamicColor.map(0xFF2E3343) : GboardDynamicColor.map(0xFFFFFFFF);
             int pillAlpha = Math.max(0, Math.min(255, Math.round(alpha * 255f)));
             paint.setColor((pillColor & 0x00FFFFFF) | (pillAlpha << 24));
             canvas.drawRoundRect(pillRect, 9f * density, 9f * density, paint);
 
-            int txtColor = dark ? 0xFFF3F4F6 : 0xFF1F2937;
+            int txtColor = dark ? GboardDynamicColor.map(0xFFF3F4F6) : GboardDynamicColor.map(0xFF1F2937);
             textPaint.setColor((txtColor & 0x00FFFFFF) | (pillAlpha << 24));
             Paint.FontMetrics fm = textPaint.getFontMetrics();
             float ty = pillRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
@@ -398,7 +399,7 @@ public final class GboardSmoothSuggestionsStudioView {
                 paint.setStrokeWidth(2f * density);
                 paint.setStrokeCap(Paint.Cap.ROUND);
                 paint.setStrokeJoin(Paint.Join.ROUND);
-                paint.setColor(0xFFFFFFFF);
+                paint.setColor(GboardDynamicColor.map(0xFFFFFFFF));
                 Path check = new Path();
                 check.moveTo(bx - 3.8f * density, by + 0.4f * density);
                 check.lineTo(bx - 1f * density, by + 3.2f * density);

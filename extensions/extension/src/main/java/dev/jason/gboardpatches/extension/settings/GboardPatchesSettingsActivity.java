@@ -100,7 +100,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 
 import dev.jason.gboardpatches.extension.typingstats.GboardTypingStatsSettingsFeature;
-import dev.jason.gboardpatches.extension.clipboard.settings.GboardClipboardSettingsFeature;
+import dev.jason.gboardpatches.extension.clipboard.GboardClipboardSettingsFeature;
 import dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature;
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.BuildConfig;
@@ -6112,7 +6112,7 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
 
         private int pick(String light, String dark) {
-            return Color.parseColor(nightMode ? dark : light);
+            return GboardDynamicColor.map(Color.parseColor(nightMode ? dark : light));
         }
 
         private static String[] toneColors(String tone) {

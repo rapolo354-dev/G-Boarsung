@@ -66,14 +66,14 @@ final class GboardAboutDialog {
             Dialog dialog = new Dialog(activity, android.R.style.Theme_NoTitleBar_Fullscreen);
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
-            int bg = nightMode ? 0xFF0B0E14 : 0xFFF2F4F8;
-            int cardBgColor = nightMode ? 0xFF161B24 : 0xFFFFFFFF;
-            int cardStroke = nightMode ? 0x22FFFFFF : 0x18243348;
-            int dividerColor = nightMode ? 0x22FFFFFF : 0x14243348;
-            int textPrimary = nightMode ? 0xFFEDF1F7 : 0xFF141820;
-            int textSecondary = nightMode ? 0xFF8592A6 : 0xFF4B5565;
-            int accentBlue = nightMode ? 0xFF7AB2FF : 0xFF0A66FF;
-            int btnCheckBg = nightMode ? 0xFF1F3354 : 0xFFDCE8FF;
+            int bg = nightMode ? GboardDynamicColor.map(0xFF0B0E14) : GboardDynamicColor.map(0xFFF2F4F8);
+            int cardBgColor = nightMode ? GboardDynamicColor.map(0xFF161B24) : GboardDynamicColor.map(0xFFFFFFFF);
+            int cardStroke = nightMode ? GboardDynamicColor.map(0x22FFFFFF) : GboardDynamicColor.map(0x18243348);
+            int dividerColor = nightMode ? GboardDynamicColor.map(0x22FFFFFF) : GboardDynamicColor.map(0x14243348);
+            int textPrimary = nightMode ? GboardDynamicColor.map(0xFFEDF1F7) : GboardDynamicColor.map(0xFF141820);
+            int textSecondary = nightMode ? GboardDynamicColor.map(0xFF8592A6) : GboardDynamicColor.map(0xFF4B5565);
+            int accentBlue = nightMode ? GboardDynamicColor.map(0xFF7AB2FF) : GboardDynamicColor.map(0xFF0A66FF);
+            int btnCheckBg = nightMode ? GboardDynamicColor.map(0xFF1F3354) : GboardDynamicColor.map(0xFFDCE8FF);
 
             int basePadH = dp(activity, 20);
             int basePadTop = dp(activity, 12);
@@ -224,27 +224,27 @@ final class GboardAboutDialog {
             buttons.addView(buildPillButton(
                     activity,
                     "GitHub (vortexnode/GboardSamsung)",
-                    nightMode ? 0x227C3AED : 0x167C3AED,
-                    nightMode ? 0xAA8B5CF6 : 0x887C3AED,
-                    nightMode ? 0xFFC4B5FD : 0xFF6D28D9,
+                    nightMode ? GboardDynamicColor.map(0x227C3AED) : GboardDynamicColor.map(0x167C3AED),
+                    nightMode ? GboardDynamicColor.map(0xAA8B5CF6) : GboardDynamicColor.map(0x887C3AED),
+                    nightMode ? GboardDynamicColor.map(0xFFC4B5FD) : GboardDynamicColor.map(0xFF6D28D9),
                     () -> openUrl(activity, GITHUB_URL)),
                     pillLp(activity, 10));
 
             buttons.addView(buildPillButton(
                     activity,
                     "Telegram (@vortex_node)",
-                    nightMode ? 0x220284C7 : 0x140284C7,
-                    nightMode ? 0xAA38BDF8 : 0x880284C7,
-                    nightMode ? 0xFF7DD3FC : 0xFF0369A1,
+                    nightMode ? GboardDynamicColor.map(0x220284C7) : GboardDynamicColor.map(0x140284C7),
+                    nightMode ? GboardDynamicColor.map(0xAA38BDF8) : GboardDynamicColor.map(0x880284C7),
+                    nightMode ? GboardDynamicColor.map(0xFF7DD3FC) : GboardDynamicColor.map(0xFF0369A1),
                     () -> openUrl(activity, TELEGRAM_URL)),
                     pillLp(activity, 10));
 
             buttons.addView(buildPillButton(
                     activity,
                     ui.about_btn_morphe,
-                    nightMode ? 0x22059669 : 0x14059669,
-                    nightMode ? 0xAA10B981 : 0x88059669,
-                    nightMode ? 0xFF34D399 : 0xFF047857,
+                    nightMode ? GboardDynamicColor.map(0x22059669) : GboardDynamicColor.map(0x14059669),
+                    nightMode ? GboardDynamicColor.map(0xAA10B981) : GboardDynamicColor.map(0x88059669),
+                    nightMode ? GboardDynamicColor.map(0xFF34D399) : GboardDynamicColor.map(0xFF047857),
                     () -> openUrl(activity, MORPHE_SOURCE_URL)),
                     pillLp(activity, 0));
 
@@ -425,7 +425,7 @@ final class GboardAboutDialog {
                     }
                     if (!cleanTag.isEmpty() && cmp > 0) {
                         statusTv.setText(String.format(ui.about_update_available_fmt, cleanTag));
-                        statusTv.setTextColor(0xFF7AB2FF);
+                        statusTv.setTextColor(GboardDynamicColor.map(0xFF7AB2FF));
                     } else {
                         statusTv.setText(ui.about_up_to_date);
                     }

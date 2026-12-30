@@ -1,0 +1,175 @@
+--- a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
++++ b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSettingsActivity.java
+@@ -281,7 +281,7 @@
+         super.onCreate(savedInstanceState);
+         try {
+             scheduleRestartCrashRecoveryGuardRestore();
+-            palette = Palette.forConfiguration(getResources().getConfiguration());
++            palette = Palette.forConfiguration(this, getResources().getConfiguration());
+             features = Collections.emptyList();
+             featuresInitialized = false;
+             configureWindow();
+@@ -2352,7 +2352,7 @@
+ 
+         contentColumn = new LinearLayout(this);
+         contentColumn.setOrientation(LinearLayout.VERTICAL);
+-        contentColumn.setPadding(dp(16), 0, dp(16), dp(96));
++        contentColumn.setPadding(dp(16), dp(8), dp(16), dp(104));
+         contentColumn.setLayoutParams(new ViewGroup.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+                 ViewGroup.LayoutParams.WRAP_CONTENT));
+@@ -2894,7 +2894,11 @@
+     private View buildLargeTitleBlock() {
+         LinearLayout block = new LinearLayout(this);
+         block.setOrientation(LinearLayout.VERTICAL);
+-        block.setPadding(dp(8), dp(18), dp(8), dp(8));
++        block.setPadding(dp(20), dp(22), dp(20), dp(20));
++        GradientDrawable headerSurface = new GradientDrawable();
++        headerSurface.setColor(palette.surfaceAlt);
++        headerSurface.setCornerRadius(dp(28));
++        block.setBackground(headerSurface);
+         block.setLayoutParams(new LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+                 ViewGroup.LayoutParams.WRAP_CONTENT));
+@@ -2922,12 +2926,20 @@
+ 
+         block.addView(headerTitleView);
+         block.addView(headerSummaryView);
++        LinearLayout.LayoutParams headerParams = (LinearLayout.LayoutParams) block.getLayoutParams();
++        headerParams.bottomMargin = dp(16);
++        block.setLayoutParams(headerParams);
+         return block;
+     }
+ 
+     private View buildPanelCard() {
+         panelContainer = new LinearLayout(this);
+         panelContainer.setOrientation(LinearLayout.VERTICAL);
++        panelContainer.setPadding(dp(12), dp(8), dp(12), dp(12));
++        GradientDrawable panelSurface = new GradientDrawable();
++        panelSurface.setColor(palette.surface);
++        panelSurface.setCornerRadius(dp(28));
++        panelContainer.setBackground(panelSurface);
+         panelContainer.setLayoutParams(new LinearLayout.LayoutParams(
+                 ViewGroup.LayoutParams.MATCH_PARENT,
+                 ViewGroup.LayoutParams.WRAP_CONTENT));
+@@ -3877,7 +3889,7 @@
+         if (isSearching()) {
+             toolbarTitleView.setText(screen.getToolbarTitle());
+             applyToolbarActions(screen.getToolbarActions());
+-            contentColumn.setPadding(dp(16), 0, dp(16), dp(96));
++            contentColumn.setPadding(dp(16), dp(8), dp(16), dp(104));
+             searchResults.apply(screen);
+             toolbarTitleForced = false;
+             finishScreenApply();
+@@ -4324,7 +4336,7 @@
+         Log.e(TAG, reason, throwable);
+         detachKeyboardPreviewSafely();
+         if (palette == null) {
+-            palette = Palette.forConfiguration(getResources().getConfiguration());
++            palette = Palette.forConfiguration(this, getResources().getConfiguration());
+         }
+         toolbarView = null;
+         toolbarTitleView = null;
+@@ -5918,11 +5930,11 @@
+ 
+     private static final class Palette {
+         final boolean nightMode;
+-        final int windowBackground;
+-        final int surface;
+-        final int surfaceAlt;
++        int windowBackground;
++        int surface;
++        int surfaceAlt;
+         final int surfaceStroke;
+-        final int infoContainer;
++        int infoContainer;
+         final int warning;
+         final int warningContainer;
+         final int advancedContainer;
+@@ -5931,14 +5943,14 @@
+         final int textSecondary;
+         final int textTertiary;
+         final int textDisabled;
+-        final int accent;
+-        final int onAccent;
+-        final int accentContainer;
+-        final int onAccentContainer;
++        int accent;
++        int onAccent;
++        int accentContainer;
++        int onAccentContainer;
+         final int pressedOverlay;
+         final int mediaBackground;
+-        final int masterSwitchContainer;
+-        final int onMasterSwitchContainer;
++        int masterSwitchContainer;
++        int onMasterSwitchContainer;
+         final int masterSwitchTrackOn;
+         final int masterSwitchThumbOn;
+         final int masterSwitchTrackOff;
+@@ -5949,7 +5961,7 @@
+         final int onRestartPending;
+         final int highlightDot;
+ 
+-        private Palette(boolean nightMode) {
++        private Palette(Context context, boolean nightMode) {
+             this.nightMode = nightMode;
+             windowBackground = pick("#FFF2F4F8", "#FF0B0E14");
+             surface = pick("#FFFFFFFF", "#FF161B24");
+@@ -5981,13 +5993,54 @@
+             restartPending = pick("#FFC75A00", "#FFFFB870");
+             onRestartPending = pick("#FFFFFFFF", "#FF472400");
+             highlightDot = pick("#FF00A8BE", "#FF2DD4E8");
++
++            // Android 12+ exposes the wallpaper-derived Material You (Monet) palette.
++            // Keep the existing palette as a safe fallback on older or restricted builds.
++            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && context != null) {
++                int dynamicAccent = resolveSystemColor(context, nightMode
++                        ? "system_accent1_200" : "system_accent1_600");
++                int dynamicOnAccent = resolveSystemColor(context, nightMode
++                        ? "system_neutral1_900" : "system_neutral1_10");
++                int dynamicAccentContainer = resolveSystemColor(context, nightMode
++                        ? "system_accent1_300" : "system_accent1_100");
++                int dynamicOnAccentContainer = resolveSystemColor(context, nightMode
++                        ? "system_accent1_10" : "system_accent1_900");
++                int dynamicBackground = resolveSystemColor(context, nightMode
++                        ? "system_neutral1_900" : "system_neutral1_10");
++                int dynamicSurface = resolveSystemColor(context, nightMode
++                        ? "system_neutral1_800" : "system_neutral1_50");
++                int dynamicSurfaceAlt = resolveSystemColor(context, nightMode
++                        ? "system_neutral2_800" : "system_neutral2_100");
++                if (dynamicAccent != 0) accent = dynamicAccent;
++                if (dynamicOnAccent != 0) onAccent = dynamicOnAccent;
++                if (dynamicAccentContainer != 0) accentContainer = dynamicAccentContainer;
++                if (dynamicOnAccentContainer != 0) onAccentContainer = dynamicOnAccentContainer;
++                if (dynamicBackground != 0) windowBackground = dynamicBackground;
++                if (dynamicSurface != 0) surface = dynamicSurface;
++                if (dynamicSurfaceAlt != 0) surfaceAlt = dynamicSurfaceAlt;
++                infoContainer = accentContainer;
++                masterSwitchContainer = accentContainer;
++                onMasterSwitchContainer = onAccentContainer;
++            }
++        }
++
++        private static int resolveSystemColor(Context context, String name) {
++            int resourceId = context.getResources().getIdentifier(name, "color", "android");
++            if (resourceId == 0) {
++                return 0;
++            }
++            try {
++                return context.getColor(resourceId);
++            } catch (RuntimeException ignored) {
++                return 0;
++            }
+         }
+ 
+-        static Palette forConfiguration(Configuration configuration) {
++        static Palette forConfiguration(Context context, Configuration configuration) {
+             boolean nightMode = configuration != null
+                     && (configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                     == Configuration.UI_MODE_NIGHT_YES;
+-            return new Palette(nightMode);
++            return new Palette(context, nightMode);
+         }
+ 
+         int toneContainer(String tone) {

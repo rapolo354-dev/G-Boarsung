@@ -1,0 +1,18 @@
+diff --git a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSwitchDrawables.java b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSwitchDrawables.java
+--- a/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSwitchDrawables.java
++++ b/extensions/extension/src/main/java/dev/jason/gboardpatches/extension/settings/GboardPatchesSwitchDrawables.java
+@@ -20,5 +20,14 @@ public final class GboardPatchesSwitchDrawables {
+     public static final float THUMB_RADIUS_OFF_DP = 8f;
+     public static final float THUMB_RADIUS_ON_DP = 12f;
+     public static final float THUMB_INSET_DP = 4f;
++
++    // Backward-compatible constants used by the fast-access-bar settings feature.
++    // Keep these aliases so the switch redesign does not break existing screens.
++    public static final float THUMB_RADIUS_DP = THUMB_RADIUS_OFF_DP;
++    public static final int ONE_UI_BLUE_LIGHT = 0xFF0381FE;
++    public static final int ONE_UI_BLUE_DARK = 0xFF3E91FF;
++    public static final int OFF_TRACK_LIGHT = 0xFF9A999E;
++    public static final int OFF_TRACK_DARK = 0xFF646368;
++
+     private static final float TRACK_STROKE_DP = 2f;
+     private static final long ANIMATION_DURATION_MS = 220L;

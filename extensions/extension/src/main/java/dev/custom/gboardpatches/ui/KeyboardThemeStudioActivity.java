@@ -66,10 +66,8 @@ public class KeyboardThemeStudioActivity extends Activity {
     private EditText pressedField;
     private EditText borderColorField;
     private EditText borderWidthField;
-    private LinearLayout previewRow;
     private TextView fontLabel;
     private TextView packLabel;
-    private final List<TextView> previewKeys = new ArrayList<TextView>();
 
     private String fontPath;
     private Typeface previewTypeface;
@@ -93,334 +91,385 @@ public class KeyboardThemeStudioActivity extends Activity {
         renderPreview();
     }
 
-    private View buildScreen() {
-        int padding = dp(16);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#F7F2FA"));
-        root.setPadding(padding, dp(22), padding, dp(24));
+    private boolean night;
+    private int surface, card, onSurface, muted, divider, circle, primary, onPrimary;
+    private KeyboardPreviewView preview;
+    private final List<View> swatches = new ArrayList<View>();
+    private final List<EditText> swatchFields = new ArrayList<EditText>();
 
-        TextView title = new TextView(this);
-        title.setText("Editor de temas");
-        title.setTextColor(Color.parseColor("#211A24"));
-        title.setTextSize(27f);
-        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        root.addView(title);
-
-        TextView subtitle = new TextView(this);
-        subtitle.setText("Diseña los colores, las formas y los detalles de tu teclado.");
-        subtitle.setTextColor(Color.parseColor("#625B66"));
-        subtitle.setTextSize(14f);
-        subtitle.setPadding(0, dp(5), 0, dp(16));
-        root.addView(subtitle);
-
-        LinearLayout expressive = sectionCard(root, "Expressive · editor de temas",
-            "Crea una apariencia automáticamente a partir de los colores del sistema o de una imagen.");
-        enabledSwitch = new Switch(this);
-        enabledSwitch.setText("Activar tema personalizado de teclas");
-        enabledSwitch.setTextColor(Color.parseColor("#211A24"));
-        enabledSwitch.setTextSize(15f);
-        enabledSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                renderPreview();
-            }
-        });
-        expressive.addView(enabledSwitch, matchWrap());
-
-        addSectionCaption(expressive, "TEMA COMPLETO DE GBOARD");
-        Button fullWallpaper = addActionButton(expressive, "Aplicar tema completo · fondo de pantalla");
-        fullWallpaper.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (android.os.Build.VERSION.SDK_INT < 31) {
-                    Toast.makeText(KeyboardThemeStudioActivity.this,
-                        "Se necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this), true);
-            }
-        });
-        Button fullImage = addActionButton(expressive, "Aplicar tema completo · elegir imagen");
-        fullImage.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQUEST_ZIP_IMAGE);
-            }
-        });
-
-        addSectionCaption(expressive, "COLORES EXPRESSIVE PARA LAS TECLAS");
-        Button fromWallpaper = addActionButton(expressive, "Expressive · fondo de pantalla");
-        fromWallpaper.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                ExpressivePalette palette = ExpressivePalette.fromWallpaper(KeyboardThemeStudioActivity.this);
-                if (palette == null) {
-                    Toast.makeText(KeyboardThemeStudioActivity.this,
-                        "Se necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                fillPalette(palette);
-                followSwitch.setChecked(true);
-            }
-        });
-        Button fromImage = addActionButton(expressive, "Expressive · elegir imagen");
-        fromImage.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
-                startActivityForResult(pick, REQUEST_IMAGE);
-            }
-        });
-        followSwitch = new Switch(this);
-        followSwitch.setText("Actualizar los colores al cambiar el fondo de pantalla");
-        followSwitch.setTextColor(Color.parseColor("#211A24"));
-        followSwitch.setTextSize(14f);
-        LinearLayout.LayoutParams followParams = matchWrap();
-        followParams.topMargin = dp(8);
-        expressive.addView(followSwitch, followParams);
-
-        LinearLayout manual = sectionCard(root, "Editor manual del tema",
-            "Ajusta cada color y cada detalle. Los campos opcionales vacíos conservan el valor de Gboard.");
-        accentField = addColorField(manual, "Color de acento", "#4285F4");
-        backgroundField = addColorField(manual, "Fondo de las teclas", "#202124");
-        textField = addColorField(manual, "Color del texto de las teclas", "#FFFFFF");
-
-        radiusLabel = new TextView(this);
-        radiusLabel.setTextColor(Color.parseColor("#302A35"));
-        radiusLabel.setTextSize(14f);
-        radiusLabel.setPadding(0, dp(16), 0, dp(2));
-        manual.addView(radiusLabel);
-        radiusSlider = new SeekBar(this);
-        radiusSlider.setMax(32);
-        radiusSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) { renderPreview(); }
-            @Override public void onStartTrackingTouch(SeekBar seekBar) { }
-            @Override public void onStopTrackingTouch(SeekBar seekBar) { }
-        });
-        manual.addView(radiusSlider, matchWrap());
-
-        addSectionCaption(manual, "COLORES AVANZADOS");
-        boardField = addOptionalColorField(manual, "Fondo del teclado", "#FF121212");
-        modifierBgField = addOptionalColorField(manual, "Fondo de teclas modificadoras", "#FF2A2C2E");
-        modifierTextField = addOptionalColorField(manual, "Texto de teclas modificadoras", "#FFDDDDDD");
-        enterBgField = addOptionalColorField(manual, "Fondo de la tecla Intro", "#FF178A8C");
-        enterTextField = addOptionalColorField(manual, "Texto de la tecla Intro", "#FFFFFFFF");
-        pressedField = addOptionalColorField(manual, "Fondo de tecla presionada", "#FF3C4043");
-        borderColorField = addOptionalColorField(manual, "Color del borde", "#FF178A8C");
-
-        TextView borderCaption = addSectionCaption(manual, "GROSOR DEL BORDE (DP · VACÍO = 2)");
-        borderWidthField = new EditText(this);
-        borderWidthField.setSingleLine(true);
-        borderWidthField.setInputType(InputType.TYPE_CLASS_NUMBER);
-        styleInput(borderWidthField);
-        borderWidthField.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { renderPreview(); }
-            @Override public void afterTextChanged(Editable s) { }
-        });
-        manual.addView(borderWidthField, matchWrap());
-
-        addSectionCaption(manual, "TIPOGRAFÍA DE LAS TECLAS");
-        fontLabel = addStatusLabel(manual);
-        LinearLayout fontActions = actionRow(manual);
-        Button pickFont = addActionButton(fontActions, "Elegir fuente");
-        pickFont.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickFontFile(); }
-        });
-        Button clearFont = addActionButton(fontActions, "Fuente de Gboard");
-        clearFont.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                fontPath = null; previewTypeface = null; updateFontLabel(); renderPreview();
-            }
-        });
-
-        addSectionCaption(manual, "PAQUETE DE ICONOS DEL TECLADO (.WMICONS.ZIP)");
-        packLabel = addStatusLabel(manual);
-        LinearLayout packActions = actionRow(manual);
-        Button pickPack = addActionButton(packActions, "Importar paquete");
-        pickPack.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickIconPack(); }
-        });
-        Button clearPack = addActionButton(packActions, "Quitar paquete");
-        clearPack.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { clearIconPack(); }
-        });
-
-        addSectionCaption(manual, "TEMAS IMPORTADOS (.WMTHEME.JSON)");
-        Button importThemes = addActionButton(manual, "Importar temas (ZIP o JSON)");
-        importThemes.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickThemeFiles(); }
-        });
-        Button importFolder = addActionButton(manual, "Importar carpeta de temas");
-        importFolder.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickThemeFolder(); }
-        });
-
-        LinearLayout saveExport = actionRow(manual);
-        Button saveTheme = addActionButton(saveExport, "Guardar tema");
-        saveTheme.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { promptForThemeName(); }
-        });
-        Button exportTheme = addActionButton(saveExport, "Exportar tema");
-        exportTheme.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { exportTheme(); }
-        });
-        themeContainer = new LinearLayout(this);
-        themeContainer.setOrientation(LinearLayout.VERTICAL);
-        manual.addView(themeContainer, matchWrap());
-
-        LinearLayout previewCard = sectionCard(root, "Vista previa del teclado",
-            "Previsualización aproximada de la distribución y los colores aplicados.");
-        previewRow = new LinearLayout(this);
-        previewRow.setOrientation(LinearLayout.VERTICAL);
-        previewRow.setPadding(dp(7), dp(10), dp(7), dp(10));
-        previewRow.setBackground(roundRect("#E8E0EA", 22, "#00000000", 0));
-        previewCard.addView(previewRow, matchWrap());
-        addKeyboardPreviewRow("QWERTYUIOP", previewRow, false);
-        addKeyboardPreviewRow("ASDFGHJKL", previewRow, false);
-        addKeyboardPreviewRow("⇧ZXCVBNM⌫", previewRow, false);
-        addKeyboardPreviewRow("?123   ,      Español      .    ↵", previewRow, true);
-
-        LinearLayout actions = actionRow(root);
-        Button save = addActionButton(actions, "Guardar y aplicar");
-        save.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { saveValues(); }
-        });
-        Button reset = addActionButton(actions, "Restablecer");
-        reset.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { resetValues(); }
-        });
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setBackgroundColor(Color.parseColor("#F7F2FA"));
-        scroll.addView(root);
-        return scroll;
+    private int tone(int resource, int fallback) {
+        return android.os.Build.VERSION.SDK_INT >= 31 ? getColor(resource) : fallback;
     }
 
-    private LinearLayout sectionCard(LinearLayout parent, String heading, String description) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(17), dp(16), dp(17), dp(18));
-        card.setBackground(roundRect("#FFFEFF", 26, "#FFE5DDEA", 1));
-        LinearLayout.LayoutParams params = matchWrap();
-        params.bottomMargin = dp(14);
-        parent.addView(card, params);
-        TextView title = new TextView(this);
-        title.setText(heading);
-        title.setTextColor(Color.parseColor("#34263A"));
-        title.setTextSize(19f);
-        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        card.addView(title, matchWrap());
-        TextView detail = new TextView(this);
-        detail.setText(description);
-        detail.setTextColor(Color.parseColor("#716875"));
-        detail.setTextSize(13f);
-        detail.setPadding(0, dp(4), 0, dp(12));
-        card.addView(detail, matchWrap());
-        return card;
+    private void loadTones() {
+        night = ExpressivePalette.night(this);
+        surface = night ? tone(android.R.color.system_neutral1_900, 0xFF1B1B1F)
+                : tone(android.R.color.system_accent1_50, 0xFFF7ECF4);
+        card = night ? tone(android.R.color.system_neutral1_800, 0xFF303034)
+                : tone(android.R.color.system_neutral1_10, 0xFFFFFBFF);
+        onSurface = night ? 0xFFEDE6EC : 0xFF2B252A;
+        muted = night ? 0xFFC9C0C8 : 0xFF625B62;
+        divider = night ? 0x33FFFFFF : 0x1F000000;
+        circle = night ? tone(android.R.color.system_accent1_700, 0xFF5B3F63)
+                : tone(android.R.color.system_accent1_200, 0xFFC5A8CB);
+        primary = night ? tone(android.R.color.system_accent1_200, 0xFFD9BCE0)
+                : tone(android.R.color.system_accent1_600, 0xFF75527B);
+        onPrimary = night ? 0xFF2B1B30 : 0xFFFFFFFF;
     }
 
-    private TextView addSectionCaption(LinearLayout parent, String label) {
-        TextView caption = new TextView(this);
-        caption.setText(label);
-        caption.setTextColor(Color.parseColor("#77617F"));
-        caption.setTextSize(11f);
-        caption.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        caption.setPadding(0, dp(15), 0, dp(5));
-        parent.addView(caption, matchWrap());
-        return caption;
+    private GradientDrawable round(int color, int radius) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(color);
+        shape.setCornerRadius(dp(radius));
+        return shape;
     }
 
-    private TextView addStatusLabel(LinearLayout parent) {
-        TextView label = new TextView(this);
-        label.setTextColor(Color.parseColor("#342D38"));
-        label.setTextSize(14f);
-        label.setPadding(0, dp(2), 0, dp(6));
-        parent.addView(label, matchWrap());
-        return label;
+    private TextView text(String value, float size, int color) {
+        TextView view = new TextView(this);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(color);
+        return view;
     }
 
-    private LinearLayout actionRow(LinearLayout parent) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams params = matchWrap();
-        params.topMargin = dp(5);
-        parent.addView(row, params);
-        return row;
+    /** A rounded settings card with an optional section name above it. */
+    private LinearLayout section(LinearLayout root, String name) {
+        if (name != null) {
+            TextView header = text(name, 14f, primary);
+            header.setTypeface(Typeface.DEFAULT_BOLD);
+            header.setPadding(dp(16), dp(20), 0, dp(8));
+            root.addView(header);
+        }
+        LinearLayout group = new LinearLayout(this);
+        group.setOrientation(LinearLayout.VERTICAL);
+        group.setBackground(round(card, 28));
+        group.setClipToOutline(true);
+        root.addView(group);
+        return group;
     }
 
-    private Button addActionButton(LinearLayout parent, String label) {
+    /** Adds one row (leading circle, then content) and returns the content column. */
+    private LinearLayout row(LinearLayout group, String icon) {
+        if (group.getChildCount() > 0) {
+            View line = new View(this);
+            line.setBackgroundColor(divider);
+            LinearLayout.LayoutParams lineParams =
+                    new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+            lineParams.setMargins(dp(72), 0, dp(16), 0);
+            group.addView(line, lineParams);
+        }
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setPadding(dp(16), dp(12), dp(16), dp(12));
+        line.setMinimumHeight(dp(72));
+        TextView leading = text(icon, 18f, onSurface);
+        leading.setGravity(Gravity.CENTER);
+        leading.setBackground(round(circle, 20));
+        line.addView(leading, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(16), 0, 0, 0);
+        line.addView(content, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        group.addView(line);
+        return content;
+    }
+
+    private void action(LinearLayout group, String icon, String title, String summary,
+            final Runnable run) {
+        LinearLayout content = row(group, icon);
+        content.addView(text(title, 17f, onSurface));
+        if (summary != null) {
+            content.addView(text(summary, 14f, muted));
+        }
+        LinearLayout line = (LinearLayout) content.getParent();
+        line.addView(text("›", 24f, muted));
+        android.util.TypedValue ripple = new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+        line.setBackgroundResource(ripple.resourceId);
+        line.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                run.run();
+            }
+        });
+    }
+
+    private Switch toggle(LinearLayout group, String icon, String title, String summary) {
+        LinearLayout content = row(group, icon);
+        content.addView(text(title, 17f, onSurface));
+        content.addView(text(summary, 14f, muted));
+        Switch control = new Switch(this);
+        int[][] states = {{android.R.attr.state_checked}, {}};
+        control.setThumbTintList(new android.content.res.ColorStateList(states,
+                new int[] {onPrimary, muted}));
+        control.setTrackTintList(new android.content.res.ColorStateList(states,
+                new int[] {primary, divider}));
+        control.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC);
+        ((LinearLayout) content.getParent()).addView(control);
+        return control;
+    }
+
+    private Button pill(String label, int background, int foreground) {
         Button button = new Button(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextSize(13f);
-        button.setTextColor(Color.parseColor("#302238"));
-        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        button.setPadding(dp(10), dp(7), dp(10), dp(7));
-        button.setBackground(roundRect("#FFE9DDF1", 18, "#00FFFFFF", 0));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = dp(5);
-        params.bottomMargin = dp(3);
-        if (parent.getOrientation() == LinearLayout.HORIZONTAL) {
-            params.width = 0;
-            params.weight = 1f;
-            params.setMargins(dp(3), dp(3), dp(3), dp(3));
-        }
-        parent.addView(button, params);
+        button.setTextSize(16f);
+        button.setTextColor(foreground);
+        button.setBackground(round(background, 28));
+        button.setStateListAnimator(null);
         return button;
     }
 
-    private LinearLayout.LayoutParams matchWrap() {
-        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT);
+    private void pickImage(int request) {
+        startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/*"), request);
     }
 
-    private GradientDrawable roundRect(String fill, int radius, String stroke, int width) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(Color.parseColor(fill));
-        drawable.setCornerRadius(dp(radius));
-        if (width > 0) drawable.setStroke(dp(width), Color.parseColor(stroke));
-        return drawable;
-    }
-
-    private void styleInput(EditText field) {
-        field.setSingleLine(true);
-        field.setTextColor(Color.parseColor("#241E28"));
-        field.setHintTextColor(Color.parseColor("#8A818D"));
-        field.setTextSize(15f);
-        field.setPadding(dp(13), dp(9), dp(13), dp(9));
-        field.setBackground(roundRect("#F5EFF7", 14, "#FFE1D7E5", 1));
-    }
-
-    private void addKeyboardPreviewRow(String labels, LinearLayout parent, boolean bottom) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams rowParams = matchWrap();
-        rowParams.bottomMargin = dp(6);
-        parent.addView(row, rowParams);
-        if (bottom) {
-            String[] parts = {"?123", ",", "Español", ".", "↵"};
-            for (int i = 0; i < parts.length; i++) addPreviewKey(row, parts[i], i == 2 ? 2.8f : 1f, true);
-        } else {
-            for (int i = 0; i < labels.length(); i++) {
-                String value = labels.substring(i, i + 1);
-                addPreviewKey(row, value, 1f, value.equals("⇧") || value.equals("⌫"));
-            }
+    private boolean needsAndroid12() {
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            return false;
         }
+        Toast.makeText(this, "Necesita Android 12 o superior", Toast.LENGTH_SHORT).show();
+        return true;
     }
 
-    private EditText addColorField(LinearLayout parent, String label, String initial) {
-        TextView caption = new TextView(this);
-        caption.setText(label + " (#AARRGGBB)");
-        caption.setTextColor(Color.parseColor("#B0B0B0"));
-        caption.setTextSize(13f);
-        caption.setPadding(0, dp(12), 0, dp(2));
-        parent.addView(caption);
+    private View buildScreen() {
+        loadTones();
+        swatches.clear();
+        swatchFields.clear();
 
+        final LinearLayout screen = new LinearLayout(this);
+        screen.setOrientation(LinearLayout.VERTICAL);
+        screen.setBackgroundColor(surface);
+        // Android 15 and later draw edge to edge, so keep clear of the system bars.
+        screen.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            @SuppressWarnings("deprecation")
+            public android.view.WindowInsets onApplyWindowInsets(View v,
+                    android.view.WindowInsets insets) {
+                v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                return insets;
+            }
+        });
+        getWindow().setStatusBarColor(surface);
+        getWindow().setNavigationBarColor(surface);
+        if (!night) {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        }
+
+        TextView title = text("Editor de temas", 30f, onSurface);
+        title.setPadding(dp(24), dp(16), dp(24), dp(12));
+        screen.addView(title);
+
+        // Pinned above the scrolling list so every change is visible while editing.
+        preview = new KeyboardPreviewView(this);
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        previewParams.setMargins(dp(16), 0, dp(16), dp(4));
+        if (getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_PORTRAIT) {
+            screen.addView(preview, previewParams);
+        }
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(16), 0, dp(16), dp(24));
+        if (preview.getParent() == null) {
+            root.addView(preview, previewParams);
+        }
+
+        LinearLayout full = section(root, "Tema completo");
+        action(full, "✦", "Expressive: colores del fondo",
+                "Todo el teclado, cambia con tu fondo de pantalla", new Runnable() {
+            @Override
+            public void run() {
+                if (!needsAndroid12()) {
+                    applyFullTheme(ExpressivePalette.systemSeeds(KeyboardThemeStudioActivity.this), true);
+                }
+            }
+        });
+        action(full, "▣", "Expressive: desde una imagen", "Todo el teclado, colores fijos",
+                new Runnable() {
+            @Override
+            public void run() {
+                pickImage(REQUEST_ZIP_IMAGE);
+            }
+        });
+
+        LinearLayout faces = section(root, "Fondo de teclas");
+        enabledSwitch = toggle(faces, "◉", "Personalizar teclas", "Pinta las teclas sobre el tema");
+        enabledSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                renderPreview();
+            }
+        });
+        action(faces, "✦", "Expressive fondo de teclas: fondo", "Colores de tu fondo de pantalla",
+                new Runnable() {
+            @Override
+            public void run() {
+                if (!needsAndroid12()) {
+                    fillPalette(ExpressivePalette.fromWallpaper(KeyboardThemeStudioActivity.this));
+                    followSwitch.setChecked(true);
+                }
+            }
+        });
+        action(faces, "▣", "Expressive fondo de teclas: imagen", "Colores de una foto",
+                new Runnable() {
+            @Override
+            public void run() {
+                pickImage(REQUEST_IMAGE);
+            }
+        });
+        followSwitch = toggle(faces, "↻", "Seguir el fondo de pantalla",
+                "Actualiza solo los colores de las teclas");
+
+        LinearLayout colors = section(root, "Colores de las teclas");
+        accentField = addColorField(colors, "Acento", "#4285F4");
+        backgroundField = addColorField(colors, "Fondo de tecla", "#202124");
+        textField = addColorField(colors, "Letras", "#FFFFFF");
+        modifierBgField = addOptionalColorField(colors, "Teclas especiales", "#FF2A2C2E");
+        modifierTextField = addOptionalColorField(colors, "Letras especiales", "#FFDDDDDD");
+        enterBgField = addOptionalColorField(colors, "Tecla Enter", "#FF178A8C");
+        enterTextField = addOptionalColorField(colors, "Icono de Enter", "#FFFFFFFF");
+        pressedField = addOptionalColorField(colors, "Tecla presionada", "#FF3C4043");
+        borderColorField = addOptionalColorField(colors, "Borde", "#FF178A8C");
+        boardField = addOptionalColorField(colors, "Fondo del teclado", "Vacío: el del tema");
+
+        LinearLayout shape = section(root, "Forma");
+        LinearLayout corners = row(shape, "▢");
+        radiusLabel = text("", 17f, onSurface);
+        corners.addView(radiusLabel);
+        radiusSlider = new SeekBar(this);
+        radiusSlider.setMax(32);
+        radiusSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                renderPreview();
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        corners.addView(radiusSlider);
+        LinearLayout width = row(shape, "◻");
+        width.addView(text("Grosor del borde (dp)", 17f, onSurface));
+        borderWidthField = field("", "2");
+        borderWidthField.setInputType(InputType.TYPE_CLASS_NUMBER);
+        width.addView(borderWidthField);
+
+        LinearLayout extras = section(root, "Fuente e iconos");
+        action(extras, "Aa", "Elegir fuente", ".ttf u .otf", new Runnable() {
+            @Override
+            public void run() {
+                pickFontFile();
+            }
+        });
+        action(extras, "↺", "Usar la fuente de Gboard", null, new Runnable() {
+            @Override
+            public void run() {
+                fontPath = null;
+                previewTypeface = null;
+                updateFontLabel();
+                renderPreview();
+            }
+        });
+        fontLabel = text("", 14f, muted);
+        row(extras, "ⓘ").addView(fontLabel);
+        action(extras, "★", "Importar iconos", ".wmicons.zip", new Runnable() {
+            @Override
+            public void run() {
+                pickIconPack();
+            }
+        });
+        action(extras, "✕", "Quitar iconos", null, new Runnable() {
+            @Override
+            public void run() {
+                clearIconPack();
+            }
+        });
+        packLabel = text("", 14f, muted);
+        row(extras, "ⓘ").addView(packLabel);
+
+        LinearLayout mine = section(root, "Mis temas");
+        action(mine, "＋", "Guardar este tema", null, new Runnable() {
+            @Override
+            public void run() {
+                promptForThemeName();
+            }
+        });
+        action(mine, "↑", "Exportar", null, new Runnable() {
+            @Override
+            public void run() {
+                exportTheme();
+            }
+        });
+        action(mine, "↓", "Importar temas", ".zip o .json", new Runnable() {
+            @Override
+            public void run() {
+                pickThemeFiles();
+            }
+        });
+        action(mine, "▤", "Importar una carpeta", null, new Runnable() {
+            @Override
+            public void run() {
+                pickThemeFolder();
+            }
+        });
+        // A plain container, not a ListView: a list nested in this ScrollView cannot be dragged.
+        themeContainer = new LinearLayout(this);
+        themeContainer.setOrientation(LinearLayout.VERTICAL);
+        themeContainer.setPadding(dp(16), dp(8), dp(16), 0);
+        root.addView(themeContainer);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(root);
+        screen.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setPadding(dp(16), dp(8), dp(16), dp(12));
+        Button reset = pill("Restablecer", card, onSurface);
+        reset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetValues();
+            }
+        });
+        LinearLayout.LayoutParams left = new LinearLayout.LayoutParams(0, dp(56), 1f);
+        left.setMargins(0, 0, dp(8), 0);
+        actions.addView(reset, left);
+        Button save = pill("Guardar y aplicar", primary, onPrimary);
+        save.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveValues();
+            }
+        });
+        actions.addView(save, new LinearLayout.LayoutParams(0, dp(56), 1.4f));
+        screen.addView(actions);
+        return screen;
+    }
+
+    private EditText field(String value, String hint) {
         EditText field = new EditText(this);
-        field.setText(initial);
-        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        styleInput(field);
+        field.setText(value);
+        field.setHint(hint);
+        field.setSingleLine(true);
+        field.setTextSize(14f);
+        field.setTextColor(muted);
+        field.setHintTextColor((muted & 0x00FFFFFF) | 0x80000000);
+        field.setBackground(null);
+        field.setPadding(0, dp(2), 0, dp(2));
         field.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -435,21 +484,19 @@ public class KeyboardThemeStudioActivity extends Activity {
             public void afterTextChanged(Editable s) {
             }
         });
-        parent.addView(field);
         return field;
     }
 
-    private TextView addPreviewKey(LinearLayout row, String label, float weight, boolean special) {
-        TextView key = new TextView(this);
-        key.setText(label);
-        key.setGravity(Gravity.CENTER);
-        key.setTextSize(special ? 10f : 15f);
-        key.setSingleLine(true);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(43), weight);
-        params.setMargins(dp(2), 0, dp(2), 0);
-        row.addView(key, params);
-        previewKeys.add(key);
-        return key;
+    /** A colour row: the leading circle shows the colour, the text below it is editable. */
+    private EditText addColorField(LinearLayout group, String label, String initial) {
+        LinearLayout content = row(group, "");
+        content.addView(text(label, 17f, onSurface));
+        EditText field = field(initial, "#AARRGGBB");
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        content.addView(field);
+        swatches.add(((LinearLayout) content.getParent()).getChildAt(0));
+        swatchFields.add(field);
+        return field;
     }
 
     private void applyFullTheme(final int[] seeds, final boolean follow) {
@@ -611,73 +658,69 @@ public class KeyboardThemeStudioActivity extends Activity {
     }
 
     private void renderPreview() {
-        int accent = colorOrDefault(accentField, KeyboardThemeRuntime.DEFAULT_ACCENT);
-        int background = colorOrDefault(backgroundField, KeyboardThemeRuntime.DEFAULT_KEY_BG);
-        int text = colorOrDefault(textField, KeyboardThemeRuntime.DEFAULT_KEY_TEXT);
-        int radius = radiusSlider == null ? KeyboardThemeRuntime.DEFAULT_RADIUS : radiusSlider.getProgress();
-
-        boolean on = enabledSwitch != null && enabledSwitch.isChecked();
-        int shownBackground = on ? background : Color.parseColor("#3C4043");
-        int shownText = on ? text : Color.WHITE;
-
-        if (radiusLabel != null) {
-            radiusLabel.setText("Redondeo de las teclas: " + radius + " dp");
-        }
-        Integer border = parseColor(borderColorField);
-        int strokeColor = border != null ? border : accent;
-        int strokeWidth = 2;
-        String widthText = borderWidthField == null
-            ? "" : borderWidthField.getText().toString().trim();
-        if (widthText.length() > 0) {
-            try {
-                strokeWidth = Math.max(0, Integer.parseInt(widthText));
-            } catch (NumberFormatException invalid) {
-                strokeWidth = 2;
-            }
-        }
-        Integer board = parseColor(boardField);
-        if (previewRow != null) {
-            previewRow.setBackground(on && board != null
-                ? roundRect(toHex(board), 22, "#00000000", 0)
-                : roundRect("#E8E0EA", 22, "#00000000", 0));
-        }
-
-        Integer modifier = parseColor(modifierBgField);
-        Integer modifierText = parseColor(modifierTextField);
-        Integer enter = parseColor(enterBgField);
-        Integer enterText = parseColor(enterTextField);
-        for (TextView key : previewKeys) {
-            String label = key.getText().toString();
-            int keyBackground = shownBackground;
-            if ("⇧".equals(label) || "⌫".equals(label) || "?123".equals(label) || ",".equals(label) || ".".equals(label)) {
-                if (modifier != null) keyBackground = modifier;
-            }
-            int keyText = shownText;
-            if (("⇧".equals(label) || "⌫".equals(label) || "?123".equals(label)) && modifierText != null) {
-                keyText = modifierText;
-            }
-            if ("↵".equals(label)) {
-                if (enter != null) keyBackground = enter;
-                if (enterText != null) keyText = enterText;
-            }
-            styleKey(key, keyBackground, keyText, strokeColor, strokeWidth, radius, on);
-        }
-    }
-
-    private void styleKey(TextView key, int background, int text, int accent, int strokeWidth,
-                         int radius, boolean on) {
-        if (key == null) {
+        if (preview == null || borderWidthField == null) {
             return;
         }
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(background);
-        shape.setCornerRadius(dp(radius));
-        if (on && strokeWidth > 0) {
-            shape.setStroke(dp(strokeWidth), accent);
+        for (int i = 0; i < swatches.size(); i++) {
+            Integer color = parseColor(swatchFields.get(i));
+            GradientDrawable dot = round(color == null ? 0x00000000 : color, 20);
+            dot.setStroke(dp(2), circle);
+            swatches.get(i).setBackground(dot);
         }
-        key.setBackgroundDrawable(shape);
-        key.setTextColor(text);
-        key.setTypeface(previewTypeface);
+        int radius = radiusSlider == null ? KeyboardThemeRuntime.DEFAULT_RADIUS : radiusSlider.getProgress();
+        if (radiusLabel != null) {
+            radiusLabel.setText("Redondeo de teclas: " + radius + " dp");
+        }
+
+        // Start from the theme underneath: the generated one if it is active, else dynamic colour.
+        int[] theme = ExpressiveZipTheme.activeColors(this);
+        if (theme == null) {
+            int key = night ? tone(android.R.color.system_neutral1_800, 0xFF303034)
+                    : tone(android.R.color.system_neutral1_10, 0xFFFFFFFF);
+            int special = night ? tone(android.R.color.system_accent2_700, 0xFF43474E)
+                    : tone(android.R.color.system_accent2_100, 0xFFDDE1F0);
+            theme = new int[] {
+                    night ? tone(android.R.color.system_neutral1_900, 0xFF1B1B1F)
+                            : tone(android.R.color.system_accent2_50, 0xFFECEEF6),
+                    onSurface, primary, key, special, key};
+        }
+        preview.board = theme[0];
+        preview.keyText = theme[1];
+        preview.key = theme[3];
+        preview.mod = theme[4];
+        preview.modText = theme[1];
+        preview.space = theme[5];
+        preview.enter = theme[2];
+        preview.enterText = onPrimary;
+        preview.toolbar = theme[4];
+        preview.radius = 10;
+        preview.borderWidth = 0;
+        preview.typeface = previewTypeface;
+
+        if (enabledSwitch != null && enabledSwitch.isChecked()) {
+            preview.key = colorOrDefault(backgroundField, KeyboardThemeRuntime.DEFAULT_KEY_BG);
+            preview.keyText = colorOrDefault(textField, KeyboardThemeRuntime.DEFAULT_KEY_TEXT);
+            preview.mod = colorOrDefault(modifierBgField, preview.key);
+            preview.modText = colorOrDefault(modifierTextField, preview.keyText);
+            preview.space = preview.key;
+            preview.enter = colorOrDefault(enterBgField, preview.key);
+            preview.enterText = colorOrDefault(enterTextField, preview.keyText);
+            preview.board = colorOrDefault(boardField, preview.board);
+            preview.radius = radius;
+            preview.border = colorOrDefault(borderColorField,
+                    colorOrDefault(accentField, KeyboardThemeRuntime.DEFAULT_ACCENT));
+            int stroke = 2;
+            try {
+                String value = borderWidthField.getText().toString().trim();
+                if (value.length() > 0) {
+                    stroke = Math.max(0, Integer.parseInt(value));
+                }
+            } catch (NumberFormatException invalid) {
+                stroke = 2;
+            }
+            preview.borderWidth = stroke;
+        }
+        preview.invalidate();
     }
 
     private void pickFontFile() {
@@ -832,7 +875,6 @@ public class KeyboardThemeStudioActivity extends Activity {
     private EditText addOptionalColorField(LinearLayout parent, String label, String hint) {
         EditText field = addColorField(parent, label, "");
         field.setHint(hint);
-        styleInput(field);
         return field;
     }
 
@@ -920,7 +962,7 @@ public class KeyboardThemeStudioActivity extends Activity {
             }
         }
         String result = cleaned.toString().trim();
-        return result.length() == 0 ? "tema" : result;
+        return result.length() == 0 ? "theme" : result;
     }
 
     /** File name for the exported scene, taken from the theme itself. */
@@ -1220,7 +1262,7 @@ public class KeyboardThemeStudioActivity extends Activity {
 
                 TextView row = new TextView(this);
                 row.setText(name);
-                row.setTextColor(Color.WHITE);
+                row.setTextColor(onSurface);
                 row.setTextSize(15f);
                 row.setPadding(dp(8), dp(12), dp(8), dp(12));
                 row.setOnClickListener(new View.OnClickListener() {

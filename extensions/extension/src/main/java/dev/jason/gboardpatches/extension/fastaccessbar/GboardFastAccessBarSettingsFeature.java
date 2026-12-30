@@ -312,10 +312,18 @@ public final class GboardFastAccessBarSettingsFeature
             this.dividerColor = dark ? Color.parseColor("#2B2F38") : Color.parseColor("#ECEFF5");
             this.pillBg = dark ? Color.parseColor("#262A32") : Color.parseColor("#F0F3F9");
             // Official Samsung One UI Blue across switches, tabs, chips, and cursor.
-            this.accent = dark
-                    ? GboardPatchesSwitchDrawables.ONE_UI_BLUE_DARK
-                    : GboardPatchesSwitchDrawables.ONE_UI_BLUE_LIGHT;
-            this.accentSoft = dark ? Color.parseColor("#1C3454") : Color.parseColor("#E3F0FF");
+            // Follow the wallpaper like every other switch; blue only before Android 12.
+            boolean dynamic = android.os.Build.VERSION.SDK_INT >= 31;
+            this.accent = dynamic
+                    ? ctx.getColor(dark ? android.R.color.system_accent1_500
+                            : android.R.color.system_accent1_600)
+                    : dark
+                            ? GboardPatchesSwitchDrawables.ONE_UI_BLUE_DARK
+                            : GboardPatchesSwitchDrawables.ONE_UI_BLUE_LIGHT;
+            this.accentSoft = dynamic
+                    ? ctx.getColor(dark ? android.R.color.system_accent1_800
+                            : android.R.color.system_accent1_100)
+                    : dark ? Color.parseColor("#1C3454") : Color.parseColor("#E3F0FF");
             this.offTrackColor = dark
                     ? GboardPatchesSwitchDrawables.OFF_TRACK_DARK
                     : GboardPatchesSwitchDrawables.OFF_TRACK_LIGHT;

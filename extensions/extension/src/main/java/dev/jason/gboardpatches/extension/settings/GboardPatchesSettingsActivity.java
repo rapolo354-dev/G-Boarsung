@@ -99,6 +99,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 
+import dev.jason.gboardpatches.extension.typingstats.GboardTypingStatsSettingsFeature;
+import dev.jason.gboardpatches.extension.clipboard.settings.GboardClipboardSettingsFeature;
+import dev.jason.gboardpatches.extension.keyboard.GboardKeyboardLayoutSettingsGroupFeature;
 import dev.jason.gboardpatches.extension.R;
 import dev.jason.gboardpatches.extension.BuildConfig;
 import dev.jason.gboardpatches.extension.backuprestore.GboardExportFileNames;
@@ -160,8 +163,8 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final long SEARCH_HIGHLIGHT_DELAY_MS = 350L;
     private static final long SEARCH_HIGHLIGHT_FADE_MS = 1400L;
     private static final int SEGMENT_OUTER_RADIUS_DP = 24;
-    private static final int SEGMENT_INNER_RADIUS_DP = 26;
-    private static final int SEGMENT_GAP_DP = 12;
+    private static final int SEGMENT_INNER_RADIUS_DP = 6;
+    private static final int SEGMENT_GAP_DP = 3;
     private static final long SEGMENT_PRESS_ANIMATION_MS = 200L;
     private static final float DISABLED_CONTENT_ALPHA = 0.38f;
     private static final float PRESSED_ACCENT_FRACTION = 0.09f;
@@ -2905,10 +2908,9 @@ public final class GboardPatchesSettingsActivity extends Activity
     private View buildLargeTitleBlock() {
         LinearLayout block = new LinearLayout(this);
         block.setOrientation(LinearLayout.VERTICAL);
-        block.setPadding(dp(20), dp(22), dp(20), dp(20));
+        block.setPadding(dp(12), dp(8), dp(12), dp(8));
         GradientDrawable headerSurface = new GradientDrawable();
-        headerSurface.setColor(palette.surfaceAlt);
-        headerSurface.setCornerRadius(dp(28));
+        headerSurface.setColor(Color.TRANSPARENT);
         block.setBackground(headerSurface);
         block.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -2916,7 +2918,7 @@ public final class GboardPatchesSettingsActivity extends Activity
 
         headerTitleView = new TextView(this);
         headerTitleView.setTextColor(palette.textPrimary);
-        headerTitleView.setTypeface(Typeface.DEFAULT);
+        headerTitleView.setTypeface(Typeface.DEFAULT_BOLD);
         headerTitleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, LARGE_TITLE_SP);
         headerTitleView.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -4438,6 +4440,10 @@ public final class GboardPatchesSettingsActivity extends Activity
                 new ArrayList<GboardPatchesSettingsContract.Row>();
         List<GboardPatchesSettingsContract.Row> supportRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
+        List<GboardPatchesSettingsContract.Row> lookRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+        List<GboardPatchesSettingsContract.Row> toolRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
         Context context = host == null ? null : host.getContext();
         for (GboardPatchesSettingsContract.Feature feature : rootFeatures) {
             GboardPatchesSettingsContract.NavigationRow navigationRow =
@@ -4461,7 +4467,15 @@ public final class GboardPatchesSettingsActivity extends Activity
             if (feature instanceof GboardSupportCoffeeFeature) {
                 supportRows.add(navigationRow);
             } else {
-                featureRows.add(navigationRow);
+                if (feature instanceof GboardKeyboardLayoutSettingsGroupFeature) {
+                    lookRows.add(navigationRow);
+                } else if (feature instanceof GboardClipboardSettingsFeature
+                        || feature instanceof GboardTypingStatsSettingsFeature
+                        || feature instanceof GboardMoreSettingsGroupFeature) {
+                    toolRows.add(navigationRow);
+                } else {
+                    featureRows.add(navigationRow);
+                }
             }
         }
         List<GboardPatchesSettingsContract.Row> preferenceRows =
@@ -4514,21 +4528,32 @@ public final class GboardPatchesSettingsActivity extends Activity
                 rootTitle,
                 GboardSettingsText.get(context, R.string.gboard_patches_header_summary),
                 Collections.emptyList(),
-                buildRootSections(host, context, featureRows, preferenceRows, aboutRows, supportRows));
+                buildRootSections(host, context, featureRows, lookRows, toolRows,
+                        preferenceRows, aboutRows, supportRows));
     }
 
     private static List<GboardPatchesSettingsContract.Section> buildRootSections(
             GboardPatchesSettingsContract.FeatureHost host,
             Context context,
             List<GboardPatchesSettingsContract.Row> featureRows,
+            List<GboardPatchesSettingsContract.Row> lookRows,
+            List<GboardPatchesSettingsContract.Row> toolRows,
             List<GboardPatchesSettingsContract.Row> preferenceRows,
             List<GboardPatchesSettingsContract.Row> aboutRows,
             List<GboardPatchesSettingsContract.Row> supportRows) {
         List<GboardPatchesSettingsContract.Section> sections =
                 new ArrayList<GboardPatchesSettingsContract.Section>();
+        boolean spanish = "es".equals(Locale.getDefault().getLanguage());
         sections.add(new GboardPatchesSettingsContract.Section(
-                GboardSettingsText.get(context, R.string.gboard_patches_section_features),
-                featureRows));
+                spanish ? "Escritura y voz" : "Typing and voice", featureRows));
+        if (!lookRows.isEmpty()) {
+            sections.add(new GboardPatchesSettingsContract.Section(
+                    spanish ? "Apariencia" : "Look", lookRows));
+        }
+        if (!toolRows.isEmpty()) {
+            sections.add(new GboardPatchesSettingsContract.Section(
+                    spanish ? "Herramientas" : "Tools", toolRows));
+        }
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_preferences),
                 preferenceRows));
@@ -5493,10 +5518,11 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private float[] segmentRadii(int index, int count) {
-        // Each setting is its own expressive surface rather than a connected list segment.
-        // Keep the signature and index/count inputs for the existing animated list controller.
         float outer = dp(SEGMENT_OUTER_RADIUS_DP);
-        return new float[] { outer, outer, outer, outer, outer, outer, outer, outer };
+        float inner = dp(SEGMENT_INNER_RADIUS_DP);
+        float top = index == 0 ? outer : inner;
+        float bottom = index == count - 1 ? outer : inner;
+        return new float[] { top, top, top, top, bottom, bottom, bottom, bottom };
     }
 
     private LinearLayout buildRowTextColumn(boolean trailingSpacing) {
@@ -5961,15 +5987,18 @@ public final class GboardPatchesSettingsActivity extends Activity
         final int mediaBackground;
         int masterSwitchContainer;
         int onMasterSwitchContainer;
-        final int masterSwitchTrackOn;
-        final int masterSwitchThumbOn;
-        final int masterSwitchTrackOff;
-        final int masterSwitchOutlineOff;
+        int masterSwitchTrackOn;
+        int masterSwitchThumbOn;
+        int masterSwitchTrackOff;
+        int masterSwitchOutlineOff;
         final int previewCard;
         final int previewMediaStroke;
         final int restartPending;
         final int onRestartPending;
         final int highlightDot;
+        /** One icon colour pair for the whole page; zero before Android 12. */
+        int iconContainer;
+        int iconTint;
 
         private Palette(Context context, boolean nightMode) {
             this.nightMode = nightMode;
@@ -6031,6 +6060,23 @@ public final class GboardPatchesSettingsActivity extends Activity
                 infoContainer = accentContainer;
                 masterSwitchContainer = accentContainer;
                 onMasterSwitchContainer = onAccentContainer;
+                masterSwitchTrackOn = accent;
+                masterSwitchThumbOn = onAccent;
+                masterSwitchTrackOff = surfaceAlt;
+                masterSwitchOutlineOff = textTertiary;
+                // Tinted page with lighter cards, like the system settings.
+                if (!nightMode) {
+                    int page = resolveSystemColor(context, "system_neutral1_50");
+                    int card = resolveSystemColor(context, "system_neutral1_10");
+                    if (page != 0 && card != 0) {
+                        windowBackground = page;
+                        surface = card;
+                    }
+                }
+                iconContainer = resolveSystemColor(context, nightMode
+                        ? "system_accent2_700" : "system_accent2_200");
+                iconTint = resolveSystemColor(context, nightMode
+                        ? "system_accent2_100" : "system_accent2_900");
             }
         }
 
@@ -6054,11 +6100,13 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
 
         int toneContainer(String tone) {
+            if (iconContainer != 0) return iconContainer;
             String[] colors = toneColors(tone);
             return Color.parseColor(nightMode ? colors[2] : colors[0]);
         }
 
         int toneOn(String tone) {
+            if (iconTint != 0) return iconTint;
             String[] colors = toneColors(tone);
             return Color.parseColor(nightMode ? colors[3] : colors[1]);
         }

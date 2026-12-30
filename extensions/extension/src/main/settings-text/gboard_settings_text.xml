@@ -1698,7 +1698,7 @@
         <translation locale="en">Language &amp; Spacebar</translation>
         <translation locale="ru">Язык и пробел</translation>
         <translation locale="uk">Мова і пробіл</translation>
-        <translation locale="es">Language &amp; Spacebar</translation>
+        <translation locale="es">Idioma y barra espaciadora</translation>
         <translation locale="pt">Language &amp; Spacebar</translation>
         <translation locale="de">Language &amp; Spacebar</translation>
         <translation locale="fr">Language &amp; Spacebar</translation>
@@ -2138,7 +2138,7 @@
         <translation locale="en">Typing &amp; Utilities</translation>
         <translation locale="ru">Ввод и утилиты</translation>
         <translation locale="uk">Введення та утиліти</translation>
-        <translation locale="es">Typing &amp; Utilities</translation>
+        <translation locale="es">Escritura y utilidades</translation>
         <translation locale="pt">Typing &amp; Utilities</translation>
         <translation locale="de">Typing &amp; Utilities</translation>
         <translation locale="fr">Typing &amp; Utilities</translation>
@@ -2160,7 +2160,7 @@
         <translation locale="en">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
         <translation locale="ru">Смена регистра, скрытие акцентов, подсказки цифр, Enter, лупа, вибрация и OCR.</translation>
         <translation locale="uk">Зміна регістру, приховування акцентів, підказки цифр, Enter, лупа, вібрація та OCR.</translation>
-        <translation locale="es">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="es">Mayúsculas, acentos, números, tecla Enter, lupa, vibración y OCR.</translation>
         <translation locale="pt">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
         <translation locale="de">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
         <translation locale="fr">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
@@ -2182,7 +2182,7 @@
         <translation locale="en">AI &amp; Voice</translation>
         <translation locale="ru">ИИ и голос</translation>
         <translation locale="uk">ШІ та голос</translation>
-        <translation locale="es">AI &amp; Voice</translation>
+        <translation locale="es">IA y voz</translation>
         <translation locale="pt">AI &amp; Voice</translation>
         <translation locale="de">AI &amp; Voice</translation>
         <translation locale="fr">AI &amp; Voice</translation>
@@ -2204,7 +2204,7 @@
         <translation locale="en">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
         <translation locale="ru">Письмо с ИИ, улучшенный голосовой ввод и Bluetooth-микрофон.</translation>
         <translation locale="uk">Письмо з ШІ, покращене голосове введення та Bluetooth-мікрофон.</translation>
-        <translation locale="es">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="es">Herramientas de escritura con IA, dictado mejorado y micrófono Bluetooth.</translation>
         <translation locale="pt">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
         <translation locale="de">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
         <translation locale="fr">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
@@ -2226,7 +2226,7 @@
         <translation locale="en">Glass, Themes &amp; Look</translation>
         <translation locale="ru">Стекло, темы и вид</translation>
         <translation locale="uk">Скло, теми та вигляд</translation>
-        <translation locale="es">Glass, Themes &amp; Look</translation>
+        <translation locale="es">Vidrio, temas y apariencia</translation>
         <translation locale="pt">Glass, Themes &amp; Look</translation>
         <translation locale="de">Glass, Themes &amp; Look</translation>
         <translation locale="fr">Glass, Themes &amp; Look</translation>
@@ -2248,7 +2248,7 @@
         <translation locale="en">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
         <translation locale="ru">Liquid Glass, Translate Glow, матовое стекло, AMOLED, панели, углы и эффекты.</translation>
         <translation locale="uk">Liquid Glass, Translate Glow, матове скло, AMOLED, панелі, кути та ефекти.</translation>
-        <translation locale="es">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="es">Temas, editor, stickers, vidrio, barras, esquinas y efectos.</translation>
         <translation locale="pt">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
         <translation locale="de">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
         <translation locale="fr">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
@@ -12768,7 +12768,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Dictionaries &amp; Models</translation>
         <translation locale="ru">Словари и модели</translation>
         <translation locale="uk">Словники та моделі</translation>
-        <translation locale="es">Dictionaries &amp; Models</translation>
+        <translation locale="es">Diccionarios y modelos</translation>
         <translation locale="pt">Dictionaries &amp; Models</translation>
         <translation locale="de">Dictionaries &amp; Models</translation>
         <translation locale="fr">Dictionaries &amp; Models</translation>
@@ -14330,7 +14330,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Backup and restore, highlight dots, search, and developer options.</translation>
         <translation locale="ru">Резервное копирование, бирюзовые метки, поиск и режим разработчика.</translation>
         <translation locale="uk">Резервне копіювання, бірюзові мітки, пошук і режим розробника.</translation>
-        <translation locale="es">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="es">Copia de seguridad, puntos de novedad, búsqueda y opciones de desarrollador.</translation>
         <translation locale="pt">Backup and restore, highlight dots, search, and developer options.</translation>
         <translation locale="de">Backup and restore, highlight dots, search, and developer options.</translation>
         <translation locale="fr">Backup and restore, highlight dots, search, and developer options.</translation>
@@ -16316,7 +16316,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Strip space before punctuation</translation>
         <translation locale="ru">Убирать пробел перед знаками препинания</translation>
         <translation locale="uk">Strip space before punctuation</translation>
-        <translation locale="es">Strip space before punctuation</translation>
+        <translation locale="es">Quitar espacio antes de la puntuación</translation>
         <translation locale="pt">Strip space before punctuation</translation>
         <translation locale="de">Strip space before punctuation</translation>
         <translation locale="fr">Strip space before punctuation</translation>
@@ -16360,7 +16360,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Key press effects</translation>
         <translation locale="ru">Эффекты нажатия клавиш</translation>
         <translation locale="uk">Key press effects</translation>
-        <translation locale="es">Key press effects</translation>
+        <translation locale="es">Efectos al pulsar</translation>
         <translation locale="pt">Key press effects</translation>
         <translation locale="de">Key press effects</translation>
         <translation locale="fr">Key press effects</translation>
@@ -16404,7 +16404,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Visual press effects</translation>
         <translation locale="ru">Визуальные эффекты нажатия</translation>
         <translation locale="uk">Visual press effects</translation>
-        <translation locale="es">Visual press effects</translation>
+        <translation locale="es">Efectos visuales</translation>
         <translation locale="pt">Visual press effects</translation>
         <translation locale="de">Visual press effects</translation>
         <translation locale="fr">Visual press effects</translation>
@@ -16426,7 +16426,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Custom key sounds (uses Gboard volume)</translation>
         <translation locale="ru">Кастомные звуки (громкость из настроек Gboard)</translation>
         <translation locale="uk">Custom key sounds (uses Gboard volume)</translation>
-        <translation locale="es">Custom key sounds (uses Gboard volume)</translation>
+        <translation locale="es">Sonidos propios (usan el volumen de Gboard)</translation>
         <translation locale="pt">Custom key sounds (uses Gboard volume)</translation>
         <translation locale="de">Custom key sounds (uses Gboard volume)</translation>
         <translation locale="fr">Custom key sounds (uses Gboard volume)</translation>
@@ -16448,7 +16448,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Press effect</translation>
         <translation locale="ru">Эффект нажатия</translation>
         <translation locale="uk">Press effect</translation>
-        <translation locale="es">Press effect</translation>
+        <translation locale="es">Efecto al pulsar</translation>
         <translation locale="pt">Press effect</translation>
         <translation locale="de">Press effect</translation>
         <translation locale="fr">Press effect</translation>
@@ -16492,7 +16492,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color wave</translation>
         <translation locale="ru">Волна цвета</translation>
         <translation locale="uk">Color wave</translation>
-        <translation locale="es">Color wave</translation>
+        <translation locale="es">Onda de color</translation>
         <translation locale="pt">Color wave</translation>
         <translation locale="de">Color wave</translation>
         <translation locale="fr">Color wave</translation>
@@ -16514,7 +16514,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Neon glow</translation>
         <translation locale="ru">Неоновое свечение</translation>
         <translation locale="uk">Neon glow</translation>
-        <translation locale="es">Neon glow</translation>
+        <translation locale="es">Brillo neón</translation>
         <translation locale="pt">Neon glow</translation>
         <translation locale="de">Neon glow</translation>
         <translation locale="fr">Neon glow</translation>
@@ -16536,7 +16536,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Rainbow wave</translation>
         <translation locale="ru">Радужная волна</translation>
         <translation locale="uk">Rainbow wave</translation>
-        <translation locale="es">Rainbow wave</translation>
+        <translation locale="es">Onda arcoíris</translation>
         <translation locale="pt">Rainbow wave</translation>
         <translation locale="de">Rainbow wave</translation>
         <translation locale="fr">Rainbow wave</translation>
@@ -16580,7 +16580,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color palette</translation>
         <translation locale="ru">Палитра цветов</translation>
         <translation locale="uk">Color palette</translation>
-        <translation locale="es">Color palette</translation>
+        <translation locale="es">Paleta de colores</translation>
         <translation locale="pt">Color palette</translation>
         <translation locale="de">Color palette</translation>
         <translation locale="fr">Color palette</translation>
@@ -16602,7 +16602,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Dynamic (Material You)</translation>
         <translation locale="ru">Динамическая (Material You)</translation>
         <translation locale="uk">Dynamic (Material You)</translation>
-        <translation locale="es">Dynamic (Material You)</translation>
+        <translation locale="es">Dinámica (Material You)</translation>
         <translation locale="pt">Dynamic (Material You)</translation>
         <translation locale="de">Dynamic (Material You)</translation>
         <translation locale="fr">Dynamic (Material You)</translation>
@@ -16624,7 +16624,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Neon Cyan &amp; Magenta</translation>
         <translation locale="ru">Неон (бирюза и маджента)</translation>
         <translation locale="uk">Neon Cyan &amp; Magenta</translation>
-        <translation locale="es">Neon Cyan &amp; Magenta</translation>
+        <translation locale="es">Neón cian y magenta</translation>
         <translation locale="pt">Neon Cyan &amp; Magenta</translation>
         <translation locale="de">Neon Cyan &amp; Magenta</translation>
         <translation locale="fr">Neon Cyan &amp; Magenta</translation>
@@ -16646,7 +16646,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Ocean Blue</translation>
         <translation locale="ru">Океанский синий</translation>
         <translation locale="uk">Ocean Blue</translation>
-        <translation locale="es">Ocean Blue</translation>
+        <translation locale="es">Azul océano</translation>
         <translation locale="pt">Ocean Blue</translation>
         <translation locale="de">Ocean Blue</translation>
         <translation locale="fr">Ocean Blue</translation>
@@ -16668,7 +16668,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Sunset Gold</translation>
         <translation locale="ru">Закатное золото</translation>
         <translation locale="uk">Sunset Gold</translation>
-        <translation locale="es">Sunset Gold</translation>
+        <translation locale="es">Dorado atardecer</translation>
         <translation locale="pt">Sunset Gold</translation>
         <translation locale="de">Sunset Gold</translation>
         <translation locale="fr">Sunset Gold</translation>
@@ -16734,7 +16734,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Effect intensity</translation>
         <translation locale="ru">Яркость эффекта</translation>
         <translation locale="uk">Effect intensity</translation>
-        <translation locale="es">Effect intensity</translation>
+        <translation locale="es">Intensidad del efecto</translation>
         <translation locale="pt">Effect intensity</translation>
         <translation locale="de">Effect intensity</translation>
         <translation locale="fr">Effect intensity</translation>
@@ -16756,7 +16756,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Key sound pack</translation>
         <translation locale="ru">Звук нажатия клавиш</translation>
         <translation locale="uk">Key sound pack</translation>
-        <translation locale="es">Key sound pack</translation>
+        <translation locale="es">Paquete de sonidos</translation>
         <translation locale="pt">Key sound pack</translation>
         <translation locale="de">Key sound pack</translation>
         <translation locale="fr">Key sound pack</translation>
@@ -16778,7 +16778,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Off (Stock Gboard)</translation>
         <translation locale="ru">Выключено (штатный Gboard)</translation>
         <translation locale="uk">Off (Stock Gboard)</translation>
-        <translation locale="es">Off (Stock Gboard)</translation>
+        <translation locale="es">Desactivado (Gboard original)</translation>
         <translation locale="pt">Off (Stock Gboard)</translation>
         <translation locale="de">Off (Stock Gboard)</translation>
         <translation locale="fr">Off (Stock Gboard)</translation>
@@ -16800,7 +16800,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Mechanical Thock</translation>
         <translation locale="ru">Механика (Thock)</translation>
         <translation locale="uk">Mechanical Thock</translation>
-        <translation locale="es">Mechanical Thock</translation>
+        <translation locale="es">Mecánico</translation>
         <translation locale="pt">Mechanical Thock</translation>
         <translation locale="de">Mechanical Thock</translation>
         <translation locale="fr">Mechanical Thock</translation>
@@ -16822,7 +16822,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Retro Typewriter</translation>
         <translation locale="ru">Печатная машинка</translation>
         <translation locale="uk">Retro Typewriter</translation>
-        <translation locale="es">Retro Typewriter</translation>
+        <translation locale="es">Máquina de escribir</translation>
         <translation locale="pt">Retro Typewriter</translation>
         <translation locale="de">Retro Typewriter</translation>
         <translation locale="fr">Retro Typewriter</translation>
@@ -16844,7 +16844,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Water Drop</translation>
         <translation locale="ru">Капля воды</translation>
         <translation locale="uk">Water Drop</translation>
-        <translation locale="es">Water Drop</translation>
+        <translation locale="es">Gota de agua</translation>
         <translation locale="pt">Water Drop</translation>
         <translation locale="de">Water Drop</translation>
         <translation locale="fr">Water Drop</translation>
@@ -16866,7 +16866,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Bubble Pop</translation>
         <translation locale="ru">Пузырёк</translation>
         <translation locale="uk">Bubble Pop</translation>
-        <translation locale="es">Bubble Pop</translation>
+        <translation locale="es">Burbuja</translation>
         <translation locale="pt">Bubble Pop</translation>
         <translation locale="de">Bubble Pop</translation>
         <translation locale="fr">Bubble Pop</translation>
@@ -16888,7 +16888,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Crystal Glass</translation>
         <translation locale="ru">Хрусталь / Стекло</translation>
         <translation locale="uk">Crystal Glass</translation>
-        <translation locale="es">Crystal Glass</translation>
+        <translation locale="es">Cristal</translation>
         <translation locale="pt">Crystal Glass</translation>
         <translation locale="de">Crystal Glass</translation>
         <translation locale="fr">Crystal Glass</translation>
@@ -16910,7 +16910,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Soft Click</translation>
         <translation locale="ru">Мягкий клик</translation>
         <translation locale="uk">Soft Click</translation>
-        <translation locale="es">Soft Click</translation>
+        <translation locale="es">Clic suave</translation>
         <translation locale="pt">Soft Click</translation>
         <translation locale="de">Soft Click</translation>
         <translation locale="fr">Soft Click</translation>
@@ -16932,7 +16932,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Version history</translation>
         <translation locale="ru">История прошлых версий</translation>
         <translation locale="uk">Version history</translation>
-        <translation locale="es">Version history</translation>
+        <translation locale="es">Historial de versiones</translation>
         <translation locale="pt">Version history</translation>
         <translation locale="de">Version history</translation>
         <translation locale="fr">Version history</translation>
@@ -17108,7 +17108,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Watercolor cloud</translation>
         <translation locale="ru">Акварельное облако</translation>
         <translation locale="uk">Watercolor cloud</translation>
-        <translation locale="es">Watercolor cloud</translation>
+        <translation locale="es">Nube de acuarela</translation>
         <translation locale="pt">Watercolor cloud</translation>
         <translation locale="de">Watercolor cloud</translation>
         <translation locale="fr">Watercolor cloud</translation>
@@ -17130,7 +17130,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color splash</translation>
         <translation locale="ru">Цветные брызги</translation>
         <translation locale="uk">Color splash</translation>
-        <translation locale="es">Color splash</translation>
+        <translation locale="es">Salpicadura de color</translation>
         <translation locale="pt">Color splash</translation>
         <translation locale="de">Color splash</translation>
         <translation locale="fr">Color splash</translation>
@@ -17152,7 +17152,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Pressed key color</translation>
         <translation locale="ru">Подсветка нажатой клавиши</translation>
         <translation locale="uk">Pressed key color</translation>
-        <translation locale="es">Pressed key color</translation>
+        <translation locale="es">Color de tecla pulsada</translation>
         <translation locale="pt">Pressed key color</translation>
         <translation locale="de">Pressed key color</translation>
         <translation locale="fr">Pressed key color</translation>
@@ -17174,7 +17174,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Solid color fill</translation>
         <translation locale="ru">Цветная заливка клавиши</translation>
         <translation locale="uk">Solid color fill</translation>
-        <translation locale="es">Solid color fill</translation>
+        <translation locale="es">Color sólido</translation>
         <translation locale="pt">Solid color fill</translation>
         <translation locale="de">Solid color fill</translation>
         <translation locale="fr">Solid color fill</translation>
@@ -17196,7 +17196,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color gradient</translation>
         <translation locale="ru">Градиент клавиши</translation>
         <translation locale="uk">Color gradient</translation>
-        <translation locale="es">Color gradient</translation>
+        <translation locale="es">Degradado</translation>
         <translation locale="pt">Color gradient</translation>
         <translation locale="de">Color gradient</translation>
         <translation locale="fr">Color gradient</translation>
@@ -17218,7 +17218,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Glowing border</translation>
         <translation locale="ru">Светящаяся рамка</translation>
         <translation locale="uk">Glowing border</translation>
-        <translation locale="es">Glowing border</translation>
+        <translation locale="es">Borde brillante</translation>
         <translation locale="pt">Glowing border</translation>
         <translation locale="de">Glowing border</translation>
         <translation locale="fr">Glowing border</translation>
@@ -17240,7 +17240,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Key motion</translation>
         <translation locale="ru">Движение клавиши</translation>
         <translation locale="uk">Key motion</translation>
-        <translation locale="es">Key motion</translation>
+        <translation locale="es">Movimiento de teclas</translation>
         <translation locale="pt">Key motion</translation>
         <translation locale="de">Key motion</translation>
         <translation locale="fr">Key motion</translation>
@@ -17350,7 +17350,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Mint &amp; Sky</translation>
         <translation locale="ru">Мята и небо</translation>
         <translation locale="uk">Mint &amp; Sky</translation>
-        <translation locale="es">Mint &amp; Sky</translation>
+        <translation locale="es">Menta y cielo</translation>
         <translation locale="pt">Mint &amp; Sky</translation>
         <translation locale="de">Mint &amp; Sky</translation>
         <translation locale="fr">Mint &amp; Sky</translation>
@@ -17372,7 +17372,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Pastel Pop</translation>
         <translation locale="ru">Пастель</translation>
         <translation locale="uk">Pastel Pop</translation>
-        <translation locale="es">Pastel Pop</translation>
+        <translation locale="es">Pastel</translation>
         <translation locale="pt">Pastel Pop</translation>
         <translation locale="de">Pastel Pop</translation>
         <translation locale="fr">Pastel Pop</translation>
@@ -17394,7 +17394,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Peach &amp; Sky</translation>
         <translation locale="ru">Персик и небо</translation>
         <translation locale="uk">Peach &amp; Sky</translation>
-        <translation locale="es">Peach &amp; Sky</translation>
+        <translation locale="es">Melocotón y cielo</translation>
         <translation locale="pt">Peach &amp; Sky</translation>
         <translation locale="de">Peach &amp; Sky</translation>
         <translation locale="fr">Peach &amp; Sky</translation>
@@ -17438,7 +17438,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Custom 4 colors</translation>
         <translation locale="ru">Свои 4 цвета</translation>
         <translation locale="uk">Custom 4 colors</translation>
-        <translation locale="es">Custom 4 colors</translation>
+        <translation locale="es">4 colores propios</translation>
         <translation locale="pt">Custom 4 colors</translation>
         <translation locale="de">Custom 4 colors</translation>
         <translation locale="fr">Custom 4 colors</translation>
@@ -17460,7 +17460,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Custom 4 colors (HEX)</translation>
         <translation locale="ru">Свои 4 цвета (HEX)</translation>
         <translation locale="uk">Custom 4 colors (HEX)</translation>
-        <translation locale="es">Custom 4 colors (HEX)</translation>
+        <translation locale="es">4 colores propios (HEX)</translation>
         <translation locale="pt">Custom 4 colors (HEX)</translation>
         <translation locale="de">Custom 4 colors (HEX)</translation>
         <translation locale="fr">Custom 4 colors (HEX)</translation>
@@ -17482,7 +17482,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Custom key sounds</translation>
         <translation locale="ru">Кастомные звуки клавиш</translation>
         <translation locale="uk">Custom key sounds</translation>
-        <translation locale="es">Custom key sounds</translation>
+        <translation locale="es">Sonidos de teclas propios</translation>
         <translation locale="pt">Custom key sounds</translation>
         <translation locale="de">Custom key sounds</translation>
         <translation locale="fr">Custom key sounds</translation>
@@ -17526,7 +17526,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Enable custom key sounds</translation>
         <translation locale="ru">Включить кастомные звуки</translation>
         <translation locale="uk">Enable custom key sounds</translation>
-        <translation locale="es">Enable custom key sounds</translation>
+        <translation locale="es">Activar sonidos propios</translation>
         <translation locale="pt">Enable custom key sounds</translation>
         <translation locale="de">Enable custom key sounds</translation>
         <translation locale="fr">Enable custom key sounds</translation>
@@ -17570,7 +17570,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Active sound pack</translation>
         <translation locale="ru">Активный набор звуков</translation>
         <translation locale="uk">Active sound pack</translation>
-        <translation locale="es">Active sound pack</translation>
+        <translation locale="es">Paquete de sonidos activo</translation>
         <translation locale="pt">Active sound pack</translation>
         <translation locale="de">Active sound pack</translation>
         <translation locale="fr">Active sound pack</translation>
@@ -17592,7 +17592,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Not imported yet</translation>
         <translation locale="ru">Наборы ещё не импортированы</translation>
         <translation locale="uk">Not imported yet</translation>
-        <translation locale="es">Not imported yet</translation>
+        <translation locale="es">Aún no importado</translation>
         <translation locale="pt">Not imported yet</translation>
         <translation locale="de">Not imported yet</translation>
         <translation locale="fr">Not imported yet</translation>
@@ -17614,7 +17614,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Custom sound volume</translation>
         <translation locale="ru">Громкость кастомных звуков</translation>
         <translation locale="uk">Custom sound volume</translation>
-        <translation locale="es">Custom sound volume</translation>
+        <translation locale="es">Volumen de los sonidos</translation>
         <translation locale="pt">Custom sound volume</translation>
         <translation locale="de">Custom sound volume</translation>
         <translation locale="fr">Custom sound volume</translation>
@@ -17636,7 +17636,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Preview selected sound pack</translation>
         <translation locale="ru">Проверить выбранный набор</translation>
         <translation locale="uk">Preview selected sound pack</translation>
-        <translation locale="es">Preview selected sound pack</translation>
+        <translation locale="es">Escuchar el paquete elegido</translation>
         <translation locale="pt">Preview selected sound pack</translation>
         <translation locale="de">Preview selected sound pack</translation>
         <translation locale="fr">Preview selected sound pack</translation>
@@ -17658,7 +17658,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Plays key, backspace, and function sounds</translation>
         <translation locale="ru">Воспроизводит клавишу, удаление и спецклавишу</translation>
         <translation locale="uk">Plays key, backspace, and function sounds</translation>
-        <translation locale="es">Plays key, backspace, and function sounds</translation>
+        <translation locale="es">Reproduce los sonidos de tecla, borrar y función</translation>
         <translation locale="pt">Plays key, backspace, and function sounds</translation>
         <translation locale="de">Plays key, backspace, and function sounds</translation>
         <translation locale="fr">Plays key, backspace, and function sounds</translation>
@@ -17680,7 +17680,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Phone is on silent or vibrate mode</translation>
         <translation locale="ru">Телефон в беззвучном режиме или режиме вибрации</translation>
         <translation locale="uk">Phone is on silent or vibrate mode</translation>
-        <translation locale="es">Phone is on silent or vibrate mode</translation>
+        <translation locale="es">El teléfono está en silencio o vibración</translation>
         <translation locale="pt">Phone is on silent or vibrate mode</translation>
         <translation locale="de">Phone is on silent or vibrate mode</translation>
         <translation locale="fr">Phone is on silent or vibrate mode</translation>
@@ -17702,7 +17702,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Import sound pack (.zip)</translation>
         <translation locale="ru">Импортировать набор звуков (.zip)</translation>
         <translation locale="uk">Import sound pack (.zip)</translation>
-        <translation locale="es">Import sound pack (.zip)</translation>
+        <translation locale="es">Importar paquete de sonidos (.zip)</translation>
         <translation locale="pt">Import sound pack (.zip)</translation>
         <translation locale="de">Import sound pack (.zip)</translation>
         <translation locale="fr">Import sound pack (.zip)</translation>
@@ -17746,7 +17746,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Sound packs imported</translation>
         <translation locale="ru">Наборы звуков импортированы</translation>
         <translation locale="uk">Sound packs imported</translation>
-        <translation locale="es">Sound packs imported</translation>
+        <translation locale="es">Paquetes de sonidos importados</translation>
         <translation locale="pt">Sound packs imported</translation>
         <translation locale="de">Sound packs imported</translation>
         <translation locale="fr">Sound packs imported</translation>
@@ -17768,7 +17768,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Failed to import sound pack</translation>
         <translation locale="ru">Не удалось импортировать набор звуков</translation>
         <translation locale="uk">Failed to import sound pack</translation>
-        <translation locale="es">Failed to import sound pack</translation>
+        <translation locale="es">No se pudo importar el paquete</translation>
         <translation locale="pt">Failed to import sound pack</translation>
         <translation locale="de">Failed to import sound pack</translation>
         <translation locale="fr">Failed to import sound pack</translation>
@@ -17790,7 +17790,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Remove imported sound packs</translation>
         <translation locale="ru">Удалить импортированные звуки</translation>
         <translation locale="uk">Remove imported sound packs</translation>
-        <translation locale="es">Remove imported sound packs</translation>
+        <translation locale="es">Quitar paquetes importados</translation>
         <translation locale="pt">Remove imported sound packs</translation>
         <translation locale="de">Remove imported sound packs</translation>
         <translation locale="fr">Remove imported sound packs</translation>
@@ -17834,7 +17834,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Enable key press effects</translation>
         <translation locale="ru">Включить эффекты нажатия клавиш</translation>
         <translation locale="uk">Увімкнути ефекти натискання клавіш</translation>
-        <translation locale="es">Enable key press effects</translation>
+        <translation locale="es">Activar efectos al pulsar</translation>
         <translation locale="pt">Enable key press effects</translation>
         <translation locale="de">Enable key press effects</translation>
         <translation locale="fr">Enable key press effects</translation>
@@ -18032,7 +18032,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Soft halo</translation>
         <translation locale="ru">Мягкий ореол</translation>
         <translation locale="uk">М’який ореол</translation>
-        <translation locale="es">Soft halo</translation>
+        <translation locale="es">Halo suave</translation>
         <translation locale="pt">Soft halo</translation>
         <translation locale="de">Soft halo</translation>
         <translation locale="fr">Soft halo</translation>
@@ -18054,7 +18054,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Watercolor wave</translation>
         <translation locale="ru">Акварельная волна</translation>
         <translation locale="uk">Акварельна хвиля</translation>
-        <translation locale="es">Watercolor wave</translation>
+        <translation locale="es">Onda de acuarela</translation>
         <translation locale="pt">Watercolor wave</translation>
         <translation locale="de">Watercolor wave</translation>
         <translation locale="fr">Watercolor wave</translation>
@@ -18076,7 +18076,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color sweep</translation>
         <translation locale="ru">Световая волна</translation>
         <translation locale="uk">Світлова хвиля</translation>
-        <translation locale="es">Color sweep</translation>
+        <translation locale="es">Barrido de color</translation>
         <translation locale="pt">Color sweep</translation>
         <translation locale="de">Color sweep</translation>
         <translation locale="fr">Color sweep</translation>
@@ -18098,7 +18098,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Petals &amp; glow</translation>
         <translation locale="ru">Лепестки и искры</translation>
         <translation locale="uk">Пелюстки та іскри</translation>
-        <translation locale="es">Petals &amp; glow</translation>
+        <translation locale="es">Pétalos y brillo</translation>
         <translation locale="pt">Petals &amp; glow</translation>
         <translation locale="de">Petals &amp; glow</translation>
         <translation locale="fr">Petals &amp; glow</translation>
@@ -18120,7 +18120,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Paw prints</translation>
         <translation locale="ru">Лапки</translation>
         <translation locale="uk">Лапки</translation>
-        <translation locale="es">Paw prints</translation>
+        <translation locale="es">Huellas</translation>
         <translation locale="pt">Paw prints</translation>
         <translation locale="de">Paw prints</translation>
         <translation locale="fr">Paw prints</translation>
@@ -18142,7 +18142,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Watercolor brush</translation>
         <translation locale="ru">Акварель</translation>
         <translation locale="uk">Акварель</translation>
-        <translation locale="es">Watercolor brush</translation>
+        <translation locale="es">Pincel de acuarela</translation>
         <translation locale="pt">Watercolor brush</translation>
         <translation locale="de">Watercolor brush</translation>
         <translation locale="fr">Watercolor brush</translation>
@@ -18164,7 +18164,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Ink drop</translation>
         <translation locale="ru">Капля из центра</translation>
         <translation locale="uk">Крапля з центру</translation>
-        <translation locale="es">Ink drop</translation>
+        <translation locale="es">Gota de tinta</translation>
         <translation locale="pt">Ink drop</translation>
         <translation locale="de">Ink drop</translation>
         <translation locale="fr">Ink drop</translation>
@@ -18208,7 +18208,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Color wave</translation>
         <translation locale="ru">Волна цвета</translation>
         <translation locale="uk">Хвиля кольору</translation>
-        <translation locale="es">Color wave</translation>
+        <translation locale="es">Onda de color</translation>
         <translation locale="pt">Color wave</translation>
         <translation locale="de">Color wave</translation>
         <translation locale="fr">Color wave</translation>
@@ -18296,7 +18296,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Apply key motion to suggestion strip</translation>
         <translation locale="ru">Движение в строке подсказок</translation>
         <translation locale="uk">Рух у рядку підказок</translation>
-        <translation locale="es">Apply key motion to suggestion strip</translation>
+        <translation locale="es">Animar también las sugerencias</translation>
         <translation locale="pt">Apply key motion to suggestion strip</translation>
         <translation locale="de">Apply key motion to suggestion strip</translation>
         <translation locale="fr">Apply key motion to suggestion strip</translation>
@@ -18340,7 +18340,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Soft wave</translation>
         <translation locale="ru">Мягкая волна</translation>
         <translation locale="uk">М’яка хвиля</translation>
-        <translation locale="es">Soft wave</translation>
+        <translation locale="es">Onda suave</translation>
         <translation locale="pt">Soft wave</translation>
         <translation locale="de">Soft wave</translation>
         <translation locale="fr">Soft wave</translation>
@@ -18384,7 +18384,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Shrink pop</translation>
         <translation locale="ru">Сжатие</translation>
         <translation locale="uk">Стискання</translation>
-        <translation locale="es">Shrink pop</translation>
+        <translation locale="es">Encoger</translation>
         <translation locale="pt">Shrink pop</translation>
         <translation locale="de">Shrink pop</translation>
         <translation locale="fr">Shrink pop</translation>
@@ -18406,7 +18406,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Zoom pop</translation>
         <translation locale="ru">Увеличение</translation>
         <translation locale="uk">Збільшення</translation>
-        <translation locale="es">Zoom pop</translation>
+        <translation locale="es">Ampliar</translation>
         <translation locale="pt">Zoom pop</translation>
         <translation locale="de">Zoom pop</translation>
         <translation locale="fr">Zoom pop</translation>
@@ -18450,7 +18450,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Slide wave</translation>
         <translation locale="ru">Сдвиг</translation>
         <translation locale="uk">Зсув</translation>
-        <translation locale="es">Slide wave</translation>
+        <translation locale="es">Deslizar en onda</translation>
         <translation locale="pt">Slide wave</translation>
         <translation locale="de">Slide wave</translation>
         <translation locale="fr">Slide wave</translation>
@@ -18472,7 +18472,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Typing Statistics</translation>
         <translation locale="ru">Статистика набора</translation>
         <translation locale="uk">Статистика набору</translation>
-        <translation locale="es">Typing Statistics</translation>
+        <translation locale="es">Estadísticas de escritura</translation>
         <translation locale="pt">Typing Statistics</translation>
         <translation locale="de">Typing Statistics</translation>
         <translation locale="fr">Typing Statistics</translation>
@@ -18516,7 +18516,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Typing stats</translation>
         <translation locale="ru">Статистика</translation>
         <translation locale="uk">Статистика</translation>
-        <translation locale="es">Typing stats</translation>
+        <translation locale="es">Estadísticas</translation>
         <translation locale="pt">Typing stats</translation>
         <translation locale="de">Typing stats</translation>
         <translation locale="fr">Typing stats</translation>
@@ -18538,7 +18538,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Collect typing statistics</translation>
         <translation locale="ru">Собирать статистику набора</translation>
         <translation locale="uk">Збирати статистику набору</translation>
-        <translation locale="es">Collect typing statistics</translation>
+        <translation locale="es">Recopilar estadísticas de escritura</translation>
         <translation locale="pt">Collect typing statistics</translation>
         <translation locale="de">Collect typing statistics</translation>
         <translation locale="fr">Collect typing statistics</translation>
@@ -18604,7 +18604,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Last 7 days</translation>
         <translation locale="ru">За 7 дней</translation>
         <translation locale="uk">За 7 днів</translation>
-        <translation locale="es">Last 7 days</translation>
+        <translation locale="es">Últimos 7 días</translation>
         <translation locale="pt">Last 7 days</translation>
         <translation locale="de">Last 7 days</translation>
         <translation locale="fr">Last 7 days</translation>
@@ -18692,7 +18692,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Typo Analyze</translation>
         <translation locale="ru">Анализ опечаток</translation>
         <translation locale="uk">Аналіз помилок</translation>
-        <translation locale="es">Typo Analyze</translation>
+        <translation locale="es">Análisis de errores</translation>
         <translation locale="pt">Typo Analyze</translation>
         <translation locale="de">Typo Analyze</translation>
         <translation locale="fr">Typo Analyze</translation>
@@ -18758,7 +18758,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Top 3 frequent typos</translation>
         <translation locale="ru">Топ-3 частых опечаток</translation>
         <translation locale="uk">Топ-3 частих помилок</translation>
-        <translation locale="es">Top 3 frequent typos</translation>
+        <translation locale="es">3 errores más frecuentes</translation>
         <translation locale="pt">Top 3 frequent typos</translation>
         <translation locale="de">Top 3 frequent typos</translation>
         <translation locale="fr">Top 3 frequent typos</translation>
@@ -18780,7 +18780,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Type a few words to see your speed and typo heatmap.</translation>
         <translation locale="ru">Наберите немного текста, чтобы увидеть скорость и карту опечаток.</translation>
         <translation locale="uk">Наберіть трохи тексту, щоб побачити швидкість і карту помилок.</translation>
-        <translation locale="es">Type a few words to see your speed and typo heatmap.</translation>
+        <translation locale="es">Escribe algunas palabras para ver tu velocidad y tu mapa de errores.</translation>
         <translation locale="pt">Type a few words to see your speed and typo heatmap.</translation>
         <translation locale="de">Type a few words to see your speed and typo heatmap.</translation>
         <translation locale="fr">Type a few words to see your speed and typo heatmap.</translation>
@@ -18824,7 +18824,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Reset statistics</translation>
         <translation locale="ru">Сбросить статистику</translation>
         <translation locale="uk">Скинути статистику</translation>
-        <translation locale="es">Reset statistics</translation>
+        <translation locale="es">Restablecer estadísticas</translation>
         <translation locale="pt">Reset statistics</translation>
         <translation locale="de">Reset statistics</translation>
         <translation locale="fr">Reset statistics</translation>
@@ -18846,7 +18846,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Clear all locally stored typing counters and typo history.</translation>
         <translation locale="ru">Очистить все локальные счётчики и историю опечаток.</translation>
         <translation locale="uk">Очистити всі локальні лічильники та історію помилок.</translation>
-        <translation locale="es">Clear all locally stored typing counters and typo history.</translation>
+        <translation locale="es">Borra los contadores y el historial de errores guardados.</translation>
         <translation locale="pt">Clear all locally stored typing counters and typo history.</translation>
         <translation locale="de">Clear all locally stored typing counters and typo history.</translation>
         <translation locale="fr">Clear all locally stored typing counters and typo history.</translation>
@@ -18868,7 +18868,7 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="en">Clear all local typing statistics and typo heatmap data?</translation>
         <translation locale="ru">Удалить всю локальную статистику набора и карту опечаток?</translation>
         <translation locale="uk">Видалити всю локальну статистику набору та карту помилок?</translation>
-        <translation locale="es">Clear all local typing statistics and typo heatmap data?</translation>
+        <translation locale="es">¿Borrar todas las estadísticas y el mapa de errores?</translation>
         <translation locale="pt">Clear all local typing statistics and typo heatmap data?</translation>
         <translation locale="de">Clear all local typing statistics and typo heatmap data?</translation>
         <translation locale="fr">Clear all local typing statistics and typo heatmap data?</translation>
@@ -25331,7 +25331,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
     <translation locale="en">Vibration strength on keypress</translation>
     <translation locale="ru">Сила вибрации при нажатии</translation>
     <translation locale="uk">Сила вібрації під час натискання</translation>
-    <translation locale="es">Vibration strength on keypress</translation>
+    <translation locale="es">Fuerza de vibración al pulsar</translation>
     <translation locale="pt">Vibration strength on keypress</translation>
     <translation locale="de">Vibration strength on keypress</translation>
     <translation locale="fr">Vibration strength on keypress</translation>
@@ -25353,7 +25353,7 @@ Added localizations for all icons and labels in the tools menu: they now automat
     <translation locale="en">Mirrors the slider from stock Gboard settings</translation>
     <translation locale="ru">Дублирует ползунок из штатных настроек Gboard</translation>
     <translation locale="uk">Дублює повзунок зі стандартних налаштувань Gboard</translation>
-    <translation locale="es">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="es">Igual que el control de Gboard</translation>
     <translation locale="pt">Mirrors the slider from stock Gboard settings</translation>
     <translation locale="de">Mirrors the slider from stock Gboard settings</translation>
     <translation locale="fr">Mirrors the slider from stock Gboard settings</translation>

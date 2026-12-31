@@ -151,95 +151,97 @@ public final class GboardFastAccessBarSettingsFeature
     }
 
     /**
-     * Ultra-lightweight single-pass One UI 8 switch View.
+     * Material 3 Expressive switch view backed by the shared switch drawables.
+     *
+     * The containing app row owns click handling; this view only renders state.
+     * Reusing the shared drawables keeps geometry, colors and animation consistent
+     * with the main Gboard Patches settings screen.
      */
     private static final class OneUiSwitchView extends View {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF trackRect = new RectF();
-        private final float density;
-        private final int onTrackColor;
-        private final int offTrackColor;
+        private final GboardPatchesSwitchDrawables.TrackDrawable trackDrawable;
+        private final GboardPatchesSwitchDrawables.ThumbDrawable thumbDrawable;
         private boolean checked;
-        private float progress;
-        private ValueAnimator animator;
 
         OneUiSwitchView(Context ctx, int onTrackColor, int offTrackColor, boolean initialChecked) {
             super(ctx);
-            this.density = ctx.getResources().getDisplayMetrics().density;
-            this.onTrackColor = onTrackColor;
-            this.offTrackColor = offTrackColor;
+            float density = ctx.getResources().getDisplayMetrics().density;
+            GboardPatchesSwitchDrawables.Colors colors =
+                    new GboardPatchesSwitchDrawables.Colors(
+                            onTrackColor,
+                            offTrackColor,
+                            offTrackColor,
+                            Color.WHITE,
+                            offTrackColor,
+                            onTrackColor);
+            trackDrawable = new GboardPatchesSwitchDrawables.TrackDrawable(density, colors);
+            thumbDrawable = new GboardPatchesSwitchDrawables.ThumbDrawable(density, colors);
+            trackDrawable.setCallback(this);
+            thumbDrawable.setCallback(this);
             this.checked = initialChecked;
-            this.progress = initialChecked ? 1f : 0f;
             setClickable(false);
             setFocusable(false);
+            setStateOnDrawables();
         }
 
         boolean isChecked() {
             return checked;
         }
 
-        void setChecked(boolean next, boolean animate) {
-            if (this.checked == next) {
+        void setChecked(boolean next) {
+            if (checked == next) {
                 return;
             }
-            this.checked = next;
-            if (animator != null) {
-                animator.cancel();
-            }
-            float target = next ? 1f : 0f;
-            if (!animate || !isAttachedToWindow()) {
-                progress = target;
-                invalidate();
-                return;
-            }
-            animator = ValueAnimator.ofFloat(progress, target);
-            animator.setDuration(150L);
-            animator.setInterpolator(new DecelerateInterpolator());
-            animator.addUpdateListener(a -> {
-                progress = (float) a.getAnimatedValue();
-                invalidate();
-            });
-            animator.start();
+            checked = next;
+            setStateOnDrawables();
+            invalidate();
+        }
+
+        private void setStateOnDrawables() {
+            int[] state = checked
+                    ? new int[] { android.R.attr.state_enabled, android.R.attr.state_checked }
+                    : new int[] { android.R.attr.state_enabled };
+            trackDrawable.setState(state);
+            thumbDrawable.setState(state);
         }
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            int w = Math.round(GboardPatchesSwitchDrawables.TRACK_WIDTH_DP * density);
-            int h = Math.round(GboardPatchesSwitchDrawables.TRACK_HEIGHT_DP * density);
-            setMeasuredDimension(resolveSize(w, widthMeasureSpec), resolveSize(h, heightMeasureSpec));
+            float density = getResources().getDisplayMetrics().density;
+            int width = Math.round(GboardPatchesSwitchDrawables.TRACK_WIDTH_DP * density);
+            int height = Math.round(GboardPatchesSwitchDrawables.TRACK_HEIGHT_DP * density);
+            setMeasuredDimension(resolveSize(width, widthMeasureSpec),
+                    resolveSize(height, heightMeasureSpec));
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
-            float w = getWidth();
-            float h = getHeight();
-            float trackH = Math.min(h, GboardPatchesSwitchDrawables.TRACK_HEIGHT_DP * density);
-            float top = (h - trackH) / 2f;
-            trackRect.set(0f, top, w, top + trackH);
-            float trackRadius = trackH / 2f;
-
-            paint.setColor(blend(offTrackColor, onTrackColor, progress));
-            canvas.drawRoundRect(trackRect, trackRadius, trackRadius, paint);
-
-            float inset = GboardPatchesSwitchDrawables.THUMB_INSET_DP * density;
-            float thumbR = GboardPatchesSwitchDrawables.THUMB_RADIUS_DP * density;
-            float minCx = inset + thumbR;
-            float maxCx = w - inset - thumbR;
-            float cx = minCx + ((maxCx - minCx) * progress);
-            float cy = h / 2f;
-
-            paint.setColor(Color.WHITE);
-            canvas.drawCircle(cx, cy, thumbR, paint);
+            super.onDraw(canvas);
+            int width = getWidth();
+            int height = getHeight();
+            trackDrawable.setBounds(0, 0, width, height);
+            thumbDrawable.setBounds(0, 0, width, height);
+            trackDrawable.draw(canvas);
+            thumbDrawable.draw(canvas);
         }
 
-        private static int blend(int from, int to, float fraction) {
-            float c = Math.max(0f, Math.min(1f, fraction));
-            float inv = 1f - c;
-            return Color.argb(
-                    Math.round((Color.alpha(from) * inv) + (Color.alpha(to) * c)),
-                    Math.round((Color.red(from) * inv) + (Color.red(to) * c)),
-                    Math.round((Color.green(from) * inv) + (Color.green(to) * c)),
-                    Math.round((Color.blue(from) * inv) + (Color.blue(to) * c)));
+        @Override
+        protected void drawableStateChanged() {
+            super.drawableStateChanged();
+            setStateOnDrawables();
+        }
+
+        @Override
+        protected boolean verifyDrawable(Drawable who) {
+            return who == trackDrawable || who == thumbDrawable || super.verifyDrawable(who);
+        }
+
+        @Override
+        public void invalidateDrawable(Drawable drawable) {
+            if (drawable == trackDrawable || drawable == thumbDrawable) {
+                invalidate();
+            } else {
+                super.invalidateDrawable(drawable);
+            }
         }
     }
 
@@ -1024,7 +1026,7 @@ public final class GboardFastAccessBarSettingsFeature
                     return;
                 }
                 boolean next = !toggle.isChecked();
-                toggle.setChecked(next, true);
+                toggle.setChecked(next);
                 GboardFastAccessBarSettings.setAppEnabled(ctx, entry.packageName, next);
                 markDirty();
                 updateModeUi();

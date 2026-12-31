@@ -48,8 +48,8 @@ import dev.jason.gboardpatches.extension.toprownumberhints.GboardTopRowNumberHin
  */
 public final class GboardLogManager {
     public static final String PREF_KEY_LOG_ENABLED = "pref_diagnostics_log_enabled";
-    private static final String LOG_TAG = "GboardSamsung";
-    private static final String DOWNLOAD_SUBDIR = "GboardSamsung-logs";
+    private static final String LOG_TAG = "G-Boarsung";
+    private static final String DOWNLOAD_SUBDIR = "G-Boarsung-logs";
     private static final String LAST_CRASH_FILE = "gboard_last_crash.txt";
     private static final int MAX_EVENTS = 1500;
     private static final int MAX_LOGCAT_LINES = 4000;
@@ -248,7 +248,7 @@ public final class GboardLogManager {
     public static String buildFullLogReport(Context context) {
         StringBuilder sb = new StringBuilder(32 * 1024);
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US);
-        sb.append("=== GboardSamsung Diagnostic Log ===\n");
+        sb.append("=== G-Boarsung Diagnostic Log ===\n");
         sb.append("Time: ").append(sdf.format(new Date())).append('\n');
         sb.append("Patches version: ").append(GboardWhatsNewSheet.getCurrentPatchesVersion()).append('\n');
         sb.append("Build version: ").append(dev.jason.gboardpatches.extension.BuildConfig.PATCH_VERSION).append('\n');
@@ -500,7 +500,7 @@ public final class GboardLogManager {
         }
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("text/plain");
-        send.putExtra(Intent.EXTRA_SUBJECT, "GboardSamsung Log "
+        send.putExtra(Intent.EXTRA_SUBJECT, "G-Boarsung Log "
                 + GboardWhatsNewSheet.getCurrentPatchesVersion());
         send.putExtra(Intent.EXTRA_TEXT, payload);
         Intent chooser = Intent.createChooser(send, chooserTitle);

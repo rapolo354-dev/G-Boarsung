@@ -1,3 +1,13 @@
+# G-Boarsung
+
+Parches de Gboard para usar con Morphe: Material 3 Expressive, editor de temas, temas dinámicos y stickers propios.
+
+Fuente en Morphe: `https://github.com/rapolo354-dev/G-Boarsung`
+
+Basado en [vortexnode/GboardSamsung](https://github.com/vortexnode/GboardSamsung) y [jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches). Incluye código adaptado de havaem/Gboard-patches y GLYPHCHEMY. Licencia GPL-3.0 (ver NOTICE).
+
+---
+
 <div align="center">
 
 <picture>

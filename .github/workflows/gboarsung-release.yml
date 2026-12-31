@@ -1,0 +1,51 @@
+name: G-Boarsung release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version nueva, por ejemplo 5.0.0"
+        required: true
+      notes:
+        description: "Novedades"
+        required: true
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    env:
+      VERSION: ${{ inputs.version }}
+      NOTES: ${{ inputs.notes }}
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Comprobar version
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "La version ya existe"; exit 1; fi
+      - name: Compilar
+        run: |
+          sed -i "s/^version = .*/version = $VERSION/" gradle.properties
+          chmod +x ./gradlew
+          ./gradlew :patches:buildAndroid
+          ./gradlew generatePatchesList || echo "::warning::patches-list.json no se actualizo"
+      - name: Publicar
+        run: |
+          file="patches/build/libs/patches-$VERSION.mpp"
+          test -s "$file"
+          jq -n --arg v "$VERSION" --arg d "$NOTES" --arg t "$(date -u +%Y-%m-%dT%H:%M:%S)" \
+            --arg u "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/patches-$VERSION.mpp" \
+            '{created_at:$t,description:$d,download_url:$u,signature_download_url:"",version:$v}' > patches-bundle.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gradle.properties patches-bundle.json patches-list.json
+          git commit -m "chore: release v$VERSION"
+          gh release create "v$VERSION" "$file" --target "$GITHUB_SHA" --title "G-Boarsung $VERSION" --notes "$NOTES"
+          git push origin HEAD:main

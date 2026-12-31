@@ -43,16 +43,16 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Full-screen "About GboardSamsung" dialog adapted to GboardSamsung's native One UI 8 blue palette,
+ * Full-screen "About G-Boarsung" dialog adapted to GboardSamsung's native One UI 8 blue palette,
  * with WindowInsets handling, a crisp Material back arrow, credits card, and live GitHub update check.
  */
 final class GboardAboutDialog {
-    static final String GITHUB_URL = "https://github.com/vortexnode/GboardSamsung";
+    static final String GITHUB_URL = "https://github.com/rapolo354-dev/G-Boarsung";
     static final String TELEGRAM_URL = "https://t.me/vortex_node";
     static final String MORPHE_SOURCE_URL =
-            "https://raw.githubusercontent.com/vortexnode/GboardSamsung/main/patches-bundle.json";
+            "https://raw.githubusercontent.com/rapolo354-dev/G-Boarsung/main/patches-bundle.json";
     private static final String LATEST_RELEASE_API =
-            "https://api.github.com/repos/vortexnode/GboardSamsung/releases/latest";
+            "https://api.github.com/repos/rapolo354-dev/G-Boarsung/releases/latest";
 
     private GboardAboutDialog() {
     }
@@ -139,7 +139,7 @@ final class GboardAboutDialog {
             center.setPadding(0, dp(activity, 8), 0, dp(activity, 18));
 
             TextView brand = new TextView(activity);
-            brand.setText("GboardSamsung");
+            brand.setText("G-Boarsung");
             brand.setTextColor(accentBlue);
             brand.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32);
             brand.setTypeface(Typeface.DEFAULT_BOLD);
@@ -223,7 +223,7 @@ final class GboardAboutDialog {
 
             buttons.addView(buildPillButton(
                     activity,
-                    "GitHub (vortexnode/GboardSamsung)",
+                    "GitHub (rapolo354-dev/G-Boarsung)",
                     nightMode ? GboardDynamicColor.map(0x227C3AED) : GboardDynamicColor.map(0x167C3AED),
                     nightMode ? GboardDynamicColor.map(0xAA8B5CF6) : GboardDynamicColor.map(0x887C3AED),
                     nightMode ? GboardDynamicColor.map(0xFFC4B5FD) : GboardDynamicColor.map(0xFF6D28D9),
@@ -392,7 +392,7 @@ final class GboardAboutDialog {
                 conn.setConnectTimeout(6000);
                 conn.setReadTimeout(6000);
                 conn.setRequestProperty("Accept", "application/vnd.github+json");
-                conn.setRequestProperty("User-Agent", "GboardSamsung-App");
+                conn.setRequestProperty("User-Agent", "G-Boarsung-App");
                 int code = conn.getResponseCode();
                 if (code != 200) {
                     main.post(() -> {

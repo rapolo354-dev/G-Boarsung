@@ -56,7 +56,7 @@ public final class GboardWhatsNewSheet {
         return GboardChangelogLocales.GBOARD_BASE_VERSION;
     }
 
-    private static final String GITHUB_URL = "https://github.com/vortexnode/GboardSamsung";
+    private static final String GITHUB_URL = "https://github.com/rapolo354-dev/G-Boarsung";
     private static final String TELEGRAM_URL = "https://t.me/vortex_node";
 
     private static final String ASSET_HERO_VIDEO =
@@ -1179,102 +1179,102 @@ public final class GboardWhatsNewSheet {
             case "ru":
                 return new String[] {
                     "Благодарность",
-                    "Отдельное спасибо всем, кто поддерживает проект на Boosty или криптовалютой, а также всем, кто помогает идеями, отзывами и тестами. Для меня любая такая поддержка значит гораздо больше, чем просто деньги: это знак того, что время и усилия, которые я вкладываю в GboardSamsung, действительно не напрасны. Это сильно мотивирует развивать проект дальше и делать клавиатуру ещё лучше. Очень ценю каждого из вас! 🙏"
+                    "Отдельное спасибо всем, кто поддерживает проект на Boosty или криптовалютой, а также всем, кто помогает идеями, отзывами и тестами. Для меня любая такая поддержка значит гораздо больше, чем просто деньги: это знак того, что время и усилия, которые я вкладываю в G-Boarsung, действительно не напрасны. Это сильно мотивирует развивать проект дальше и делать клавиатуру ещё лучше. Очень ценю каждого из вас! 🙏"
                 };
             case "uk":
                 return new String[] {
                     "Подяка",
-                    "Окреме спасибі всім, хто підтримує проєкт на Boosty або криптовалютою, а також усім, хто допомагає ідеями, відгуками та тестами. Для мене будь-яка така підтримка означає набагато більше, ніж просто гроші: це знак того, що час і зусилля, які я вкладаю в GboardSamsung, справді не марні. Це сильно мотивує розвивати проєкт далі та робити клавіатуру ще кращою. Дуже ціную кожного з вас! 🙏"
+                    "Окреме спасибі всім, хто підтримує проєкт на Boosty або криптовалютою, а також усім, хто допомагає ідеями, відгуками та тестами. Для мене будь-яка така підтримка означає набагато більше, ніж просто гроші: це знак того, що час і зусилля, які я вкладаю в G-Boarsung, справді не марні. Це сильно мотивує розвивати проєкт далі та робити клавіатуру ще кращою. Дуже ціную кожного з вас! 🙏"
                 };
             case "es":
                 return new String[] {
                     "Agradecimiento",
-                    "Un agradecimiento especial a todos los que apoyan el proyecto en Boosty o con criptomonedas, y a quienes ayudan con ideas, comentarios y pruebas. Para mí, este apoyo significa mucho más que dinero: es señal de que el tiempo y esfuerzo que dedico a GboardSamsung realmente valen la pena. Me motiva mucho a seguir mejorando el teclado. ¡Aprecio de corazón a cada uno de ustedes! 🙏"
+                    "Un agradecimiento especial a todos los que apoyan el proyecto en Boosty o con criptomonedas, y a quienes ayudan con ideas, comentarios y pruebas. Para mí, este apoyo significa mucho más que dinero: es señal de que el tiempo y esfuerzo que dedico a G-Boarsung realmente valen la pena. Me motiva mucho a seguir mejorando el teclado. ¡Aprecio de corazón a cada uno de ustedes! 🙏"
                 };
             case "pt":
                 return new String[] {
                     "Agradecimento",
-                    "Um agradecimento especial a todos que apoiam o projeto no Boosty ou com criptomoedas, e a todos que ajudam com ideias, feedback e testes. Para mim, esse apoio significa muito mais do que dinheiro: é sinal de que o tempo e o esforço que dedico ao GboardSamsung realmente valem a pena. Isso me motiva muito a continuar evoluindo o teclado. Sou muito grato a cada um de vocês! 🙏"
+                    "Um agradecimento especial a todos que apoiam o projeto no Boosty ou com criptomoedas, e a todos que ajudam com ideias, feedback e testes. Para mim, esse apoio significa muito mais do que dinheiro: é sinal de que o tempo e o esforço que dedico ao G-Boarsung realmente valem a pena. Isso me motiva muito a continuar evoluindo o teclado. Sou muito grato a cada um de vocês! 🙏"
                 };
             case "de":
                 return new String[] {
                     "Dankeschön",
-                    "Ein besonderer Dank an alle, die das Projekt über Boosty oder mit Kryptowährungen unterstützen, sowie an alle, die mit Ideen, Feedback und Tests helfen. Für mich bedeutet diese Unterstützung viel mehr als nur Geld: Sie zeigt mir, dass die Zeit und Mühe, die ich in GboardSamsung stecke, sich wirklich lohnen. Das motiviert mich enorm, die Tastatur immer weiter zu verbessern. Ich schätze jeden einzelnen von euch! 🙏"
+                    "Ein besonderer Dank an alle, die das Projekt über Boosty oder mit Kryptowährungen unterstützen, sowie an alle, die mit Ideen, Feedback und Tests helfen. Für mich bedeutet diese Unterstützung viel mehr als nur Geld: Sie zeigt mir, dass die Zeit und Mühe, die ich in G-Boarsung stecke, sich wirklich lohnen. Das motiviert mich enorm, die Tastatur immer weiter zu verbessern. Ich schätze jeden einzelnen von euch! 🙏"
                 };
             case "fr":
                 return new String[] {
                     "Merci",
-                    "Un merci tout particulier à toutes les personnes qui soutiennent le projet sur Boosty ou en crypto, ainsi qu'à celles qui aident avec des idées, des retours et des tests. Pour moi, ce soutien signifie bien plus que de l'argent : c'est le signe que le temps et les efforts consacrés à GboardSamsung comptent vraiment. Cela me motive à faire évoluer le clavier encore plus loin. J'apprécie sincèrement chacun de vous ! 🙏"
+                    "Un merci tout particulier à toutes les personnes qui soutiennent le projet sur Boosty ou en crypto, ainsi qu'à celles qui aident avec des idées, des retours et des tests. Pour moi, ce soutien signifie bien plus que de l'argent : c'est le signe que le temps et les efforts consacrés à G-Boarsung comptent vraiment. Cela me motive à faire évoluer le clavier encore plus loin. J'apprécie sincèrement chacun de vous ! 🙏"
                 };
             case "it":
                 return new String[] {
                     "Ringraziamento",
-                    "Un ringraziamento speciale a tutti coloro che sostengono il progetto su Boosty o con criptovalute, e a chi aiuta con idee, feedback e test. Per me questo supporto significa molto più del denaro: è il segno che il tempo e l'impegno che dedico a GboardSamsung contano davvero. Mi motiva molto a continuare a migliorare la tastiera. Apprezzo sinceramente ognuno di voi! 🙏"
+                    "Un ringraziamento speciale a tutti coloro che sostengono il progetto su Boosty o con criptovalute, e a chi aiuta con idee, feedback e test. Per me questo supporto significa molto più del denaro: è il segno che il tempo e l'impegno che dedico a G-Boarsung contano davvero. Mi motiva molto a continuare a migliorare la tastiera. Apprezzo sinceramente ognuno di voi! 🙏"
                 };
             case "pl":
                 return new String[] {
                     "Podziękowania",
-                    "Szczególne podziękowania dla wszystkich, którzy wspierają projekt na Boosty lub kryptowalutami, a także dla tych, którzy pomagają pomysłami, opiniami i testami. Dla mnie takie wsparcie znaczy o wiele więcej niż pieniądze: to znak, że czas i wysiłek wkładane w GboardSamsung naprawdę mają sens. Bardzo mnie to motywuje do dalszego rozwijania klawiatury. Doceniam każdego z Was! 🙏"
+                    "Szczególne podziękowania dla wszystkich, którzy wspierają projekt na Boosty lub kryptowalutami, a także dla tych, którzy pomagają pomysłami, opiniami i testami. Dla mnie takie wsparcie znaczy o wiele więcej niż pieniądze: to znak, że czas i wysiłek wkładane w G-Boarsung naprawdę mają sens. Bardzo mnie to motywuje do dalszego rozwijania klawiatury. Doceniam każdego z Was! 🙏"
                 };
             case "tr":
                 return new String[] {
                     "Teşekkürler",
-                    "Projeyi Boosty veya kripto ile destekleyen herkese ve fikirleri, geri bildirimleri ve testleriyle katkıda bulunan herkese özel teşekkürler. Benim için bu destek paradan çok daha fazlasını ifade ediyor: GboardSamsung için harcadığım zaman ve emeğin gerçekten değerli olduğunun bir göstergesi. Klavyeyi daha da geliştirmek için bana büyük motivasyon veriyor. Her birinize içtenlikle teşekkür ederim! 🙏"
+                    "Projeyi Boosty veya kripto ile destekleyen herkese ve fikirleri, geri bildirimleri ve testleriyle katkıda bulunan herkese özel teşekkürler. Benim için bu destek paradan çok daha fazlasını ifade ediyor: G-Boarsung için harcadığım zaman ve emeğin gerçekten değerli olduğunun bir göstergesi. Klavyeyi daha da geliştirmek için bana büyük motivasyon veriyor. Her birinize içtenlikle teşekkür ederim! 🙏"
                 };
             case "ar":
                 return new String[] {
                     "شكر وتقدير",
-                    "شكر خاص لكل من يدعم المشروع عبر Boosty أو العملات الرقمية، ولكل من يساعد بالأفكار والملاحظات والتجارب. بالنسبة لي، هذا الدعم يعني أكثر بكثير من مجرد المال: إنه دليل على أن الوقت والجهد اللذين أبذلهما في GboardSamsung يستحقان العناء حقاً، ويحفزني كثيراً على مواصلة تطوير لوحة المفاتيح. أقدّر كل واحد منكم من أعماق قلبي! 🙏"
+                    "شكر خاص لكل من يدعم المشروع عبر Boosty أو العملات الرقمية، ولكل من يساعد بالأفكار والملاحظات والتجارب. بالنسبة لي، هذا الدعم يعني أكثر بكثير من مجرد المال: إنه دليل على أن الوقت والجهد اللذين أبذلهما في G-Boarsung يستحقان العناء حقاً، ويحفزني كثيراً على مواصلة تطوير لوحة المفاتيح. أقدّر كل واحد منكم من أعماق قلبي! 🙏"
                 };
             case "fa":
                 return new String[] {
                     "سپاسگزاری",
-                    "سپاس ویژه از همه کسانی که از طریق Boosty یا رمزارز از پروژه حمایت می‌کنند و همچنین از همه عزیزانی که با ایده‌ها، بازخوردها و تست‌ها کمک می‌کنند. برای من این حمایت خیلی بیشتر از پول ارزش دارد: نشانه‌ای است که زمان و تلاشی که برای GboardSamsung می‌گذارم واقعاً ارزشمند است و انگیزه زیادی برای بهتر کردن صفحه‌کلید می‌دهد. قدردان تک‌تک شما هستم! 🙏"
+                    "سپاس ویژه از همه کسانی که از طریق Boosty یا رمزارز از پروژه حمایت می‌کنند و همچنین از همه عزیزانی که با ایده‌ها، بازخوردها و تست‌ها کمک می‌کنند. برای من این حمایت خیلی بیشتر از پول ارزش دارد: نشانه‌ای است که زمان و تلاشی که برای G-Boarsung می‌گذارم واقعاً ارزشمند است و انگیزه زیادی برای بهتر کردن صفحه‌کلید می‌دهد. قدردان تک‌تک شما هستم! 🙏"
                 };
             case "hi":
                 return new String[] {
                     "धन्यवाद",
-                    "Boosty या क्रिप्टो से प्रोजेक्ट का समर्थन करने वाले सभी लोगों, और विचारों, सुझावों व टेस्टिंग से मदद करने वाले हर एक व्यक्ति का विशेष धन्यवाद। मेरे लिए यह समर्थन सिर्फ पैसों से कहीं बढ़कर है: यह इस बात का संकेत है कि GboardSamsung में लगाया गया मेरा समय और मेहनत वास्तव में सार्थक है। इससे मुझे कीबोर्ड को और बेहतर बनाने की बड़ी प्रेरणा मिलती है। मैं आप सभी की दिल से सराहना करता हूँ! 🙏"
+                    "Boosty या क्रिप्टो से प्रोजेक्ट का समर्थन करने वाले सभी लोगों, और विचारों, सुझावों व टेस्टिंग से मदद करने वाले हर एक व्यक्ति का विशेष धन्यवाद। मेरे लिए यह समर्थन सिर्फ पैसों से कहीं बढ़कर है: यह इस बात का संकेत है कि G-Boarsung में लगाया गया मेरा समय और मेहनत वास्तव में सार्थक है। इससे मुझे कीबोर्ड को और बेहतर बनाने की बड़ी प्रेरणा मिलती है। मैं आप सभी की दिल से सराहना करता हूँ! 🙏"
                 };
             case "zh":
                 return new String[] {
                     "感谢",
-                    "特别感谢所有通过 Boosty 或加密货币支持本项目的朋友，也感谢每一位提供想法、反馈和参与测试的用户。对我来说，这份支持远不止金钱本身：它证明了我投入在 GboardSamsung 上的时间与努力真的很有意义，也给了我持续打磨这款输入法的巨大动力。衷心感谢你们每一个人！🙏"
+                    "特别感谢所有通过 Boosty 或加密货币支持本项目的朋友，也感谢每一位提供想法、反馈和参与测试的用户。对我来说，这份支持远不止金钱本身：它证明了我投入在 G-Boarsung 上的时间与努力真的很有意义，也给了我持续打磨这款输入法的巨大动力。衷心感谢你们每一个人！🙏"
                 };
             case "ja":
                 return new String[] {
                     "感謝",
-                    "Boosty や暗号資産でプロジェクトを支援してくださる皆さま、そしてアイデアやフィードバック、テストで協力してくださる皆さまに心より感謝します。私にとってこの支援は単なるお金以上の意味があり、GboardSamsung に注いでいる時間と努力が本当に価値あるものだと実感させてくれます。キーボードをさらに良くしていく大きな励みになります。皆さん一人ひとりに心から感謝します！🙏"
+                    "Boosty や暗号資産でプロジェクトを支援してくださる皆さま、そしてアイデアやフィードバック、テストで協力してくださる皆さまに心より感謝します。私にとってこの支援は単なるお金以上の意味があり、G-Boarsung に注いでいる時間と努力が本当に価値あるものだと実感させてくれます。キーボードをさらに良くしていく大きな励みになります。皆さん一人ひとりに心から感謝します！🙏"
                 };
             case "ko":
                 return new String[] {
                     "감사합니다",
-                    "Boosty나 암호화폐로 프로젝트를 후원해 주시는 모든 분들과 아이디어, 피드백, 테스트로 도움을 주시는 모든 분들께 진심으로 감사드립니다. 저에게 이런 응원은 단순한 금전적 지원 그 이상입니다. GboardSamsung에 들인 시간과 노력이 정말 가치 있다는 신호이며, 키보드를 계속 더 좋게 만드는 큰 원동력이 됩니다. 여러분 한 분 한 분께 진심으로 감사드립니다! 🙏"
+                    "Boosty나 암호화폐로 프로젝트를 후원해 주시는 모든 분들과 아이디어, 피드백, 테스트로 도움을 주시는 모든 분들께 진심으로 감사드립니다. 저에게 이런 응원은 단순한 금전적 지원 그 이상입니다. G-Boarsung에 들인 시간과 노력이 정말 가치 있다는 신호이며, 키보드를 계속 더 좋게 만드는 큰 원동력이 됩니다. 여러분 한 분 한 분께 진심으로 감사드립니다! 🙏"
                 };
             case "id":
                 return new String[] {
                     "Terima kasih",
-                    "Terima kasih khusus kepada semua yang mendukung proyek ini melalui Boosty atau kripto, serta semua yang membantu dengan ide, masukan, dan pengujian. Bagi saya, dukungan seperti ini berarti jauh lebih dari sekadar uang: ini tanda bahwa waktu dan usaha yang saya curahkan untuk GboardSamsung benar-benar berarti dan sangat memotivasi saya untuk terus membuat papan ketik ini lebih baik. Saya sangat menghargai kalian semua! 🙏"
+                    "Terima kasih khusus kepada semua yang mendukung proyek ini melalui Boosty atau kripto, serta semua yang membantu dengan ide, masukan, dan pengujian. Bagi saya, dukungan seperti ini berarti jauh lebih dari sekadar uang: ini tanda bahwa waktu dan usaha yang saya curahkan untuk G-Boarsung benar-benar berarti dan sangat memotivasi saya untuk terus membuat papan ketik ini lebih baik. Saya sangat menghargai kalian semua! 🙏"
                 };
             case "vi":
                 return new String[] {
                     "Lời cảm ơn",
-                    "Cảm ơn đặc biệt đến tất cả những ai đã ủng hộ dự án qua Boosty hoặc tiền mã hóa, cũng như mọi người đã đóng góp ý tưởng, phản hồi và kiểm thử. Với tôi, sự ủng hộ này còn ý nghĩa hơn nhiều so với tiền bạc: đó là dấu hiệu cho thấy thời gian và công sức tôi dành cho GboardSamsung thực sự xứng đáng, tiếp thêm động lực lớn để tôi hoàn thiện bàn phím tốt hơn nữa. Trân trọng từng người trong các bạn! 🙏"
+                    "Cảm ơn đặc biệt đến tất cả những ai đã ủng hộ dự án qua Boosty hoặc tiền mã hóa, cũng như mọi người đã đóng góp ý tưởng, phản hồi và kiểm thử. Với tôi, sự ủng hộ này còn ý nghĩa hơn nhiều so với tiền bạc: đó là dấu hiệu cho thấy thời gian và công sức tôi dành cho G-Boarsung thực sự xứng đáng, tiếp thêm động lực lớn để tôi hoàn thiện bàn phím tốt hơn nữa. Trân trọng từng người trong các bạn! 🙏"
                 };
             case "nl":
                 return new String[] {
                     "Dankwoord",
-                    "Speciale dank aan iedereen die het project steunt via Boosty of crypto, en aan iedereen die helpt met ideeën, feedback en testen. Voor mij betekent die steun veel meer dan geld alleen: het is een teken dat de tijd en moeite die ik in GboardSamsung steek echt waardevol zijn. Het motiveert me enorm om het toetsenbord steeds beter te maken. Ik waardeer ieder van jullie enorm! 🙏"
+                    "Speciale dank aan iedereen die het project steunt via Boosty of crypto, en aan iedereen die helpt met ideeën, feedback en testen. Voor mij betekent die steun veel meer dan geld alleen: het is een teken dat de tijd en moeite die ik in G-Boarsung steek echt waardevol zijn. Het motiveert me enorm om het toetsenbord steeds beter te maken. Ik waardeer ieder van jullie enorm! 🙏"
                 };
             case "sw":
                 return new String[] {
                     "Shukrani",
-                    "Shukrani za pekee kwa kila mtu anayeunga mkono mradi huu kupitia Boosty au sarafu za kidijitali, pamoja na wote wanaosaidia kwa mawazo, maoni na majaribio. Kwangu mimi, msaada huu una maana kubwa zaidi kuliko pesa: ni ishara kwamba muda na juhudi ninazoweka kwenye GboardSamsung zina thamani kweli na hunipa motisha kubwa ya kuendelea kuiboresha kibodi hii. Nawathamini nyote kwa dhati! 🙏"
+                    "Shukrani za pekee kwa kila mtu anayeunga mkono mradi huu kupitia Boosty au sarafu za kidijitali, pamoja na wote wanaosaidia kwa mawazo, maoni na majaribio. Kwangu mimi, msaada huu una maana kubwa zaidi kuliko pesa: ni ishara kwamba muda na juhudi ninazoweka kwenye G-Boarsung zina thamani kweli na hunipa motisha kubwa ya kuendelea kuiboresha kibodi hii. Nawathamini nyote kwa dhati! 🙏"
                 };
             default:
                 return new String[] {
                     "Thank you",
-                    "A special thank you to everyone who supports the project on Boosty or with crypto, as well as everyone who helps with ideas, feedback, and testing. For me, this kind of support means much more than just money: it is a sign that the time and effort I put into GboardSamsung truly matter. It really motivates me to keep pushing the project forward and making the keyboard even better. I genuinely appreciate every single one of you! 🙏"
+                    "A special thank you to everyone who supports the project on Boosty or with crypto, as well as everyone who helps with ideas, feedback, and testing. For me, this kind of support means much more than just money: it is a sign that the time and effort I put into G-Boarsung truly matter. It really motivates me to keep pushing the project forward and making the keyboard even better. I genuinely appreciate every single one of you! 🙏"
                 };
         }
     }

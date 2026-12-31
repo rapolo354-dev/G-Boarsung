@@ -19,3 +19,8 @@ provided that such references:
 - Are accurate, factual, and non-misleading;
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
+
+G-Boarsung (modified version, 2026)
+- Fork of vortexnode/GboardSamsung, itself based on jasonwu1994/Gboard-patches.
+- Custom Stickers adapted from havaem/Gboard-patches.
+- Theme Builder adapted from assc0d3r/GLYPHCHEMY.

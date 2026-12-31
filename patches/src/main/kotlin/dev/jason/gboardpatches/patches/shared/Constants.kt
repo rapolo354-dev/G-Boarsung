@@ -12,8 +12,8 @@ internal object Constants {
     const val GBOARD_PATCH_AUTHOR = "Jason Wu"
     const val GBOARD_PATCH_AUTHOR_URL = ""
     const val GBOARD_PATCH_ADAPTER = "Vortex Node"
-    const val GBOARD_PATCH_ADAPTER_URL = "https://github.com/vortexnode"
-    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/vortexnode/GboardSamsung"
+    const val GBOARD_PATCH_ADAPTER_URL = "https://github.com/rapolo354-dev"
+    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/rapolo354-dev/G-Boarsung"
     val GBOARD_PATCH_VERSION = PatchBuildInfo.VERSION
 
     val COMPATIBILITY_GBOARD = Compatibility(

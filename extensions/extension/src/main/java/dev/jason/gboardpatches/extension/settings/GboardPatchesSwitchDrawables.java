@@ -197,8 +197,9 @@ public final class GboardPatchesSwitchDrawables {
             }
             float height = Math.min(bounds.height(), px(TRACK_HEIGHT_DP));
             float top = bounds.centerY() - (height / 2f);
-            rect.set(bounds.left, top, bounds.right, top + height);
-            float radius = height / 2f;
+            float half = px(TRACK_STROKE_DP) / 2f;
+            rect.set(bounds.left + half, top + half, bounds.right - half, top + height - half);
+            float radius = rect.height() / 2f;
 
             paint.setStyle(Paint.Style.FILL);
             paint.setAlpha(255);
